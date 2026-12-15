@@ -41,6 +41,14 @@ summary{cursor:pointer;padding:16px 18px;font-weight:800;font-size:17px;list-sty
 summary::after{content:"＋";color:var(--g2)}
 details[open] summary::after{content:"－"}
 details p{padding:0 18px 18px;color:var(--sub)}
+.shots{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:24px}
+@media(min-width:880px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.shots .wide{grid-column:1/-1}}
+.shot{margin:0;background:#fff;border:1.5px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(31,35,40,.12);overflow:hidden}
+.shot img{display:block;width:100%;height:auto;border-bottom:1.5px solid var(--line)}
+.shot figcaption{padding:12px 16px;font-size:15px;color:var(--sub)}
+.shots-cta{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.shots-cta .btn{background:var(--g);border-color:var(--g);color:#fff}
+.shots-cta small{color:var(--sub)}
 </style>
 <meta name="description" content="雲端會計：雲端店長的加購會計分頁，跟店帳連動。損益表、資產負債表、營業稅試算、報稅日曆、庫存盤點和進口成本試算，加購 NT$299。">
 <link rel="canonical" href="https://annmi-tw.github.io/cloud-accounting/">
@@ -170,6 +178,17 @@ details p{padding:0 18px 18px;color:var(--sub)}
     <div><b>庫存盤點</b><p>店長每月盤點填數量，看不到成本和金額；老闆看庫存金額和每萬元營業額用了多少料。</p></div>
     <div><b>進口成本試算</b><p>從國外叫貨，關稅、推貿費和進口營業稅一起算進成本。</p></div>
   </div>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+  <span class="tag">實際畫面</span>
+  <h2 style="margin-top:12px">打開來長這樣</h2>
+  <div class="shots">
+    <figure class="shot wide"><img src="img/report.jpg" width="1074" height="760" alt="報表與稅務頁：本月營業收入、進貨成本、營業費用和淨利，下面是損益表和收款方式比例" loading="lazy"><figcaption>報表與稅務：每月損益、收款方式、營業稅試算一頁看完</figcaption></figure>
+    <figure class="shot"><img src="img/daily.jpg" width="1074" height="760" alt="每日結帳頁：填現金、刷卡、行動支付、外送平台的收入，和從抽屜拿現金付的支出" loading="lazy"><figcaption>每日結帳：收班時填今天收了多少，抽屜現金對不對馬上知道</figcaption></figure>
+    <figure class="shot"><img src="img/stock.jpg" width="1074" height="760" alt="庫存盤點頁：杯子、封膜、茶葉等品項的上月剩、進貨、月底剩、用量和庫存金額" loading="lazy"><figcaption>庫存盤點：月底點完數量，用量和庫存金額自動算好</figcaption></figure>
+  </div>
+  <div class="shots-cta"><a class="btn" href="demo/" target="_blank" rel="noopener">免安裝試用</a><small>畫面裡都是範例資料，不用安裝，打開就能點。</small></div>
 </div></section>
 
 <section class="mint" id="price"><div class="in">
