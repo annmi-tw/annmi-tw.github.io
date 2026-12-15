@@ -108,6 +108,13 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .bd-note{margin:0;color:var(--sub);font-size:14px;line-height:1.7}
 .bd-btns{display:flex;gap:10px;justify-content:flex-end;margin-top:6px;flex-wrap:wrap}
 .bd-cancel{background:var(--soft);color:inherit}
+.pshots{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.pshot{margin:0;width:min(260px,100%)}
+.pshot img{display:block;width:100%;height:auto;border:8px solid #2a2140;border-radius:30px;box-shadow:0 20px 44px rgba(31,26,43,.22)}
+.pshot figcaption{margin-top:12px;font-size:15px;color:var(--sub);text-align:center}
+.pshots-cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.pshots-cta .btn{background:var(--plum);color:#fff}
+.pshots-cta small{color:var(--sub)}
 </style>
 <meta name="description" content="雲端記帳本：給接案者、工作室和一人公司。私人帳和工作帳分開記，工作帳自動算損益和稅。裝在你自己的 Google 帳號，記帳版 NT$399、完整版 NT$799 買斷，可免費試用 7 天。">
 <link rel="canonical" href="https://annmi-tw.github.io/cloud-books/">
@@ -309,6 +316,19 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div><b>小規模營業人</b><p>每季營業額的 1% 先算好，扣掉發票進項的部分，沒到起徵點會提醒你免繳。</p></div>
       <div><b>一般營業人</b><p>每兩個月的 5% 營業稅，銷項減進項，申報期限列在日曆上。</p></div>
     </div>
+  </div>
+</section>
+
+<section id="screens" style="padding-top:0">
+  <div class="in">
+    <h2>打開來長這樣</h2>
+    <p class="sec-lead">手機上的實際畫面，資料是範例。</p>
+    <div class="pshots">
+      <figure class="pshot"><img src="img/home.jpg" width="486" height="860" alt="首頁：全部帳本的淨資產、本月收入支出，和私人、工作室／公司、家庭三本帳本各自的淨資產" loading="lazy"><figcaption>首頁：三本帳本一起看</figcaption></figure>
+      <figure class="pshot"><img src="img/analysis.jpg" width="486" height="860" alt="分析頁：本月支出分類圓餅圖，和近半年收入支出長條圖" loading="lazy"><figcaption>分析：錢花去哪裡</figcaption></figure>
+      <figure class="pshot"><img src="img/tax.jpg" width="486" height="860" alt="會計頁：工作室今年淨利、每月收支長條圖，和小規模營業人每季營業稅估計" loading="lazy"><figcaption>會計：淨利和營業稅先算好</figcaption></figure>
+    </div>
+    <div class="pshots-cta"><a class="btn" href="demo/" target="_blank" rel="noopener">免安裝試用</a><small>不用安裝，打開就能點。</small></div>
   </div>
 </section>
 
