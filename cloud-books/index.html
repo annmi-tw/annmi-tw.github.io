@@ -82,6 +82,7 @@ h2{font-size:clamp(26px,3.4vw,36px);line-height:1.2;margin:0 0 10px}
 .pc ul{margin:10px 0 18px;padding-left:20px}
 .pc .btn{width:100%}
 .pc.trial .btn{background:var(--plum);color:#fff}
+#buydlg .btn:focus-visible,.pc.lite .btn:focus-visible,.pc.trial .btn:focus-visible{outline:3px solid var(--sun)}
 .tbd{display:inline-block;background:var(--sun);color:#2a2112;border-radius:8px;padding:2px 10px;font-size:14px;font-weight:800}
 details{border-bottom:1px solid var(--line);padding:6px 0}
 summary{cursor:pointer;font-weight:800;font-size:18px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
@@ -96,6 +97,17 @@ footer{background:var(--plum);color:#fff;padding:28px 0;font-size:15px}
 footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:820px){.hero,.two,.price{grid-template-columns:minmax(0,1fr)}.pc .pop{margin-top:0}.who,.ids,.steps{grid-template-columns:minmax(0,1fr)}.hero{padding-bottom:40px}section{padding:44px 0}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+#buydlg{border:0;border-radius:18px;padding:0;max-width:420px;width:calc(100%% - 32px);font-family:inherit;color:inherit}
+#buydlg::backdrop{background:rgba(20,16,40,.55)}
+#buyform{padding:24px;display:flex;flex-direction:column;gap:10px}
+#buyform h3{margin:0;font-size:20px}
+.bd-plan{margin:0;color:var(--sub)}
+#buyform label{font-weight:800;margin-top:6px}
+#buymail{font:inherit;font-size:17px;min-height:48px;padding:0 14px;border:1.5px solid #cfc8e3;border-radius:12px}
+.bd-err{margin:0;color:#b3261e;min-height:1.2em;font-size:14px}
+.bd-note{margin:0;color:var(--sub);font-size:14px;line-height:1.7}
+.bd-btns{display:flex;gap:10px;justify-content:flex-end;margin-top:6px;flex-wrap:wrap}
+.bd-cancel{background:var(--soft);color:inherit}
 </style>
 <meta name="description" content="雲端記帳本：給接案者、工作室和一人公司。私人帳和工作帳分開記，工作帳自動算損益和稅。裝在你自己的 Google 帳號，記帳版 NT$399、完整版 NT$799 買斷，可免費試用 7 天。">
 <link rel="canonical" href="https://annmi-tw.github.io/cloud-books/">
@@ -314,7 +326,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="price">
   <div class="in">
     <h2>先用 7 天，喜歡再買斷</h2>
-    <p class="sec-lead"><b>線上試用和付款即將開放</b>，現在可以先 LINE 私訊我登記，開放時第一個通知你。</p>
+    <p class="sec-lead">買斷直接在線上用綠界付款，信用卡、ATM 轉帳或超商代碼都可以。付款時填你要安裝的 Gmail，授權就開在那個帳號。</p>
     <p class="sec-lead">試用期記帳和會計都能用。買斷後，試用期記的帳全部留著，不用重新記。</p>
     <div class="price">
       <div class="pc trial">
@@ -327,14 +339,14 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <h3>記帳版</h3>
         <div class="amt">NT$ 399 <small>付一次</small></div>
         <ul><li>私人、工作室／公司、家庭三本帳本</li><li>帳戶、信用卡、股票、貸款、預算和存錢目標</li><li>沒有會計分頁，之後想加可以再升級</li></ul>
-        <a class="btn" href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">LINE 詢問購買</a>
+        <button type="button" class="btn buybtn" data-tier="sololite" data-name="記帳版 NT$399">用綠界購買</button>
       </div>
       <div class="pc buy">
         <span class="pop">記帳＋會計</span>
         <h3>完整版</h3>
         <div class="amt">NT$ 799 <small>付一次</small></div>
         <ul><li>記帳版的全部功能</li><li>加上會計：每月損益、依報稅身分算稅、報稅日曆、匯出給會計師</li><li>之後的更新會自動換上，不用另外付錢</li></ul>
-        <a class="btn b1" href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">LINE 詢問購買</a>
+        <button type="button" class="btn b1 buybtn" data-tier="solo" data-name="完整版 NT$799">用綠界購買</button>
       </div>
     </div>
     <p class="upnote">先買記帳版，之後想用會計，再補 NT$ 400 就能升級完整版，記過的帳都會算進去。兩個版本都用綠界付款：信用卡、ATM 轉帳或超商代碼。</p>
@@ -387,5 +399,26 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 
 <footer><div class="in"><span>雲端記帳本　© 2026 Annmi</span><span>有問題請找 <a href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">LINE 官方帳號 @514hroag</a></span></div></footer>
+
+<dialog id="buydlg" aria-labelledby="buyttl">
+  <form id="buyform" novalidate>
+    <h3 id="buyttl">購買雲端記帳本</h3>
+    <p class="bd-plan" id="buyplan"></p>
+    <label for="buymail">你要安裝雲端記帳本的 Gmail</label>
+    <input id="buymail" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" required>
+    <p class="bd-err" id="buyerr" role="alert"></p>
+    <p class="bd-note">授權會開在這個帳號，請填之後要裝雲端記帳本的那一個。付款完成後，到 <a href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">LINE 官方帳號 @514hroag</a> 跟我說一聲，我把安裝檔寄給你。</p>
+    <div class="bd-btns"><button type="button" class="btn bd-cancel" id="buycancel">先不要</button><button type="submit" class="btn b1">前往綠界付款</button></div>
+  </form>
+</dialog>
+<script>
+(function(){
+  var PAY='https://script.google.com/macros/s/AKfycbyfrm-fxizw1t86q9TUxWcBWBbrkK6AsmdobARxzLKkQtBFrJOQtkfKFJXF8a4UPls/exec', d=document.getElementById('buydlg'), f=document.getElementById('buyform'), m=document.getElementById('buymail'), e=document.getElementById('buyerr'), pl=document.getElementById('buyplan'), tier='solo';
+  document.querySelectorAll('.buybtn').forEach(function(b){b.addEventListener('click',function(){tier=b.getAttribute('data-tier');pl.textContent=b.getAttribute('data-name');e.textContent='';if(d.showModal)d.showModal();else d.setAttribute('open','');m.focus();});});
+  document.getElementById('buycancel').addEventListener('click',function(){d.close?d.close():d.removeAttribute('open');});
+  f.addEventListener('submit',function(ev){ev.preventDefault();var v=m.value.trim().toLowerCase();if(!/^[^\s@|]+@[^\s@|]+\.[^\s@|]+$/.test(v)){e.textContent='Gmail 格式好像不對，再檢查一下。';m.focus();return;}
+    window.open(PAY+'?pay=1&prod=solo&u='+encodeURIComponent(v)+'&tier='+tier,'_blank','noopener');d.close?d.close():d.removeAttribute('open');});
+})();
+</script>
 </body>
 </html>
