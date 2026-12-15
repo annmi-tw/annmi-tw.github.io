@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小規模營業人營業稅怎麼算？｜Annmi 問答</title>
+<link rel="icon" href="../../assets/cm-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chiron-fonts/zev-hei-tc-webfont@0.0.8/css/zevheitc_n.css">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.ph{background:var(--ink);color:#fff;padding:clamp(40px,6vw,72px) 0}
+.ph h1{font-size:clamp(28px,5vw,46px);font-weight:900;margin-top:14px;line-height:1.3}
+.ph .lead{color:#cfc8d9;margin-top:14px}
+.ph .crumb a{color:#e5c8ff}
+.art{max-width:780px}
+.ans{background:var(--soft);border-left:5px solid var(--vio2);border-radius:14px;padding:20px 22px;font-size:18px;line-height:1.8}
+.ans b{display:block;color:var(--vio);margin-bottom:6px}
+.art h2{font-size:clamp(22px,3.4vw,28px);font-weight:900;margin:38px 0 12px}
+.art p,.art li{font-size:17px;line-height:1.9;color:var(--ink)}
+.art p+p{margin-top:12px}
+.art ul{padding-left:1.3em;margin:10px 0}
+.art li+li{margin-top:6px}
+.art a{color:var(--vio);font-weight:700}
+.faq details{border:1px solid #e4dcef;border-radius:12px;padding:14px 18px;margin-top:10px;background:#fff}
+.faq summary{font-weight:800;cursor:pointer}
+.faq details p{margin-top:8px;color:var(--sub)}
+.src{margin-top:34px;font-size:14px;color:var(--sub)}
+.src li,.src p{font-size:14px;color:var(--sub)}
+.box{margin-top:36px;background:var(--ink);color:#fff;border-radius:18px;padding:24px}
+.box p{color:#cfc8d9}
+.box .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.qlist{display:flex;flex-direction:column;gap:12px;max-width:780px}
+.qlist a{display:block;background:#fff;border:1px solid #e4dcef;border-radius:14px;padding:18px 20px;color:var(--ink)}
+.qlist a b{font-size:19px;display:block}
+.qlist a span{color:var(--sub);font-size:15px}
+</style>
+<meta name="description" content="小規模營業人（查定課徵）營業稅率 1%，國稅局每季開繳款書，進項稅額可以扣 10%。整理算法、起徵點、繳稅時間、怎麼扣進項，以及什麼時候會變成 5%。">
+<link rel="canonical" href="https://annmi-tw.github.io/qa/small-business-vat/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="Annmi">
+<meta property="og:title" content="小規模營業人營業稅怎麼算？">
+<meta property="og:description" content="小規模營業人（查定課徵）營業稅率 1%，國稅局每季開繳款書，進項稅額可以扣 10%。整理算法、起徵點、繳稅時間、怎麼扣進項，以及什麼時候會變成 5%。">
+<meta property="og:url" content="https://annmi-tw.github.io/qa/small-business-vat/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://annmi-tw.github.io/qa/small-business-vat/#article",
+   "headline": "小規模營業人營業稅怎麼算？",
+   "description": "小規模營業人（查定課徵）營業稅率 1%，國稅局每季開繳款書，進項稅額可以扣 10%。整理算法、起徵點、繳稅時間、怎麼扣進項，以及什麼時候會變成 5%。",
+   "inLanguage": "zh-Hant-TW",
+   "datePublished": "2026-12-16",
+   "dateModified": "2026-12-16",
+   "author": {
+    "@type": "Person",
+    "@id": "https://annmi-tw.github.io/#annmi",
+    "name": "Annmi",
+    "alternateName": "Annmi 老師",
+    "url": "https://annmi-tw.github.io/about/"
+   },
+   "publisher": {
+    "@id": "https://annmi-tw.github.io/#annmi"
+   },
+   "mainEntityOfPage": "https://annmi-tw.github.io/qa/small-business-vat/",
+   "url": "https://annmi-tw.github.io/qa/small-business-vat/",
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "雲端記帳本",
+    "url": "https://annmi-tw.github.io/cloud-books/"
+   },
+   "citation": [
+    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=g0340080",
+    "https://www.etax.nat.gov.tw/etwmain/tax-info/network-transaction-taxtation-area/q-and-a",
+    "https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/national/business-tax/VxWvlzv",
+    "https://www.ntbna.gov.tw/singlehtml/374fe8c4b18e48c691a6806ac02b9984?cntId=8b9ab718fe934a2eae1d029147089d27"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://annmi-tw.github.io/qa/small-business-vat/#faq",
+   "url": "https://annmi-tw.github.io/qa/small-business-vat/",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "小規模營業人營業稅怎麼算？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "小規模營業人的營業稅率是 1%，不用自己申報，國稅局每季依查定的銷售額開繳款書給你。拿到有記載稅額的進項憑證，在期限前送到國稅局，可以扣掉進項稅額的 10%。每月銷售額沒到起徵點的免繳。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "沒送進項憑證會怎樣？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "就不能扣那 10%，要依查定銷售額繳全額 1%。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "銷售額沒到起徵點，還要做什麼嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "免繳營業稅，但還是建議照常記帳、留好進項憑證，銷售額變多的時候才算得準。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Annmi",
+     "item": "https://annmi-tw.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "問答",
+     "item": "https://annmi-tw.github.io/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "小規模營業人營業稅怎麼算？",
+     "item": "https://annmi-tw.github.io/qa/small-business-vat/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../">Ann<i>mi</i></a>
+  <nav aria-label="主選單"><a href="../../cloud-manager/">雲端店長</a><a href="../../cloud-accounting/">雲端會計</a><a href="../../cloud-books/">雲端記帳本</a><a href="../../ai-workflow/">AI 工作流</a><a href="../../immii-courses/">IMMII 課程</a><a href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">美業預約</a><a href="../../about/">Annmi 經歷</a><a href="https://banhada-tw.gogoshopapp.com" target="_blank" rel="noopener">線上選物店</a></nav>
+</div></header>
+
+<section class="ph"><div class="in">
+  <span class="crumb"><a href="../">問答</a>　›　雲端記帳本</span>
+  <h1>小規模營業人營業稅怎麼算？</h1>
+  <p class="lead">Annmi 整理　｜　2026/12/16</p>
+</div></section>
+<section><div class="in art">
+<div class="ans"><b>簡單說</b>小規模營業人的營業稅率是 1%，不用自己申報，國稅局每季依查定的銷售額開繳款書給你。拿到有記載稅額的進項憑證，在期限前送到國稅局，可以扣掉進項稅額的 10%。每月銷售額沒到起徵點的免繳。</div>
+<h2>怎麼算</h2>
+<p>應繳稅額 = 國稅局查定的這一季銷售額 × 1% － 這一季進項稅額 × 10%</p>
+<p>例子：查定這一季銷售額 45 萬元，稅額 4,500 元；這一季送了進項憑證，上面的稅額合計 3,000 元，可以扣 300 元，實際要繳 4,200 元。</p>
+<h2>起徵點</h2>
+<p>114 年 1 月 1 日起，每月銷售額沒到起徵點的免徵營業稅：賣貨物的是 10 萬元，賣勞務（服務）的是 5 萬元。</p>
+<h2>什麼時候繳</h2>
+<p>國稅局在每年 1、4、7、10 月底前寄出上一季的繳款書。繳款期限以繳款書上寫的為準，通常是隔月 1 日到 10 日，例如第 4 季在隔年 2 月 1 日到 10 日繳，遇到連假可能延後。</p>
+<h2>進項怎麼扣</h2>
+<ul><li>買東西時請賣方開有記載稅額的發票，例如電子發票打上你的統一編號</li><li>每年 1、4、7、10 月 5 日前，把上一季的進項憑證送到國稅局</li><li>可以扣進項稅額的 10%，扣不完的留到下一期再扣</li></ul>
+<h2>什麼時候會變成 5%</h2>
+<p>每月銷售額超過 20 萬元，或開始使用統一發票，就會改成一般營業人：稅率 5%，每兩個月為一期，在次期開始 15 日內自己申報（營業稅法第 35 條）。</p>
+<h2>我做的記帳工具</h2>
+<p><a href="../../cloud-books/">雲端記帳本</a>選「小規模營業人」，會每季幫你算 1% 營業稅、扣掉進項的 10%，銷售額低於起徵點時會提醒；一般營業人則改成每兩個月算 5%。</p>
+<p>開店、用<a href="../../cloud-manager/">雲端店長</a>排班的老闆，可以加購<a href="../../cloud-accounting/">雲端會計</a>，裡面有營業稅試算和報稅日曆。</p>
+<h2>常見問題</h2>
+<div class="faq"><details><summary>沒送進項憑證會怎樣？</summary><p>就不能扣那 10%，要依查定銷售額繳全額 1%。</p></details><details><summary>銷售額沒到起徵點，還要做什麼嗎？</summary><p>免繳營業稅，但還是建議照常記帳、留好進項憑證，銷售額變多的時候才算得準。</p></details></div>
+<div class="box"><p style="color:#fff;font-weight:800;font-size:19px">想看實際畫面？</p><p>有問題可以問 LINE 官方帳號 @514hroag。</p>
+<div class="row"><a class="btn pri" href="../../cloud-books/">看雲端記帳本介紹</a><a class="btn" style="background:transparent;color:#fff;border-color:#fff" href="../../cloud-books/demo/">免安裝試用</a><a class="btn line" href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">LINE 官方帳號</a></div></div>
+<div class="src"><p><b>資料來源</b></p><ul><li><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=g0340080" target="_blank" rel="noopener">加值型及非加值型營業稅法第 13、25、35 條（全國法規資料庫）</a></li><li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/network-transaction-taxtation-area/q-and-a" target="_blank" rel="noopener">財政部稅務入口網：起徵點與查定課徵</a></li><li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/national/business-tax/VxWvlzv" target="_blank" rel="noopener">財政部稅務入口網：營業稅節稅手冊</a></li><li><a href="https://www.ntbna.gov.tw/singlehtml/374fe8c4b18e48c691a6806ac02b9984?cntId=8b9ab718fe934a2eae1d029147089d27" target="_blank" rel="noopener">財政部北區國稅局：查定營業稅繳納期間公告</a></li></ul>
+<p>本文依 2026/12/16 查到的官方資料整理，只是一般說明，實際以主管機關最新公告和你的個別情況為準。</p></div>
+</div></section>
+
+<footer class="site"><div class="in">
+  <span>© 2026 Annmi 著作權所有</span>
+  <span class="links"><a href="../../qa/">問答</a><a href="../../cloud-manager/">雲端店長</a><a href="../../cloud-accounting/">雲端會計</a><a href="../../cloud-books/">雲端記帳本</a><a href="../../immii-courses/">IMMII 課程</a><a href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">美業預約</a><a href="../../about/">Annmi 經歷</a></span>
+</div></footer>
+</body>
+</html>
