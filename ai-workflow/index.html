@@ -1,0 +1,402 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px 'ZevHeiTC-N Web',-apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>手把手帶你打造自己的 AI 工作流｜Annmi</title>
+<meta name="description" content="Annmi 手把手教學：從複製指令開始，一步一步打造屬於你自己的 AI 工作系統。13 篇圖文教學，各行各業都適用。">
+<meta property="og:title" content="手把手帶你打造自己的 AI 工作流">
+<meta property="og:image" content="https://annmi-tw.github.io/ai-workflow/cover.jpg">
+<link rel="icon" href="../assets/cm-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chiron-fonts/zev-hei-tc-webfont@0.0.8/css/zevheitc_n.css">
+<style>
+/* Layout: one narrow phone column, like a letter you scroll; gallery-white bands alternate with concrete grey, one burnt-orange coupon block, sticky buy bar. Single light look on purpose (IMMII design system). */
+:root {
+  --paper: #ffffff;
+  --concrete: #eceae6;
+  --ink: #0b0b0b;
+  --muted: #5a5955;
+  --brand: #d2400f;
+  --on-brand: #ffffff;
+  --font-display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --font-zh: 'ZevHeiTC-N Web', -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-zh);
+  font-size: 17px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+.band { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 56px; }
+.band.grey { background: var(--concrete); }
+.col { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+.eyebrow { margin: 0; font-family: var(--font-display); font-size: 30px; line-height: 1; letter-spacing: 0.02em; color: var(--muted); }
+h1, h2 { margin: 0; text-wrap: balance; font-weight: 900; }
+h2 { font-size: 30px; line-height: 1.3; }
+p { margin: 0; }
+.lead { color: var(--muted); }
+.pill { display: inline-flex; align-self: flex-start; padding: 6px 16px; border: 1px solid var(--ink); border-radius: 999px; font-size: 14px; font-weight: 500; letter-spacing: 0.3em; }
+
+/* hero */
+.hero { padding-block: 40px 56px; background: var(--concrete); }
+.hero .mark { font-family: var(--font-display); font-size: clamp(30px, 9vw, 56px); color: var(--muted); line-height: 0.88; margin: 0; }
+.hero h1 { font-size: clamp(34px, 10vw, 48px); line-height: 1.35; }
+.handle { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); }
+
+/* numbers */
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.stat { background: var(--concrete); padding: 18px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.stat .k { font-size: 14px; color: var(--muted); }
+.stat .v { font-size: 22px; font-weight: 900; line-height: 1.3; }
+.stat .v b { font-family: var(--font-display); font-weight: 400; font-size: 34px; letter-spacing: 0.01em; }
+.stat .v .to { color: var(--brand); }
+
+/* day */
+.day { display: flex; flex-direction: column; border-top: 1px solid var(--ink); }
+.day > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--ink); }
+.day .t { font-family: var(--font-display); font-size: 30px; line-height: 1.1; }
+.day h3 { margin: 0; font-size: 18px; line-height: 1.45; }
+.day p { font-size: 15px; color: var(--muted); }
+
+/* preview */
+.shots { display: flex; flex-direction: column; gap: 14px; }
+.shot { margin: 0; border: 1px solid var(--ink); background: var(--concrete); }
+.shot svg { display: block; width: 100%; height: auto; }
+.shot figcaption { font-size: 14px; padding: 8px 12px; border-top: 1px solid var(--ink); background: var(--paper); }
+.locked { position: relative; overflow: hidden; max-height: 260px; }
+.locked svg { filter: blur(6px); opacity: 0.6; }
+.locked .veil { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.locked .veil span { background: var(--ink); color: var(--paper); padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 15px; }
+
+/* toc */
+.toc { display: flex; flex-direction: column; gap: 18px; }
+.toc section { display: flex; flex-direction: column; gap: 6px; }
+.toc p.g { display: block; font-size: 13px; font-weight: 500; letter-spacing: 0.3em; color: var(--muted); }
+.toc p { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 8px; font-size: 16px; }
+.toc p b { font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1.3; }
+.new { display: inline-block; vertical-align: 0.15em; margin-left: 6px; padding: 1px 9px; border-radius: 999px; background: var(--brand); color: var(--on-brand); font-family: var(--font-display); font-size: 15px; line-height: 1.4; letter-spacing: 0.06em; }
+.newbox { background: var(--paper); border: 2px solid var(--brand); padding: 16px; }
+.newbox ul { margin: 0; padding-left: 1.2em; font-size: 15px; line-height: 1.7; }
+.update { align-self: flex-start; font-size: 13px; font-weight: 700; color: var(--brand); }
+
+/* coupon */
+.coupon { background-color: var(--brand); background-image: radial-gradient(rgba(255,255,255,0.18) 1.4px, transparent 1.6px); background-size: 12px 12px; color: var(--on-brand); }
+.coupon .eyebrow { color: var(--on-brand); opacity: 0.9; }
+.ticket { background: var(--paper); color: var(--ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; }
+.code-row { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
+.code { flex: 1 1 100%; min-width: 0; border: 2px dashed var(--ink); padding: 8px 14px; font-family: var(--font-display); font-size: 36px; line-height: 1.1; letter-spacing: 0.08em; text-align: center; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+.copy { flex: 1 1 100%; min-height: 52px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: 700 16px var(--font-zh); cursor: pointer; }
+.copy:focus-visible, .buy:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.price .now { font-family: var(--font-display); font-size: 64px; line-height: 0.95; color: var(--brand); }
+.price .was { color: var(--muted); text-decoration: line-through; font-size: 17px; }
+.small { font-size: 14px; color: var(--muted); }
+.timer { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.timer div { background: var(--concrete); text-align: center; padding: 8px 4px; }
+.timer b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.timer span { font-size: 12px; color: var(--muted); }
+
+.buy { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60px; padding: 8px 24px; border-radius: 999px; background: var(--brand); color: var(--on-brand); text-decoration: none; text-align: center; }
+.buy .en { font-family: var(--font-display); font-size: 24px; line-height: 1; letter-spacing: 0.04em; }
+.buy .zh { font-size: 14px; font-weight: 700; letter-spacing: 0.2em; }
+.ticket .buy { background: var(--ink); }
+
+/* hook */
+.versus { display: flex; flex-direction: column; border-top: 1px solid var(--ink); }
+.versus > div { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--ink); }
+.versus .who { font-size: 14px; font-weight: 700; letter-spacing: 0.1em; padding-top: 3px; }
+.versus .who.me { color: var(--brand); }
+.versus p { font-size: 16px; line-height: 1.6; }
+.versus .me + p { font-weight: 700; }
+.versus h3 { margin: 0 0 4px; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; color: var(--muted); grid-column: 1 / -1; }
+
+/* knowledge */
+.band.ink { background: var(--ink); color: var(--paper); }
+.band.ink .eyebrow, .band.ink .lead { color: var(--concrete); }
+.band.ink .lead { opacity: 0.85; }
+.axis { font-size: 13px; color: var(--concrete); letter-spacing: 0.08em; }
+.quad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.q { border: 1px solid var(--muted); border-radius: 24px; padding: 16px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.q .n { font-size: 16px; font-weight: 900; line-height: 1.35; }
+.q .d { font-size: 13px; color: var(--concrete); line-height: 1.5; }
+.q ul { margin: 4px 0 0; padding-left: 1.1em; font-size: 14px; line-height: 1.6; }
+.q.top { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.q.top .d { color: var(--on-brand); }
+.q .tag { align-self: flex-start; background: var(--paper); color: var(--ink); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 900; }
+.point { border-left: 4px solid var(--brand); padding-left: 14px; display: flex; flex-direction: column; gap: 10px; }
+.point p { font-size: 16px; }
+.point b { color: var(--paper); }
+.credit { font-size: 12px; color: var(--concrete); opacity: 0.7; }
+
+/* faq */
+details { border-bottom: 1px solid var(--ink); padding: 14px 0; }
+details:first-of-type { border-top: 1px solid var(--ink); }
+summary { cursor: pointer; list-style: none; font-weight: 700; display: flex; justify-content: space-between; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--font-display); font-size: 24px; line-height: 1; }
+details[open] summary::after { content: "−"; }
+details p { margin-top: 8px; color: var(--muted); font-size: 15px; }
+
+/* sticky bar */
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--paper); border-top: 1px solid var(--ink); padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar .in { max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+.bar .info { flex: 1; min-width: 0; font-size: 13px; line-height: 1.4; }
+.bar .info b { font-family: var(--font-display); font-weight: 400; font-size: 26px; color: var(--brand); }
+.bar .buy { min-height: 48px; flex: 0 0 auto; padding: 4px 22px; }
+.bar .buy .en { font-size: 20px; }
+.spacer { height: 96px; }
+footer { padding-block: 32px; text-align: center; font-size: 13px; color: var(--muted); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* site bar + new sections */
+.abar{background:#17141c;color:#fff;font:15px/1.4 'ZevHeiTC-N Web','PingFang TC','Noto Sans TC',sans-serif}.abar .w{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.abar a{color:#fff;text-decoration:none;opacity:.85}.abar a:hover{opacity:1;text-decoration:underline}.abar .lg{font-weight:900;font-size:19px;opacity:1}.abar .lg i{font-style:normal;color:#b026ff}.abar nav{display:flex;gap:16px;flex-wrap:wrap}
+.cover { margin: 0; border: 1px solid var(--ink); background: var(--ink); }
+.cover img { display: block; width: 100%; height: auto; }
+.quote { font-size: 26px; font-weight: 900; line-height: 1.45; border-left: 6px solid var(--brand); padding-left: 16px; }
+.built { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.built div { background: var(--concrete); padding: 16px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.built b { font-size: 17px; line-height: 1.4; }
+.built span { font-size: 14px; color: var(--muted); line-height: 1.55; }
+.steps { display: flex; flex-direction: column; border-top: 1px solid var(--ink); }
+.steps > div { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--ink); }
+.steps .n { font-family: var(--font-display); font-size: 40px; line-height: 1; color: var(--brand); }
+.steps h3 { margin: 0; font-size: 18px; line-height: 1.45; }
+.steps p { font-size: 15px; color: var(--muted); }
+.jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.jobs div { border: 1px solid var(--ink); padding: 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; background: var(--paper); }
+.jobs b { font-size: 16px; }
+.jobs span { font-size: 14px; color: var(--muted); line-height: 1.55; }
+.buy.off { background: var(--muted); pointer-events: none; }
+.line-btn { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; border: 2px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 700; }
+@media (max-width: 380px) { .built, .jobs { grid-template-columns: 1fr; } }
+</style>
+
+<div class="abar"><div class="w"><a class="lg" href="../">Ann<i>mi</i></a><nav aria-label="主選單"><a href="../">首頁</a><a href="../cloud-manager/">雲端店長</a><a href="../cloud-accounting/">雲端會計</a><a href="../cloud-books/">雲端記帳本</a><a href="../ai-workflow/" aria-current="page">AI 工作流</a><a href="../about/">Annmi 經歷</a></nav></div></div>
+<header class="band hero">
+  <div class="col">
+    <p class="pill">手 把 手 教 學</p>
+    <p class="mark">YOUR OWN<br>AI WORKFLOW</p>
+    <h1>手把手帶你打造<br>自己的 AI 工作流</h1>
+    <figure class="cover"><img src="cover.jpg" width="900" height="506" alt="Annmi 戴著 IMMII 帽子，背景是電腦桌面上整理好的工作資料夾"></figure>
+    <div class="versus">
+      <div><p class="who">有人</p><p>只用出 30 元的答案。</p></div>
+      <div><p class="who me">我</p><p>把它應用成十萬元的價值。</p></div>
+      <div><p class="who">有人</p><p>每次都要重打提示指令，還是得不到想要的成果。</p></div>
+      <div><p class="who me">我</p><p>我的 AI Agent 每天早上自動排好我的工作。</p></div>
+    </div>
+    <p class="lead">差別不在 AI，在你交給它什麼、怎麼交。這份教學從一段段可以直接複製的指令開始，帶你一步一步做出屬於你自己的工作系統。</p>
+    <a class="buy" href="#price"><span class="en">GET THE GUIDE</span><span class="zh">看方案</span></a>
+    <p class="handle">Annmi ・ @an_n.mi919</p>
+  </div>
+</header>
+
+<section class="band">
+  <div class="col">
+    <p class="eyebrow">HOW I USE AI</p>
+    <h2>我如何活用 AI，<br>打造自己需要的工作系統</h2>
+    <p class="quote">AI 是你本身能力的延伸。</p>
+    <p>它不會取代你的專業，而是把你已經會的事放大：你知道客人什麼時候該回訪、帳要怎麼分、文案要用什麼語氣，AI 負責把這些每天重複做好。</p>
+    <div class="point" style="border-color: var(--brand)">
+      <p style="font-size: 20px; font-weight: 900; line-height: 1.5">我的專長是「連結」</p>
+      <p>從一個點出發，就能延伸出一整串想法，把有關聯的事全部串起來，甚至跨產業。我用 AI 做的，就是把這些想法真的做成每天在用的系統。</p>
+    </div>
+    <p class="lead">這些都是我跟 AI 一起做出來、現在每天在用的：</p>
+    <div class="built">
+      <div><b>雲端店長</b><span>飲料店員工排休排班系統，現在也賣給其他店家使用</span></div>
+      <div><b>雲端會計、雲端記帳本</b><span>店裡的帳、工作室的帳、私人帳分開記，稅先算好</span></div>
+      <div><b>LINE 小幫手</b><span>傳一句話，待辦和靈感就記進 Notion</span></div>
+      <div><b>這個官網</b><span>從介紹頁到整個網站，也是跟 AI 一起做的</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band grey">
+  <div class="col">
+    <p class="eyebrow">STEP BY STEP</p>
+    <h2>從這些指令開始，<br>一步步打造你自己的系統</h2>
+    <div class="steps">
+      <div><p class="n">01</p><div><h3>先複製指令，用起來</h3><p>每篇都有可以直接複製的指令範本，貼上就能用，先感受 AI 幫你做完一件事。</p></div></div>
+      <div><p class="n">02</p><div><h3>改成你自己的流程</h3><p>熟悉之後，把指令裡的例子換成你的客人、你的商品、你的說話方式。</p></div></div>
+      <div><p class="n">03</p><div><h3>串成每天自己跑的系統</h3><p>接上行事曆、Gmail、Notion，讓它每天自動幫你排好、寫好、記好。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="col">
+    <p class="eyebrow">FOR EVERY JOB</p>
+    <h2>各行各業都適用</h2>
+    <p class="lead">教學裡的例子來自我的美容工作室，但方法是一樣的：找出你每天重複、又需要你專業判斷的事，交給 AI。</p>
+    <div class="jobs">
+      <div><b>美業、工作室</b><span>預約空檔、客人回訪、IG 文案</span></div>
+      <div><b>門市、餐飲</b><span>每日行程、待辦排程、帳目整理</span></div>
+      <div><b>接案者、一人公司</b><span>記帳分類、財務健檢、行程簡報</span></div>
+      <div><b>品牌、網拍</b><span>社群企劃、發文腳本、客服回覆</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ink">
+  <div class="col">
+    <p class="eyebrow">KNOWLEDGE × REPETITION</p>
+    <h2>什麼工作最值得<br>先交給 AI？</h2>
+    <p class="lead">用兩個問題判斷：做這件事需要多少「你的專業判斷」？它多常重複？</p>
+    <p class="axis">↑ 需要的專業知識　　→ 重複的次數</p>
+    <div class="quad">
+      <div class="q"><p class="n">高知識 × 低重複</p><p class="d">AI 陪你想，你來決定</p><ul><li>新療程定價</li><li>開新品牌、新服務</li><li>要不要擴點</li></ul></div>
+      <div class="q top"><p class="tag">優先交出去</p><p class="n">高知識 × 高重複</p><p class="d">最花你時間，也最值得</p><ul><li>判斷誰該回訪、寫訊息</li><li>避開預約排行程</li><li>用你的語氣寫文案</li><li>記帳分類</li></ul></div>
+      <div class="q"><p class="n">低知識 × 低重複</p><p class="d">自己做比較快</p><ul><li>臨時雜事</li><li>一次性小事</li></ul></div>
+      <div class="q"><p class="n">低知識 × 高重複</p><p class="d">預約系統、自動回覆就做得到</p><ul><li>預約確認通知</li><li>常見問題回覆</li><li>資料建檔</li></ul></div>
+    </div>
+    <div class="point">
+      <p>工作室最累的，都在右上角：每天都要做，又非你不可。回訪要看客人做什麼療程、隔多久；排空檔要避開預約；文案要像你講話。</p>
+      <p>只是跟 AI 聊天，每次都得重新解釋這些，所以只拿到 30 元的答案。<b>把你的專業寫成 skill、把行事曆和帳本接上</b>，它就不再是聊天機器人，而是每天自己跑的 AI Agent。</p>
+      <p>這份教學，就是一步一步帶你把右上角交出去。</p>
+    </div>
+    <p class="credit">架構參考：通問 AI</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="col">
+    <p class="eyebrow">BEFORE / AFTER</p>
+    <h2>我自己用了之後</h2>
+    
+    <p class="lead">我一個人做睫毛、美甲、皮膚管理，預約、回訪、記帳、待辦、想文案全部自己來。以前回訪訊息很久沒發、帳拖到月底才補。把這些交給 AI 之後：</p>
+    <div class="stats">
+      <div class="stat"><p class="k">排一張空檔表</p><p class="v"><b>30</b> 分鐘 <span class="to">→ <b>30</b> 秒</span></p></div>
+      <div class="stat"><p class="k">拖延的待辦</p><p class="v"><b>6</b> 個月 <span class="to">→ <b>10</b> 分鐘</span></p></div>
+      <div class="stat"><p class="k">回訪提醒才剛開始</p><p class="v"><b>3</b> 位客人點開預約</p></div>
+      <div class="stat"><p class="k">以前懶得發文</p><p class="v">講一句話<br>就有腳本</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band grey">
+  <div class="col">
+    <p class="eyebrow">ONE DAY WITH AI</p>
+    <h2>現在我的一天長這樣</h2>
+    <div class="day">
+      <div><p class="t">07:30</p><div><h3>手機收到今天排好的一天</h3><p>客人、上班、自己的工作時段排在一起，撞時間會標出來。</p></div></div>
+      <div><p class="t">DAY</p><div><h3>專心做客人，回訪訊息已經寫好</h3><p>滿四週的客人自動提醒，名字、日期、優惠期限都填好，複製就能傳。</p></div></div>
+      <div><p class="t">OFF</p><div><h3>下班講一句，帳就記好</h3><p>「今天睫毛收入多少、進貨多少」，實收自動算，我只負責校對。</p></div></div>
+      <div><p class="t">NIGHT</p><div><h3>想到什麼丟給它，排進明天</h3><p>亂打的待辦自動分類、避開客人預約，排出每天要做的事。</p></div></div>
+      <div><p class="t">22:30</p><div><h3>明天要發的 IG 文案自動寫好<span class="new">NEW</span></h3><p>照著一個月的企劃，題目、開場、文案都在 Notion 等我，我只要拍。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="col">
+    <p class="eyebrow">PREVIEW</p>
+    <h2>試讀：每一步都有圖</h2>
+    <p class="lead">不會寫程式也沒關係，跟著圖做就好。下面是教學裡真的有的圖解。</p>
+    <div class="shots">
+      <figure class="shot"><svg role="img" aria-label="cal-flow" xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" font-family="Noto Sans TC,PingFang TC,Microsoft JhengHei,Noto Sans TC,Noto Sans CJK TC,sans-serif"><rect width="1200" height="480" fill="#ECEAE6"/><text x="56" y="70" font-size="18" fill="#D2400F" font-weight="700" text-anchor="start">示意圖・資料怎麼流</text><text x="56" y="122" font-size="36" fill="#0B0B0B" font-weight="700" text-anchor="start">預約系統 → Google 行事曆 → Claude</text><rect x="56" y="170" width="328" height="230" rx="16" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="2"/><text x="84" y="218" font-size="26" fill="#0B0B0B" font-weight="700" text-anchor="start">① 預約系統</text><text x="84" y="264" font-size="20" fill="#5A5955" font-weight="400" text-anchor="start">客人線上或 LINE 預約</text><text x="84" y="300" font-size="20" fill="#5A5955" font-weight="400" text-anchor="start">預約系統自動同步</text><text x="84" y="336" font-size="20" fill="#5A5955" font-weight="400" text-anchor="start">到 Google 行事曆</text><text x="414" y="300" font-size="36" fill="#D2400F" font-weight="700" text-anchor="middle">→</text><rect x="436" y="170" width="328" height="230" rx="16" fill="#FFFFFF" stroke="#D2400F" stroke-width="2"/><text x="464" y="218" font-size="26" fill="#0B0B0B" font-weight="700" text-anchor="start">② Google 行事曆</text><text x="464" y="264" font-size="20" fill="#5A5955" font-weight="400" text-anchor="start">多出一個日曆</text><text x="464" y="300" font-size="20" fill="#5A5955" font-weight="400" text-anchor="start">名字是一串代碼，例如</text><text x="464" y="336" font-size="20" fill="#5A5955" font-weight="700" text-anchor="start">#hgr_1234_5678</text><text x="794" y="300" font-size="36" fill="#D2400F" font-weight="700" text-anchor="middle">→</text><rect x="816" y="170" width="328" height="230" rx="16" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="2"/><text x="844" y="218" font-size="26" fill="#ECEAE6" font-weight="700" text-anchor="start">③ Claude</text><text x="844" y="264" font-size="20" fill="#ECEAE6" font-weight="400" text-anchor="start">連接 Google 行事曆</text><text x="844" y="300" font-size="20" fill="#ECEAE6" font-weight="400" text-anchor="start">說出日曆名稱</text><text x="844" y="336" font-size="20" fill="#ECEAE6" font-weight="400" text-anchor="start">就讀得到所有預約</text><text x="56" y="450" font-size="18" fill="#5A5955" font-weight="400" text-anchor="start">※ 代碼為範例，每個人的都不一樣，請看你自己的 Google 行事曆。</text></svg><figcaption>00-2｜預約系統怎麼連到 Claude</figcaption></figure>
+      <figure class="shot"><svg role="img" aria-label="connect" xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="Noto Sans TC,PingFang TC,Microsoft JhengHei,Noto Sans TC,Noto Sans CJK TC,sans-serif"><rect width="1200" height="560" fill="#ECEAE6"/><text x="56" y="70" font-size="18" fill="#D2400F" font-weight="700" text-anchor="start">示意圖・在 Claude 連接 Google 行事曆</text><text x="56" y="122" font-size="36" fill="#0B0B0B" font-weight="700" text-anchor="start">Customize → Connectors → Google Calendar → Connect</text><rect x="56" y="160" width="560" height="330" rx="16" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1"/><path d="M56 176q0-16 16-16h528q16 0 16 16v28h-560z" fill="#FFFFFF"/><text x="76" y="190" font-size="17" fill="#5A5955" font-weight="400" text-anchor="start">Claude ・ Customize ・ Connectors</text><rect x="68" y="212" width="536" height="64" rx="12" fill="#FFFFFF" stroke="#D2400F" stroke-width="2.5"/><text x="92" y="252" font-size="22" fill="#0B0B0B" font-weight="700" text-anchor="start">Google Calendar</text><rect x="470" y="224" width="110" height="38" rx="10" fill="#0B0B0B"/><text x="525" y="250" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">Connect</text><text x="92" y="332" font-size="22" fill="#0B0B0B" font-weight="700" text-anchor="start">Gmail</text><rect x="470" y="304" width="110" height="38" rx="10" fill="#0B0B0B"/><text x="525" y="330" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">Connect</text><text x="92" y="412" font-size="22" fill="#0B0B0B" font-weight="700" text-anchor="start">Notion</text><rect x="470" y="384" width="110" height="38" rx="10" fill="#0B0B0B"/><text x="525" y="410" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">Connect</text><rect x="660" y="160" width="480" height="64" rx="16" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1"/><circle cx="696" cy="192" r="18" fill="#D2400F"/><text x="696" y="200" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">1</text><text x="728" y="200" font-size="21" fill="#0B0B0B" font-weight="700" text-anchor="start">打開 Customize → Connectors</text><rect x="660" y="244" width="480" height="64" rx="16" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1"/><circle cx="696" cy="276" r="18" fill="#D2400F"/><text x="696" y="284" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">2</text><text x="728" y="284" font-size="21" fill="#0B0B0B" font-weight="700" text-anchor="start">Google Calendar 按 Connect</text><rect x="660" y="328" width="480" height="64" rx="16" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1"/><circle cx="696" cy="360" r="18" fill="#D2400F"/><text x="696" y="368" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">3</text><text x="728" y="368" font-size="21" fill="#0B0B0B" font-weight="700" text-anchor="start">登入 Google 帳號、按允許</text><rect x="660" y="412" width="480" height="64" rx="16" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1"/><circle cx="696" cy="444" r="18" fill="#D2400F"/><text x="696" y="452" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">4</text><text x="728" y="452" font-size="21" fill="#0B0B0B" font-weight="700" text-anchor="start">按鈕變成 Disconnect 就成功</text><text x="56" y="530" font-size="18" fill="#5A5955" font-weight="400" text-anchor="start">※ 示意圖，以 Claude 最新畫面為準。Gmail、Notion 用同樣方式連接；每次對話記得在「＋ → Connectors」打開。</text></svg><figcaption>00-2｜在 Claude 連接 Google 行事曆</figcaption></figure>
+      <figure class="shot locked"><svg role="img" aria-label="skill-use" xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="Noto Sans TC,PingFang TC,Microsoft JhengHei,Noto Sans TC,Noto Sans CJK TC,sans-serif"><rect width="1200" height="640" fill="#ECEAE6"/><text x="56" y="70" font-size="18" fill="#D2400F" font-weight="700" text-anchor="start">示意圖・匯入之後怎麼用</text><text x="56" y="122" font-size="36" fill="#0B0B0B" font-weight="700" text-anchor="start">不用特別叫它，直接講要做什麼</text><rect x="300" y="160" width="844" height="100" rx="16" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1"/><text x="328" y="202" font-size="20" fill="#ECEAE6" font-weight="400" text-anchor="start">幫我寫一支 Reel 腳本：今天幫客人做了自然款睫毛，</text><text x="328" y="236" font-size="20" fill="#ECEAE6" font-weight="400" text-anchor="start">她說第一次覺得自己眼睛這麼有神。</text><rect x="56" y="286" width="860" height="290" rx="16" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1"/><text x="84" y="332" font-size="20" fill="#D2400F" font-weight="700" text-anchor="start">（自動套用 beauty-ig-content）</text><text x="84" y="382" font-size="20" fill="#0B0B0B" font-weight="700" text-anchor="start">開頭 3 秒：「她說她第一次覺得自己眼睛這麼有神。」</text><text x="84" y="432" font-size="20" fill="#5A5955" font-weight="400" text-anchor="start">畫面 1｜做之前的素顏眼睛特寫</text><text x="84" y="482" font-size="20" fill="#5A5955" font-weight="400" text-anchor="start">畫面 2｜上睫毛過程快剪 ⋯</text><text x="84" y="532" font-size="20" fill="#5A5955" font-weight="400" text-anchor="start">結尾｜想要自然又有神的睫毛，預約連結在簡介 </text><text x="56" y="610" font-size="18" fill="#5A5955" font-weight="400" text-anchor="start">※ 範例內容。沒有自動套用時，就說「用 beauty-ig-content 這個 skill」。</text></svg><div class="veil"><span>完整內容在教學裡</span></div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band grey">
+  <div class="col">
+    <p class="eyebrow">WHAT'S INSIDE</p>
+    <h2>13 篇圖文教學</h2>
+    <p class="update">持續更新中｜11/29 新增「11 LINE 小幫手」<span class="new">NEW</span><br>11/25 新增「10 財務健檢與信用卡優惠」<span class="new">NEW</span><br>11/11 新增「09 IG 經營自動化」<span class="new">NEW</span></p>
+    <div class="toc">
+      <section><p class="g">基 礎 設 定</p>
+        <p><b>00-1</b>安裝電腦版 Claude（Mac 版不在 App Store！）</p>
+        <p><b>00-2</b>把預約和行事曆連上 Claude</p></section>
+      <section><p class="g">工 作 室 日 常</p>
+        <p><b>01</b>每天早上的行程簡報</p>
+        <p><b>02</b>空檔可預約表，30 秒做好限動圖</p>
+        <p><b>03</b>客人回訪提醒，訊息自動填好</p>
+        <p><b>04</b>用講的記帳</p>
+        <p><b>05</b>待辦自動排進行事曆</p></section>
+      <section><p class="g">文 案 與 I G</p>
+        <p><b>06</b>讓文案像你自己寫的</p>
+        <p><b>07</b>匯入專屬 skill，一句話寫 Reel</p>
+        <p><b>08</b>進階：IG 全套 13 個 skill</p></section>
+      <section><p class="g">I G 經 營 自 動 化<span class="new">NEW</span></p>
+        <p><b>09</b><span>從分析、企劃到排程發文<span class="new">NEW</span></span></p>
+        <div class="newbox">
+          <ul>
+            <li>開瀏覽器給 AI，讓它自己看 IG</li>
+            <li>健檢你的帳號：哪幾支真的中了、為什麼</li>
+            <li>對比對標帳號：同行的爆款用了什麼開場</li>
+            <li>建議與數據分析：哪裡馬上可以改</li>
+            <li>未來一個月的企劃，寫進 Notion</li>
+            <li>每天晚上自動寫好明天的發文靈感</li>
+            <li>用 IG 排程，一次排好一週</li>
+          </ul>
+        </div></section>
+      <section><p class="g">財 務 健 檢<span class="new">NEW</span></p>
+        <p><b>10</b><span>財務健檢與信用卡優惠<span class="new">NEW</span></span></p>
+        <div class="newbox">
+          <ul>
+            <li>一段指令貼給 AI，它一題一題帶你做完</li>
+            <li>收支、存款、負債健檢，公私有沒有混在一起</li>
+            <li>上網查最新信用卡優惠，排出每種開銷該刷哪張</li>
+            <li>信用卡方案切換模擬：我台新卡刷 LINE Pay 之前都沒切對</li>
+            <li>每月自動出一份財務月報</li>
+          </ul>
+        </div></section>
+      <section><p class="g">L I N E 小 幫 手<span class="new">NEW</span></p>
+        <p><b>11</b><span>傳一句話就記進 Notion<span class="new">NEW</span></span></p>
+        <div class="newbox">
+          <ul>
+            <li>在 LINE 傳「待辦 明天叫貨」，自動寫進待辦清單</li>
+            <li>到期日、分類自動判斷，「急」會標成優先</li>
+            <li>靈感隨手丟，收進「點子收集」</li>
+            <li>每天早上，今天的行程自動推到 LINE</li>
+            <li>程式碼寫好了，複製貼上就能用</li>
+          </ul>
+        </div></section>
+    </div>
+    <p class="small">每篇都有可以直接複製的指令範本，還有我自己踩過的坑。內容會持續更新，買一次就一直看得到。</p>
+  </div>
+</section>
+
+<section class="band coupon" id="price">
+  <div class="col">
+    <p class="eyebrow">GET THE GUIDE</p>
+    <h2>13 篇圖文教學，買一次一直看得到</h2>
+    <div class="ticket">
+      <div class="price"><p class="now">NT$590</p></div>
+      <p class="small">內容持續更新，之後新增的篇章也看得到。</p>
+      <a class="buy" id="buy" href="#price"><span class="en">BUY NOW</span><span class="zh">前往結帳</span></a>
+      <a class="line-btn" href="https://line.me/ti/p/~ilovemii" target="_blank" rel="noopener">有問題先 LINE 問我</a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="col">
+    <p class="eyebrow">Q &amp; A</p>
+    <h2>買之前你可能想問</h2>
+    <div>
+      <details><summary>不會寫程式也可以嗎？</summary><p>可以。全部都是打字、用講的，每一步都有圖，指令直接複製貼上就好。</p></details>
+      <details><summary>需要另外付費嗎？</summary><p>連接行事曆、Gmail 這些功能需要 Claude 的付費方案，以 Claude 官方說明為準。教學本身買一次就好。</p></details>
+      <details><summary>我不是做美業的，也適用嗎？</summary><p>適用。教學的例子來自美容工作室，但每日行程、待辦、記帳、文案、財務健檢這些，換成你自己行業的資料就能用。</p></details>
+      <details><summary>我用的不是夯客，也適用嗎？</summary><p>只要你的預約系統能同步到 Google 行事曆就可以。教學裡有教你怎麼確認。</p></details>
+      <details><summary>買了之後怎麼看？</summary><p>教學放在 Notion，線上觀看。購買時請填你的 Notion 帳號信箱，我會開通觀看權限並寄邀請信給你。</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Annmi 著作權所有 ・ 有問題歡迎私訊 IG <a href="https://www.instagram.com/an_n.mi919/" target="_blank" rel="noopener" style="color:inherit">@an_n.mi919</a></footer>
+<div class="spacer" aria-hidden="true"></div>
+
+<div class="bar">
+  <div class="in">
+    <p class="info">手把手 AI 工作流 <b>NT$590</b><br>13 篇圖文教學・持續更新</p>
+    <a class="buy" href="#price"><span class="en">BUY NOW</span><span class="zh">購買</span></a>
+  </div>
+</div>
+
+
+
+</body></html>
