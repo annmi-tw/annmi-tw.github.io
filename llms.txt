@@ -1,0 +1,19 @@
+# Annmi
+
+> Annmi 老師的官網。Annmi 是飲料店負責人、IMMII aesthetic 美容工作室負責人（睫毛管理、皮膚管理）、BANHADA 韓國睫毛管理品牌台灣總代理，也自己開發給店家和接案者用的雲端系統。強項是「連結」：從一個點延伸到所有相關的事，就算跨了產業也能串在一起。
+
+## 雲端系統（裝在使用者自己的 Google 帳號，買斷、可免費試用 7 天）
+
+- [雲端店長](https://annmi-tw.github.io/cloud-manager/)：給飲料店、餐飲和服務業的員工排休排班系統。手機畫假、抽籤排順序、自動排班、特休與出勤。基礎版 NT$1,899、完整版 NT$2,699。
+- [雲端會計](https://annmi-tw.github.io/cloud-accounting/)：雲端店長的加購會計分頁，損益表、資產負債表、營業稅試算、報稅日曆、庫存盤點，加購 NT$299。
+- [雲端記帳本](https://annmi-tw.github.io/cloud-books/)：給接案者、工作室和一人公司，私人帳和工作帳分開記，自動算損益和稅。記帳版 NT$399、完整版 NT$799。
+
+## 購物
+
+- [線上選物店](https://banhada-tw.gogoshopapp.com)：BANHADA 睫毛產品、19naaaail 穿戴甲、美甲材料用品和 3D 列印小物。
+
+## 關於
+
+- [Annmi 經歷](https://annmi-tw.github.io/about/)
+- [IMMII 課程](https://annmi-tw.github.io/immii-courses/)：準備中
+- [Instagram @an_n.mi919](https://www.instagram.com/an_n.mi919/)
