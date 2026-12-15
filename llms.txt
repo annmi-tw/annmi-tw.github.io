@@ -8,6 +8,10 @@
 - [雲端會計](https://annmi-tw.github.io/cloud-accounting/)：雲端店長的加購會計分頁，損益表、資產負債表、營業稅試算、報稅日曆、庫存盤點，加購 NT$299。
 - [雲端記帳本](https://annmi-tw.github.io/cloud-books/)：給接案者、工作室和一人公司，私人帳和工作帳分開記，自動算損益和稅。記帳版 NT$399、完整版 NT$799。
 
+## 教學
+
+- [手把手帶你打造自己的 AI 工作流](https://annmi-tw.github.io/ai-workflow/)：Notion 圖文教學，從複製指令開始一步一步打造自己的 AI 工作系統，各行各業都適用。NT$590，付一次就能一直看，用綠界付款，付款後分享到買家的 Notion email。
+
 ## 購物
 
 - [線上選物店](https://banhada-tw.gogoshopapp.com)：BANHADA 睫毛產品、19naaaail 穿戴甲、美甲材料用品和 3D 列印小物。
