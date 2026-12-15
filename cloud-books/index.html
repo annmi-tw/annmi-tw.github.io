@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雲端記帳本｜接案者與一人公司的記帳和報稅</title>
+<meta name="claude:search" content="雲端記帳本的產品介紹和購買頁，給接案者、工作室和一人公司。頁面說明私人帳和工作帳分開記、工作帳自動算損益和稅、7 天免費試用，以及記帳版和完整版兩種買斷方案，下面有常見問題。深紫色頁首加上手機畫面示意，類似軟體產品的銷售頁。">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chiron-fonts/zev-hei-tc-webfont@0.0.8/css/zevheitc_n.css">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#1f1a2b;--sub:#625b72;--line:#e6e1ee;--soft:#f5f2fa;--plum:#4a3a78;--plum2:#5b4b8a;--sun:#f2b544;--ok:#2d7a55}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'ZevHeiTC-N Web',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.in{max-width:1120px;margin:0 auto;padding:0 20px}
+.note{background:var(--sun);color:#2a2112;font-size:14px;text-align:center;padding:8px 16px}
+header{background:var(--plum);color:#fff}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;flex-wrap:wrap}
+nav b{font-size:19px}
+nav .links{display:flex;gap:18px;font-size:15px;flex-wrap:wrap}
+nav .links a{text-decoration:none;opacity:.85}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding:28px 0 56px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.12;margin:0 0 16px;font-weight:800}
+.lead{font-size:18px;opacity:.9;margin:0 0 26px;max-width:34em}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;font:inherit;font-weight:800;font-size:17px;border:0;cursor:pointer;text-decoration:none}
+.b1{background:var(--sun);color:#2a2112}
+.b2{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.small{font-size:14px;opacity:.8;margin-top:14px}
+/* 手機畫面示意 */
+.phone{justify-self:center;width:min(300px,100%);background:#fff;color:#1f1a2b;border-radius:34px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.35);border:8px solid #2a2140}
+.ph-top{display:flex;justify-content:space-between;font-size:13px;color:#625b72;margin:2px 6px 10px}
+.ph-net{background:#f5f2fa;border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.ph-net small{color:#625b72;font-size:13px}
+.ph-net div{font-size:28px;font-weight:800;color:#4a3a78;line-height:1.2}
+.bars{display:flex;align-items:flex-end;gap:6px;height:84px;padding:0 6px;margin-bottom:4px}
+.bars i{flex:1;background:#5b4b8a;border-radius:5px 5px 2px 2px}
+.bars i.now{background:#f2b544}
+.mo{display:flex;justify-content:space-between;font-size:11px;color:#8a839a;padding:0 6px;margin-bottom:10px}
+.tax{border:1px solid #e6e1ee;border-radius:14px;padding:10px 14px;font-size:14px;margin-bottom:8px}
+.tax b{display:block;font-size:13px;color:#625b72;font-weight:400}
+.tax span{font-weight:800}
+.ph-nav{display:flex;justify-content:space-around;font-size:12px;color:#8a839a;border-top:1px solid #e6e1ee;padding-top:10px;margin-top:6px}
+.ph-nav .on{color:#4a3a78;font-weight:800}
+.mark{font-size:12px;opacity:.7;text-align:center;margin-top:10px}
+section{padding:56px 0}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.2;margin:0 0 10px}
+.sec-lead{color:var(--sub);margin:0 0 28px;max-width:40em}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.who div{background:var(--soft);border-radius:16px;padding:20px}
+.who b{display:block;font-size:18px;margin-bottom:4px}
+.who p{margin:0;color:var(--sub)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.feat{border:1px solid var(--line);border-radius:18px;padding:24px}
+.feat h3{font-size:22px;margin:0 0 4px}
+.feat .tag{color:var(--sub);margin:0 0 14px}
+.feat ul{margin:0;padding-left:20px}
+.feat li{margin:6px 0}
+.ids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.ids div{background:var(--soft);border-radius:14px;padding:16px}
+.ids b{display:block;margin-bottom:2px}
+.ids p{margin:0;color:var(--sub);font-size:15px}
+.band{background:var(--plum);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.steps div{background:rgba(255,255,255,.1);border-radius:16px;padding:20px}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.steps b::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sun);color:#2a2112;margin-right:10px;font-size:16px}
+.steps p{margin:0;opacity:.88}
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.pc{display:flex;flex-direction:column}.pc ul{flex:1}
+.pc.lite{border:2px solid var(--line)}
+.pc.lite .btn{background:var(--plum);color:#fff}
+.pc .pop{display:inline-block;background:var(--sun);color:#2a2112;border-radius:8px;padding:1px 10px;font-size:13px;font-weight:800;margin-bottom:6px;align-self:flex-start}
+.upnote{margin-top:18px;background:var(--soft);border-radius:14px;padding:14px 18px}
+.pc{border-radius:18px;padding:26px}
+.pc.trial{background:var(--soft)}
+.pc.buy{background:var(--plum2);color:#fff}
+.pc h3{margin:0 0 2px;font-size:22px}
+.pc .amt{font-size:40px;font-weight:800;line-height:1.2;margin:8px 0}
+.pc .amt small{font-size:16px;font-weight:400;opacity:.8}
+.pc ul{margin:10px 0 18px;padding-left:20px}
+.pc .btn{width:100%}
+.pc.trial .btn{background:var(--plum);color:#fff}
+.tbd{display:inline-block;background:var(--sun);color:#2a2112;border-radius:8px;padding:2px 10px;font-size:14px;font-weight:800}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:800;font-size:18px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:'＋';color:var(--plum2)}
+details[open] summary::after{content:'－'}
+summary:focus-visible{outline:3px solid var(--plum2);outline-offset:2px}
+details p,details ul{margin:0 0 14px;color:var(--sub)}
+details li{margin:4px 0}
+details li b{color:var(--ink)}
+.faq{max-width:820px}
+footer{background:var(--plum);color:#fff;padding:28px 0;font-size:15px}
+footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.hero,.two,.price{grid-template-columns:minmax(0,1fr)}.pc .pop{margin-top:0}.who,.ids,.steps{grid-template-columns:minmax(0,1fr)}.hero{padding-bottom:40px}section{padding:44px 0}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<style>.abar{background:#17141c;color:#fff;font:15px/1.4 'ZevHeiTC-N Web','PingFang TC','Noto Sans TC',sans-serif}.abar .w{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.abar a{color:#fff;text-decoration:none;opacity:.85}.abar a:hover{opacity:1;text-decoration:underline}.abar .lg{font-weight:900;font-size:19px;opacity:1}.abar .lg i{font-style:normal;color:#b026ff}.abar nav{display:flex;gap:16px;flex-wrap:wrap}</style>
+<div class="abar"><div class="w"><a class="lg" href="../">Ann<i>mi</i></a><nav aria-label="主選單"><a href="../">首頁</a><a href="../cloud-manager/">雲端店長</a><a href="../cloud-accounting/">雲端會計</a><a href="../cloud-books/" aria-current="page">雲端記帳本</a><a href="../about/">Annmi 經歷</a></nav></div></div>
+<header>
+  <div class="in">
+    <nav><b>雲端記帳本</b><div class="links"><a href="#features">功能</a><a href="#price">價格</a><a href="#faq">常見問題</a></div></nav>
+    <div class="hero">
+      <div>
+        <h1>私人帳、工作帳分開記，稅幫你先算好</h1>
+        <p class="lead">給接案者、工作室和一人公司。手機隨手記一筆，工作帳自動整理每月損益、該繳的稅和報稅日期，年底不用再翻一整年的發票。</p>
+        <div class="btns">
+          <a class="btn b1" href="#price">免費試用 7 天</a>
+          <a class="btn b2" href="#price">買斷，之後不用月費</a>
+        </div>
+        <p class="small">不用綁卡。帳都存在你自己的 Google 帳號裡。</p>
+      </div>
+      <div>
+        <div class="phone" aria-label="雲端記帳本的會計畫面示意">
+          <div class="ph-top"><span>2026 年・工作室／公司</span><span>會計</span></div>
+          <div class="ph-net"><small>今年淨利</small><div>NT$ 486,200</div></div>
+          <div class="bars" aria-hidden="true"><i style="height:52%"></i><i style="height:38%"></i><i style="height:64%"></i><i style="height:48%"></i><i style="height:71%"></i><i style="height:57%"></i><i style="height:80%"></i><i style="height:62%"></i><i style="height:45%"></i><i style="height:69%"></i><i style="height:74%"></i><i class="now" style="height:58%"></i></div>
+          <div class="mo"><span>1 月</span><span>6 月</span><span>12 月</span></div>
+          <div class="tax"><b>第 4 季營業稅（小規模營業人 1%）</b><span>約 NT$ 2,860</span>，1 月 10 日前繳</div>
+          <div class="tax"><b>下一個要注意的日子</b><span>1 月 10 日</span>　繳第 4 季營業稅</div>
+          <div class="ph-nav"><span>首頁</span><span>明細</span><span>分析</span><span class="on">會計</span><span>帳戶</span></div>
+        </div>
+        <p class="mark">畫面示意，數字是範例</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="in">
+    <h2>適合這樣的你</h2>
+    <p class="sec-lead">不用幫人排班，只想把自己的錢管清楚，報稅時有人幫你整理好。</p>
+    <div class="who">
+      <div><b>接案者、自由工作者</b><p>案子收入被扣了稅和補充保費，年底報綜所稅時對得起來。</p></div>
+      <div><b>個人工作室</b><p>材料、軟體、器材都記在工作帳，私人花費分開，不會混在一起。</p></div>
+      <div><b>一人公司、小規模營業人</b><p>每季或每兩個月的營業稅先算好，報稅日期到了會提醒。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="padding-top:0">
+  <div class="in">
+    <h2>兩件事一次做好</h2>
+    <p class="sec-lead">一個網址，手機和電腦都能用。</p>
+    <div class="two">
+      <div class="feat">
+        <h3>私人記帳</h3>
+        <p class="tag">生活和工作的錢分三本帳本記</p>
+        <ul>
+          <li>私人、工作室／公司、家庭三本帳本，各有自己的帳戶、分類和預算</li>
+          <li>銀行帳戶、信用卡、現金一起看，股票和貸款算進淨資產</li>
+          <li>房租、訂閱、薪水這種固定收支，設一次就自動記</li>
+          <li>存錢目標、每月預算和分析圖，知道錢花去哪裡</li>
+        </ul>
+      </div>
+      <div class="feat">
+        <h3>工作帳會計</h3>
+        <p class="tag">工作室／公司那本帳，自動幫你整理</p>
+        <ul>
+          <li>每月、每年的收入、支出和淨利，看得到哪個月賺最多</li>
+          <li>依你的報稅身分試算該繳的稅，報稅日期列在日曆上</li>
+          <li>支出勾「有拿到發票」，營業稅會先扣掉進項稅額</li>
+          <li>一鍵匯出 CSV，直接給會計師或自己報稅用</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ids">
+      <div><b>接案者</b><p>記下每筆被扣繳的稅和二代健保補充保費，年底報綜所稅好對帳。</p></div>
+      <div><b>小規模營業人</b><p>每季營業額的 1% 先算好，扣掉發票進項的部分，沒到起徵點會提醒你免繳。</p></div>
+      <div><b>一般營業人</b><p>每兩個月的 5% 營業稅，銷項減進項，申報期限列在日曆上。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>怎麼開始</h2>
+    <p class="sec-lead" style="color:inherit;opacity:.85">安裝只要用電腦做一次，之後都用手機。</p>
+    <div class="steps">
+      <div><b>申請免費試用</b><p>填你的 Gmail，安裝信會馬上寄給你。</p></div>
+      <div><b>用電腦裝好</b><p>照信裡的步驟按「建立副本」，大約 10 分鐘。</p></div>
+      <div><b>手機打開就能記</b><p>把網址加到手機主畫面，隨時記一筆。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="in">
+    <h2>先用 7 天，喜歡再買斷</h2>
+    <p class="sec-lead"><b>線上試用和付款即將開放</b>，現在可以先 LINE 私訊我登記，開放時第一個通知你。</p>
+    <p class="sec-lead">試用期記帳和會計都能用。買斷後，試用期記的帳全部留著，不用重新記。</p>
+    <div class="price">
+      <div class="pc trial">
+        <h3>免費試用</h3>
+        <div class="amt">7 天</div>
+        <ul><li>所有功能都能用</li><li>不用綁卡，到期不會自動扣款</li><li>每個 Google 帳號可以試用一次</li></ul>
+        <a class="btn" href="https://line.me/ti/p/~ilovemii" target="_blank" rel="noopener">LINE 登記試用</a>
+      </div>
+      <div class="pc lite">
+        <h3>記帳版</h3>
+        <div class="amt">NT$ 399 <small>付一次</small></div>
+        <ul><li>私人、工作室／公司、家庭三本帳本</li><li>帳戶、信用卡、股票、貸款、預算和存錢目標</li><li>沒有會計分頁，之後想加可以再升級</li></ul>
+        <a class="btn" href="https://line.me/ti/p/~ilovemii" target="_blank" rel="noopener">LINE 詢問購買</a>
+      </div>
+      <div class="pc buy">
+        <span class="pop">記帳＋會計</span>
+        <h3>完整版</h3>
+        <div class="amt">NT$ 799 <small>付一次</small></div>
+        <ul><li>記帳版的全部功能</li><li>加上會計：每月損益、依報稅身分算稅、報稅日曆、匯出給會計師</li><li>之後的更新會自動換上，不用另外付錢</li></ul>
+        <a class="btn b1" href="https://line.me/ti/p/~ilovemii" target="_blank" rel="noopener">LINE 詢問購買</a>
+      </div>
+    </div>
+    <p class="upnote">先買記帳版，之後想用會計，再補 NT$ 400 就能升級完整版，記過的帳都會算進去。兩個版本都用綠界付款：信用卡、ATM 轉帳或超商代碼。</p>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="in faq">
+    <h2>常見問題</h2>
+    <details open>
+      <summary>為什麼要裝在自己的 Google 帳號？</summary>
+      <p>雲端記帳本是一份 Google 試算表加一段小程式，複製到你自己的 Google 帳號裡用，不是放在別人的網站上。</p>
+      <ul>
+        <li><b>帳是你的：</b>每一筆收支、帳戶和報稅資料都存在你自己的雲端硬碟，我和其他人都看不到。</li>
+        <li><b>安全有 Google 顧：</b>用你的 Google 帳號登入，可以開兩步驟驗證，跟保護你的 Gmail 一樣；打開記帳本還要再輸入你自己設的密碼。</li>
+        <li><b>不怕關站：</b>不用租伺服器，買斷後沒有月費，資料不會被收走。</li>
+        <li><b>隨時帶走：</b>每天自動備份；想交給會計師或換用別的方式，自己匯出 CSV（Excel 打得開）就好。</li>
+      </ul>
+      <p>安裝只要用電腦做一次，大約 10 分鐘，之後用手機就好。</p>
+    </details>
+    <details>
+      <summary>試用 7 天到了會怎樣？</summary>
+      <p>不會自動扣款。記的帳都還在，打開記帳本按「買斷」，付款完成後重新整理就能繼續用。</p>
+    </details>
+    <details>
+      <summary>先買記帳版，之後可以加會計嗎？</summary>
+      <p>可以。在記帳本的「設定」按「升級完整版」，補 NT$ 400，付款後重新整理就會多一個「會計」分頁，之前記的帳都會算進去。</p>
+    </details>
+    <details>
+      <summary>算出來的稅可以直接拿去報嗎？</summary>
+      <p>這是依你記的帳做的試算，幫你先知道大概要繳多少、什麼時候繳。實際金額以國稅局的稅單和申報結果為準，有特殊情況可以把匯出的檔案交給會計師確認。</p>
+    </details>
+    <details>
+      <summary>我不懂會計，用得來嗎？</summary>
+      <p>只要會記帳就好。記一筆時選收入或支出、選分類，工作帳的損益和稅會自動算。第一次打開會問你的報稅身分，之後隨時可以改。</p>
+    </details>
+    <details>
+      <summary>手機和電腦都能用嗎？</summary>
+      <p>可以。安裝要用電腦做一次，裝好後同一個網址在手機和電腦都能打開，記的帳會同步。</p>
+    </details>
+    <details>
+      <summary>忘記密碼怎麼辦？</summary>
+      <p>在安裝時那份試算表的選單按「雲端記帳本」→「忘記密碼」，新密碼會寄到你的 Gmail。</p>
+    </details>
+    <details>
+      <summary>我已經有雲端店長了，還要買嗎？</summary>
+      <p>不用。雲端店長的老闆可以直接加購私人記帳和雲端會計，跟店帳連動。雲端記帳本是給不需要排班、只想管自己帳的人。</p>
+    </details>
+  </div>
+</section>
+
+<footer><div class="in"><span>雲端記帳本　© 2026 Annmi</span><span>有問題 LINE 我：ilovemii</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,28 @@
+:root{color-scheme:light;--bg:#faf8f5;--card:#fff;--ink:#17141c;--sub:#55505e;--line:#e6e1ea;--vio:#7b1fd1;--vio2:#b026ff;--soft:#f1eaf9;--teal:#2f6b66;--plum:#4a3a78;--org:#ef6a1f;--ink2:#2b2733}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'ZevHeiTC-N Web','PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif;overflow-x:clip}
+a{color:var(--vio)}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+p{margin:0}
+.in{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{background:var(--ink);color:#fff}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:22px;letter-spacing:.02em;color:#fff;text-decoration:none}
+.logo i{font-style:normal;color:var(--vio2)}
+.top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.top nav a{color:#fff;opacity:.85;text-decoration:none}
+.top nav a:hover,.top nav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid currentColor}
+.btn.pri{background:var(--vio);border-color:var(--vio);color:#fff}
+.btn.line{background:#06c755;border-color:#06c755;color:#fff}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--vio2);outline-offset:3px}
+section{padding:clamp(44px,6vw,84px) 0}
+.tag{display:inline-block;font-size:14px;font-weight:800;color:var(--vio);background:var(--soft);border-radius:999px;padding:3px 14px}
+.lead{font-size:clamp(17px,2.2vw,19px);color:var(--sub);max-width:36em}
+footer.site{background:var(--ink);color:#d9d4e0;padding:36px 0 44px;font-size:14px}
+footer.site .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px}
+footer.site a{color:#fff}
+footer.site .links{display:flex;flex-wrap:wrap;gap:16px}
