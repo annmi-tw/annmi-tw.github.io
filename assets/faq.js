@@ -65,6 +65,8 @@
   '.faqopts .human{border-color:#06c755;color:#058a3c}' +
   '.faqopts a.line{background:#06c755;border-color:#06c755;color:#fff}' +
   '.faqopts .back{border-color:#e6e1ea;color:#55505e}' +
+  '.faqopts button:disabled{display:none}' +
+  '.faqopts:not(:has(a,button:enabled)){display:none}' +
   '@media(max-width:600px){.faqfab{width:52px;height:52px;font-size:14px}.faqbox{left:10px;right:10px;width:auto;max-width:none;height:min(520px,68vh)}}' +
   '@media print{.faqfab,.faqbox{display:none}}';
 
