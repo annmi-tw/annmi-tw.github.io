@@ -32,10 +32,11 @@
 </div>
 <script>
   (function () {
-    var id = new URLSearchParams(location.search).get('id') || '';
+    var q = new URLSearchParams(location.search);
+    var id = q.get('id') || '', b = q.get('b') || '';
     if (/^AKfyc[A-Za-z0-9_-]{20,120}$/.test(id)) {
       var f = document.getElementById('app');
-      f.src = 'https://script.google.com/macros/s/' + id + '/exec';
+      f.src = 'https://script.google.com/macros/s/' + id + '/exec' + (/^\d{1,3}$/.test(b) ? '?b=' + b : '');
       f.hidden = false;
     } else {
       document.getElementById('msg').style.display = 'block';
