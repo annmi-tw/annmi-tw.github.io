@@ -125,6 +125,35 @@ footer{padding:36px 0 120px;text-align:center;color:var(--sub);font-size:14px}
 .soon p{color:var(--sub);font-size:15px}
 .new{display:inline-block;font-size:12px;font-weight:900;color:#fff;background:#d9534f;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:3px}
 .contact{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+.lxdemo{margin:28px 0 0;display:grid;grid-template-columns:minmax(0,340px) auto minmax(0,1fr);align-items:center;gap:22px;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,32px)}
+.lx-phone{border:1.5px solid var(--ink);border-radius:26px;overflow:hidden;background:#fafaf8}
+.lx-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:#fff;font-size:15px}
+.lx-back{font-size:22px;line-height:1;color:var(--sub)}
+.lx-chat{display:flex;flex-direction:column;gap:10px;padding:16px 14px 18px;font-size:13.5px;line-height:1.6}
+.lx-chat p{margin:0;padding:9px 13px;border-radius:16px;max-width:86%;font-variant-numeric:tabular-nums}
+.lx-me{display:flex;justify-content:flex-end}
+.lx-me p{background:var(--teal);color:#fff;border-bottom-right-radius:4px}
+.lx-bot p{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;color:var(--ink)}
+.lx-arrow{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--teal);font-size:13px;font-weight:700;white-space:nowrap}
+.lx-arrow svg{width:48px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lx-sys{border-top:3px solid var(--ink);padding-top:14px}
+.lx-sys-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.lx-src{color:var(--teal);font-weight:700;border:1.5px solid var(--teal);border-radius:6px;padding:0 8px}
+.lx-date{font-size:22px;font-weight:900;margin:8px 0 10px}
+.lx-rows{margin:0}
+.lx-rows div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.lx-rows dt{color:var(--sub)}
+.lx-rows dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.lx-rows dd small{display:block;font-size:12px;font-weight:400;color:var(--teal)}
+.lx-rows .lx-sum{border-bottom:1.5px solid var(--ink)}
+.lx-rows .lx-sum dt,.lx-rows .lx-sum dd{color:var(--ink);font-weight:900;font-size:17px}
+.lx-rows .lx-ok dd{color:var(--teal)}
+.lx-month{display:flex;justify-content:space-between;margin-top:12px;font-size:14px;color:var(--sub)}
+.lx-month b{color:var(--ink)}
+.lxdemo figcaption{grid-column:1/-1;font-size:13px;color:var(--sub)}
+@media (max-width:780px){.lxdemo{grid-template-columns:1fr}.lx-phone{max-width:360px;width:100%;justify-self:center}.lx-arrow svg{transform:rotate(90deg)}.lx-arrow{flex-direction:row}}
+.soon .ic{display:flex;align-items:center;gap:10px}
+.soon .ic svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--teal);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <meta name="description" content="雲端店長：給飲料店、餐飲和服務業的員工排休排班系統。手機畫假、抽籤排順序、一鍵自動排班、特休與出勤。裝在你自己的 Google 帳號，買斷 NT$1,899 起，可免費試用 7 天。">
 <link rel="canonical" href="https://annmi-tw.github.io/cloud-manager/">
@@ -503,13 +532,41 @@ footer{padding:36px 0 120px;text-align:center;color:var(--sub);font-size:14px}
     <span class="tag">加購・LINE 小幫手</span>
     <h2 style="margin-top:12px">在 LINE 打一行字，查班表、排假、記帳</h2>
     <p class="lead" style="margin-top:10px">老闆和員工不用打開網頁，在 LINE 裡就搞定。買了基礎版或完整版的店都可以加購，<b>NT$499</b>。試用期間也能先裝來試，試用結束沒有購買的話，小幫手會一起停。</p>
+    <figure class="lxdemo" aria-label="示意：在 LINE 傳日報，雲端會計的每日結帳自動寫入">
+      <div class="lx-phone">
+        <div class="lx-bar"><span class="lx-back">‹</span><b>雲端店長小幫手</b></div>
+        <div class="lx-chat">
+          <div class="lx-me"><p>日報</p></div>
+          <div class="lx-bot"><p>長按複製下一則，填好數字整則傳回來（沒有的留空就好）</p></div>
+          <div class="lx-me"><p>日報<br>日期：12/17<br>現金：18560<br>刷卡：3240<br>行動支付：5120<br>外送平台：2680<br>支出：牛奶 960 冰塊 300<br>現金盤點：20300</p></div>
+          <div class="lx-bot"><p><b>✅ 12/17 日報記好了</b><br>營收合計 29,600<br>現金支出 1,260（牛奶 960、冰塊 300）<br>抽屜應有現金 20,300<br>現金盤點 20,300，剛好</p></div>
+        </div>
+      </div>
+      <div class="lx-arrow" aria-hidden="true"><svg viewBox="0 0 48 24"><path d="M2 12h40M34 4l8 8-8 8"/></svg><span>同一秒寫進系統</span></div>
+      <div class="lx-sys">
+        <div class="lx-sys-top"><span>雲端會計 › 每日結帳</span><span class="lx-src">來自 LINE 日報</span></div>
+        <div class="lx-date">12 月 17 日（四）</div>
+        <dl class="lx-rows">
+          <div><dt>現金</dt><dd>18,560</dd></div>
+          <div><dt>刷卡</dt><dd>3,240</dd></div>
+          <div><dt>行動支付</dt><dd>5,120</dd></div>
+          <div><dt>外送平台</dt><dd>2,680</dd></div>
+          <div class="lx-sum"><dt>營收合計</dt><dd>29,600</dd></div>
+          <div><dt>現金支出・原物料</dt><dd>−1,260</dd></div>
+          <div><dt>抽屜應有現金</dt><dd>20,300<small>含零用金 3,000</small></dd></div>
+          <div class="lx-ok"><dt>現金盤點</dt><dd>20,300<small>差額 0</small></dd></div>
+        </dl>
+        <div class="lx-month"><span>本月損益</span><b>已自動更新</b></div>
+      </div>
+      <figcaption>示意畫面，數字都是範例。收款方式照你在雲端會計設定的項目，範本也會跟著變。</figcaption>
+    </figure>
     <div class="soon">
-      <div><b>老闆和店長</b><p>傳「班表 明天」「班表 下週」馬上回你班表，還沒公布的也看得到。傳「今天誰上班」「12/20 誰休假」。傳「畫假 小美 12/5 12/12」幫員工排假，可以加特休、例假、休息日。員工送出申請時，LINE 會提醒你審核。</p></div>
-      <div><b>員工（老闆可以選擇開放）</b><p>私訊「綁定 姓名 密碼」就能用，密碼就是雲端店長的登入密碼。傳「班表」「我的假」查自己的班和假，傳「畫假 12/20」自己畫假。在群組傳「#班表」「#畫假 12/5」也可以，其他聊天小幫手不會讀、不會回。</p></div>
-      <div><b>LINE 會主動通知</b><p>輪到你畫假、班表公布、換班和代班的邀請與結果、申請通過或沒通過，還有給員工的鼓勵小卡。</p></div>
-      <div><b>有加購雲端會計的店</b><p>傳「日報」拿到範本，填好整則傳回來就結好今天的帳；也可以傳「結帳 現金12000 刷卡3000」。傳「記 800 瓦斯」「收入 500 賣冰」記一筆店帳，傳「本月損益」馬上知道這個月賺多少。</p></div>
-      <div><b>有加購私人記帳的店</b><p>傳「私 120 午餐」「私 收入 3000 獎金」，私人帳跟店帳分開記。</p></div>
-      <div><b>安裝前要知道</b><p>小幫手裝在你自己的 LINE 官方帳號和你自己的 Google，資料都在你手上。安裝精靈三個步驟帶你裝好，會自動連上雲端店長。LINE 官方帳號每月主動推播有則數上限，系統會顯示本月已推播幾則，回覆訊息不算。</p></div>
+      <div><b class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>老闆和店長</b><p>傳「班表 明天」「班表 下週」馬上回你班表，還沒公布的也看得到。傳「今天誰上班」「12/20 誰休假」。傳「畫假 小美 12/5 12/12」幫員工排假，可以加特休、例假、休息日。員工送出申請時，LINE 會提醒你審核。</p></div>
+      <div><b class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>員工（老闆可以選擇開放）</b><p>私訊「綁定 姓名 密碼」就能用，密碼就是雲端店長的登入密碼。傳「班表」「我的假」查自己的班和假，傳「畫假 12/20」自己畫假。在群組傳「#班表」「#畫假 12/5」也可以，其他聊天小幫手不會讀、不會回。</p></div>
+      <div><b class="ic"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>LINE 會主動通知</b><p>輪到你畫假、班表公布、換班和代班的邀請與結果、申請通過或沒通過，還有給員工的鼓勵小卡。</p></div>
+      <div><b class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>有加購雲端會計的店</b><p>傳「日報」拿到範本，填好整則傳回來就結好今天的帳；也可以傳「結帳 現金12000 刷卡3000」。傳「記 800 瓦斯」「收入 500 賣冰」記一筆店帳，傳「本月損益」馬上知道這個月賺多少。</p></div>
+      <div><b class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/><path d="M6 6l9-3 1.5 3"/></svg>有加購私人記帳的店</b><p>傳「私 120 午餐」「私 收入 3000 獎金」，私人帳跟店帳分開記。</p></div>
+      <div><b class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg>安裝前要知道</b><p>小幫手裝在你自己的 LINE 官方帳號和你自己的 Google，資料都在你手上。安裝精靈三個步驟帶你裝好，會自動連上雲端店長。LINE 官方帳號每月主動推播有則數上限，系統會顯示本月已推播幾則，回覆訊息不算。</p></div>
     </div>
     <p style="margin-top:18px"><a class="btn pri" style="min-height:44px;padding:0 18px;font-size:16px" href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">想加購，LINE 問我</a></p>
   </div>
