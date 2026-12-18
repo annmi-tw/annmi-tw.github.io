@@ -52,6 +52,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 #metrics i.w{background:var(--warn)}#metrics i.n{background:#a39484}
 #metrics b{display:block}
 #metrics span{color:var(--mut);font-size:14px}
+#eyetype{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+#eyetype li{background:var(--bg);border-left:4px solid var(--acc);border-radius:8px;padding:8px 10px;font-size:14px}
+#eyetype b{display:block;font-size:15px}#eyetype span{color:var(--mut);font-size:13.5px}
 #rec{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 #rec li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 #rec li.cur{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
@@ -100,6 +103,8 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
       </section>
       <section class="card">
         <div class="now" id="now"></div>
+        <h2>眼型判斷 <small>Eye type (BANHADA handout)</small></h2>
+        <ul id="eyetype"></ul>
         <h2>可以用的墊片 <small>Rods that fit this eye</small></h2>
         <ol id="rec"></ol>
         <p class="cap" style="margin-bottom:14px">依目前眼型和睫毛長度的模擬數值判斷：包覆長度、背面是否服貼、底部是否能繞出壓睫。Judged by simulation: lash coverage, whether the back sits flush, and whether the base clears a pressed lid.</p>
@@ -128,7 +133,8 @@ const OPT={
   eye:[['closed','閉眼（操作時）Closed (during treatment)'],['open','睜眼 Open']],
   fold:[['single','單眼皮 Monolid'],['inner','內雙 Inner fold'],['double','雙眼皮 Double lid']],
   ball:[['sunk','凹陷 Deep-set'],['normal','正常 Normal'],['bulge','突出 Prominent']],
-  press:[['none','沒有壓睫 None'],['light','輕微壓睫 Slight'],['heavy','明顯壓睫 Heavy']]
+  press:[['none','沒有壓睫 None'],['light','輕微壓睫 Slight'],['heavy','明顯壓睫 Heavy']],
+  inner:[['no','沒有 No'],['yes','有（蒙古摺／眼頭壓睫）Yes (epicanthic fold)']]
 };
 const PROF={C:{a:.5,b:.5,H:.6,T:.3},U:{a:.5,b:.5,H:.62,T:.19},L:{a:.3,b:2.2,H:.95,T:.17},LU:{a:.42,b:1.3,H:.8,T:.21},CL:{a:.45,b:1.0,H:.82,T:.26},DROP:{a:.4,b:.75,H:.6,T:.3},D:{a:.35,b:1.1,H:.62,T:.33}};
 const tw=(q,h,t)=>({...q,H:q.H*h,T:q.T*t});
@@ -137,27 +143,27 @@ const SZ=(names,f)=>names.map((n,i)=>[n,f[i]]);
 const mix=(p,q,t)=>({a:lerp(p.a,q.a,t),b:lerp(p.b,q.b,t),H:lerp(p.H,q.H,t),T:lerp(p.T,q.T,t)});
 const PADS={
   none:{n:'不放墊片 No rod',c:'#999'},
-  duck:{n:'鴨鴨 DUCK ROD',c:'#F2C33E',d:'U 型 U-type',p:()=>PROF.U,sz:SZ(['1','2','3','4','5'],[.83,.91,1,1.14,1.24]),def:'5'},
-  biscuit:{n:'餅乾 BISCUIT ROD',c:'#4FC44F',d:'眼頭 C 型、眼尾 LU 型 C at the inner end, LU at the outer end',p:x=>mix(PROF.C,PROF.LU,sm(-.6,.6,x)),sz:SZ(['1','2','3','4','5'],[.78,.88,1,1.12,1.25]),def:'3'},
-  cheese:{n:'起士 CHEESE ROD',c:'#F0883C',d:'LU 型，眼頭薄、眼尾厚 LU-type, thin inner end, thick outer end',p:x=>tw(PROF.LU,lerp(.8,1.05,sm(-1,1,x)),lerp(.65,1.1,sm(-1,1,x))),sz:SZ(['1','2','3','4','5'],[.87,.94,1,1.05,1.09]),def:'2'},
-  peanut1:{n:'花生一代 PEANUT ROD S1',c:'#4FBDE6',d:'C 型飽滿月牙（數字越小越大）Full C crescent (smaller number = bigger rod)',p:()=>({...PROF.C,H:.55,T:.27}),sz:SZ(['5','4','3','2','1'],[.83,.91,1,1.1,1.18]),def:'2'},
-  peanut2:{n:'花生二代 PEANUT ROD S2',c:'#9B5DE5',d:'水滴 C 型，底部圓滾飽滿 Water-drop C, round and full at the base',p:x=>tw(PROF.DROP,lerp(.85,1,sm(-1,1,x)),lerp(.75,1,sm(-1,1,x))),sz:SZ(['1','2','3','4','5','6','7','8'],[.6,.69,.8,.94,1.08,1.18,1.29,1.39]),def:'5'},
-  bagel:{n:'貝果 BAGEL ROD',c:'#F47A55',d:'眼頭眼尾 U、中間 C（U → C → U）U at both ends, C in the middle',p:x=>mix(PROF.U,PROF.C,Math.exp(-3*x*x)),sz:SZ(['S','M','XM','L','LX'],[.87,.93,1,1.07,1.14]),def:'LX'},
-  butter1:{n:'奶油一代 BUTTER ROD 1',c:'#E8434A',d:'L 型，中段飽滿 L-type, full in the middle',p:x=>tw(PROF.L,1,.8+.3*(1-x*x)),sz:SZ(['S','m','m1','m2','L'],[.875,.94,1,1.06,1.14]),def:'L'},
-  butter2:{n:'奶油二代 BUTTER ROD 2',c:'#B57BE8',d:'L 型，眼頭和毛尖更寬 L-type, wider at the ends and tips',p:x=>tw({...PROF.L,a:.32,b:1.8},1,1.25*(.85+.15*(1-x*x))),sz:SZ(['1','2','3','4','5','6'],[.82,.89,.96,1.03,1.1,1.18]),def:'6'},
-  sand:{n:'三明治 SAND ROD',c:'#C98AD6',d:'LU 型，眼頭眼尾同寬 LU-type, same width at both ends',p:()=>PROF.LU,sz:SZ(['1','2','3','4','5','6','7','8'],[.69,.77,.87,.96,1.04,1.12,1.21,1.3]),def:'6'},
-  s777:{n:'777 ROD（新版 New）',c:'#EEC11A',d:'CL 型，胖魚身＋超長尾巴 CL-type, chubby body with an extra-long tail',p:x=>tw(PROF.CL,lerp(1,.7,sm(.1,.9,x)),lerp(1,.45,sm(0,.9,x))),sz:SZ(['1','2','3','4','5','6','7'],[.69,.79,.89,1,1.11,1.22,1.32]),def:'7'},
-  pudding:{n:'布丁 PUDDING ROD',c:'#F28DBA',d:'D 型、底部帶 J，像水滴一樣收束毛髮，適合壓睫嚴重的睫毛 D-type with a J at the base; gathers lashes like a drop, for lashes pressed down by the lid',p:x=>tw(PROF.D,lerp(.85,1.05,sm(-1,1,x)),lerp(.75,1.05,sm(-1,1,x))),sz:SZ(['1','2','3','4','5','6','7','8','9','10'],lin(.69,1.31,10)),def:'10'}
+  duck:{t:'U',n:'鴨鴨 DUCK ROD',c:'#F2C33E',d:'U 型 U-type',p:()=>PROF.U,sz:SZ(['1','2','3','4','5'],[.83,.91,1,1.14,1.24]),def:'5'},
+  biscuit:{t:'C/LU',n:'餅乾 BISCUIT ROD',c:'#4FC44F',d:'眼頭 C 型、眼尾 LU 型 C at the inner end, LU at the outer end',p:x=>mix(PROF.C,PROF.LU,sm(-.6,.6,x)),sz:SZ(['1','2','3','4','5'],[.78,.88,1,1.12,1.25]),def:'3'},
+  cheese:{t:'LU',n:'起士 CHEESE ROD',c:'#F0883C',d:'LU 型，眼頭薄、眼尾厚 LU-type, thin inner end, thick outer end',p:x=>tw(PROF.LU,lerp(.8,1.05,sm(-1,1,x)),lerp(.65,1.1,sm(-1,1,x))),sz:SZ(['1','2','3','4','5'],[.87,.94,1,1.05,1.09]),def:'2'},
+  peanut1:{t:'C',n:'花生一代 PEANUT ROD S1',c:'#4FBDE6',d:'C 型飽滿月牙（數字越小越大）Full C crescent (smaller number = bigger rod)',p:()=>({...PROF.C,H:.55,T:.27}),sz:SZ(['5','4','3','2','1'],[.83,.91,1,1.1,1.18]),def:'2'},
+  peanut2:{t:'C',n:'花生二代 PEANUT ROD S2',c:'#9B5DE5',d:'水滴 C 型，底部圓滾飽滿 Water-drop C, round and full at the base',p:x=>tw(PROF.DROP,lerp(.85,1,sm(-1,1,x)),lerp(.75,1,sm(-1,1,x))),sz:SZ(['1','2','3','4','5','6','7','8'],[.6,.69,.8,.94,1.08,1.18,1.29,1.39]),def:'5'},
+  bagel:{t:'U/C',n:'貝果 BAGEL ROD',c:'#F47A55',d:'眼頭眼尾 U、中間 C（U → C → U）U at both ends, C in the middle',p:x=>mix(PROF.U,PROF.C,Math.exp(-3*x*x)),sz:SZ(['S','M','XM','L','LX'],[.87,.93,1,1.07,1.14]),def:'LX'},
+  butter1:{t:'L',n:'奶油一代 BUTTER ROD 1',c:'#E8434A',d:'L 型，中段飽滿 L-type, full in the middle',p:x=>tw(PROF.L,1,.8+.3*(1-x*x)),sz:SZ(['S','m','m1','m2','L'],[.875,.94,1,1.06,1.14]),def:'L'},
+  butter2:{t:'L',n:'奶油二代 BUTTER ROD 2',c:'#B57BE8',d:'L 型，眼頭和毛尖更寬 L-type, wider at the ends and tips',p:x=>tw({...PROF.L,a:.32,b:1.8},1,1.25*(.85+.15*(1-x*x))),sz:SZ(['1','2','3','4','5','6'],[.82,.89,.96,1.03,1.1,1.18]),def:'6'},
+  sand:{t:'LU',n:'三明治 SAND ROD',c:'#C98AD6',d:'LU 型，眼頭眼尾同寬 LU-type, same width at both ends',p:()=>PROF.LU,sz:SZ(['1','2','3','4','5','6','7','8'],[.69,.77,.87,.96,1.04,1.12,1.21,1.3]),def:'6'},
+  s777:{t:'CL',n:'777 ROD（新版 New）',c:'#EEC11A',d:'CL 型，胖魚身＋超長尾巴 CL-type, chubby body with an extra-long tail',p:x=>tw(PROF.CL,lerp(1,.7,sm(.1,.9,x)),lerp(1,.45,sm(0,.9,x))),sz:SZ(['1','2','3','4','5','6','7'],[.69,.79,.89,1,1.11,1.22,1.32]),def:'7'},
+  pudding:{t:'D',n:'布丁 PUDDING ROD',c:'#F28DBA',d:'D 型、底部帶 J，像水滴一樣收束毛髮，適合壓睫嚴重的睫毛 D-type with a J at the base; gathers lashes like a drop, for lashes pressed down by the lid',p:x=>tw(PROF.D,lerp(.85,1.05,sm(-1,1,x)),lerp(.75,1.05,sm(-1,1,x))),sz:SZ(['1','2','3','4','5','6','7','8','9','10'],lin(.69,1.31,10)),def:'10'}
 };
 const padSize=(p,z)=>{const P=PADS[p];if(!P.sz)return 1;const f=P.sz.find(s=>s[0]===z);return f?f[1]:1};
-let S={eye:'closed',fold:'double',thick:30,puffy:0,hood:0,press:'none',ball:'normal',lash:10,foll:10,pad:'butter1',size:'L',gap:0,view:'q'};
+let S={eye:'closed',fold:'double',thick:30,puffy:0,hood:0,press:'none',inner:'no',ball:'normal',lash:10,foll:10,pad:'butter1',size:'L',gap:0,view:'q'};
 const fixPad=()=>{if(!PADS[S.pad])S.pad='butter1';const P=PADS[S.pad];if(P.sz&&!P.sz.some(s=>s[0]===S.size))S.size=P.def};
 
 /* ---------- panel ---------- */
 const seg=(k,title)=>`<div class="grp"><h3>${title}</h3><div class="seg" data-k="${k}">${OPT[k].map(([v,t])=>`<button data-v="${v}">${t}</button>`).join('')}</div></div>`;
 const rng=(k,title,min,max,step,lo,hi)=>`<div class="rng grp"><label for="r_${k}"><span>${title}</span><output id="o_${k}"></output></label><input type="range" id="r_${k}" min="${min}" max="${max}" step="${step}"><small><span>${lo}</span><span>${hi}</span></small></div>`;
 $('panel').innerHTML=
-  seg('eye','眼睛 Eye')+seg('fold','眼皮褶 Eyelid fold')+rng('thick','眼皮厚度 Lid thickness',0,100,1,'薄 Thin','厚 Thick')+rng('puffy','泡眼程度 Puffiness',0,100,1,'沒有 None','明顯 Strong')+rng('hood','下垂程度 Hooding',0,100,1,'沒有 None','明顯 Strong')+seg('press','壓睫（眼皮壓住睫毛根部）Lid pressing on lash roots')+seg('ball','眼球 Eyeball')+
+  seg('eye','眼睛 Eye')+seg('fold','眼皮褶 Eyelid fold')+rng('thick','眼皮厚度 Lid thickness',0,100,1,'薄 Thin','厚 Thick')+rng('puffy','泡眼程度 Puffiness',0,100,1,'沒有 None','明顯 Strong')+rng('hood','下垂程度 Hooding',0,100,1,'沒有 None','明顯 Strong')+seg('press','壓睫（眼皮壓住睫毛根部）Lid pressing on lash roots')+seg('inner','眼頭看不到睫毛根部 Inner corner roots hidden')+seg('ball','眼球 Eyeball（凹陷＝眉骨突出／眼窩深 Deep-set = high brow bone）')+
   rng('lash','最長睫毛 Longest lash',6,14,.5,'6 mm','14 mm')+
   rng('foll','毛囊方向 Follicle direction',-40,40,1,'↓ 下垂 Downward','往上 Upward ↑')+
   `<div class="grp"><h3>墊片 Rod</h3><div class="seg" data-k="pad">${Object.entries(PADS).map(([v,p])=>`<button data-v="${v}"><span class="chip" style="background:${p.c}"></span>${p.n}</button>`).join('')}</div><p class="paddesc" id="paddesc"></p></div>`+
@@ -193,6 +199,7 @@ function rUp(th,phi){
   const t=.03+.04*k+.12*k*bump(d,.35,.32)+.3*pf*bump(d,.3,.2)+.21*hd*bump(d,.14,.13)*(.45+.55*sm(-.2,.8,x));
   let r=RS+.015+t*m*L+(1-L)*.06;
   r+=PRESS()*bump(d,.07,.07)*L*(.7+.3*sm(-.6,.6,x));
+  if(S.inner==='yes')r+=.13*bump(d,.06,.07)*L*sm(-.15,-.75,x);
   const[dc,dep]=CREASE[S.fold];
   const dcc=CLOSED()?dc+.3:dc;
   if(dep)r-=dep*bump(d,dcc,.03)*L;
@@ -362,35 +369,61 @@ function eyeShape(){
   const ke=S.eye;S.eye='open';
   const th=0,p0=phiU(th),M=margin(th),zR=M.z;let over=-9,cover=-9;
   for(let k=1;k<=80;k++){const phi=p0+.8*k/80,z=pt(th,phi,rUp(th,phi)).z-zR;if(phi-p0>=.18)over=Math.max(over,z);else cover=Math.max(cover,z)}
-  S.eye=ke;return{over,cover};
+  S.eye=ke;
+  const f={puffy:over>.05,pressed:cover>.04,inner:S.inner==='yes',deep:S.ball==='sunk',bulge:S.ball==='bulge'};
+  f.big=f.puffy||f.pressed||f.inner||f.deep;
+  return{over,cover,f};
+}
+/* rules from the BANHADA handout (eye-type judgement and rod choice) */
+const RULES={
+  std:['標準眼型 Standard eye','看得到睫毛根部、眼皮厚度適中：依客人喜好選形狀，依睫毛長度選尺寸，睫毛約蓋到墊片六到十成。Roots visible, normal lid: choose the shape by preference and the size by lash length; lashes should cover about 60–100% of the rod.'],
+  puffy:['泡眼／眼皮肥厚 Puffy or thick lid','平視時眼皮超出睫毛根部的垂直線：選路徑較遠的 C 型墊片，或大一兩號。The lid passes the vertical line at the roots: pick a C-type rod with a longer path, or go 1–2 sizes up.'],
+  pressed:['上眼瞼壓睫 Lid presses on the roots','選較大尺寸，或底部較寬、能讓睫毛繞出的墊片。Pick a bigger size, or a rod with a wider base so lashes wrap out.'],
+  inner:['蒙古摺／眼頭壓睫 Epicanthic fold','眼頭看不到睫毛根部：選較大尺寸或形狀繞出，並以整雙眼最嚴苛的條件挑選。Inner-corner roots hidden: go bigger or pick a shape that wraps out, judging by the most demanding part of the eye.'],
+  deep:['眉骨突出／眼窩深 High brow bone, deep-set eye','睫毛末端可能倒捲碰到眼皮：選大 1–2 號的墊片。Lash tips may curl back onto the lid: go 1–2 sizes up.'],
+  bulge:['凸眼 Prominent eye','讓睫毛往外延伸約 45°：用 C／L 弧度較大的正常尺寸墊片。Let lashes extend outward about 45°: use a normal-size rod with a strong C or L curve.']
+};
+const isC=t=>/C|D/.test(t),isCL=t=>/C|L|D/.test(t),headC=p=>['biscuit','peanut1','peanut2','s777','pudding'].includes(p);
+function judge(p,r,W,need,push,f,rc){
+  const inN=r>=.6&&r<=1.0,inB=r>=.45&&r<=.85,t=PADS[p].t,why=[],bad=[];
+  if(r>1.0)bad.push('睫毛超過墊片 Lashes exceed the rod');
+  if(rc>1.05)bad.push('眼頭／眼尾睫毛超過墊片 Corner lashes exceed the rod');
+  if(!f.big&&!f.bulge){if(inN)why.push('尺寸合適 Right size');else if(r<.6)bad.push('墊片太大 Rod too big')}
+  if(f.puffy){if(isC(t)&&inN)why.push('C 型路徑較遠 Long C path');else if(inB)why.push('大一兩號 1–2 sizes up');else bad.push('泡眼：需 C 型或大一兩號 Needs C-type or bigger')}
+  if(f.pressed){if(inB)why.push('較大尺寸繞出壓睫 Bigger size clears the lid');else if(W>=need&&inN)why.push('底部夠寬 Wide base');else bad.push('壓睫：需較大或底部較寬 Needs bigger or wider base')}
+  if(f.inner){if(inB)why.push('較大尺寸繞出眼頭 Bigger size clears the inner corner');else if(headC(p)&&inN)why.push('眼頭 C 型繞出 C at the inner end');else bad.push('眼頭壓睫：需較大或眼頭 C 型 Needs bigger or C at the inner end')}
+  if(f.deep){if(inB)why.push('大 1–2 號 1–2 sizes up');else bad.push('眼窩深：需大 1–2 號 Needs 1–2 sizes up')}
+  if(f.bulge){if(isCL(t)&&(f.big?inB:inN))why.push('C／L 弧度 C or L curve');else bad.push(isCL(t)?'凸眼：用正常尺寸 Use normal size':'凸眼：需 C／L 弧度 Needs a C or L curve')}
+  if(push>.2)bad.push('墊片被眼皮頂開 Lid pushes the rod away');
+  const ctr=f.big?.65:.8;
+  return{ok:!bad.length,why,bad,err:bad.length+Math.abs(r-ctr)};
 }
 function calc(pad,size,gap,es){
   const keep=[S.pad,S.size,S.gap];S.pad=pad;S.size=size;S.gap=gap;
-  es=es||eyeShape();const{over,cover}=es;
+  es=es||eyeShape();const{over,cover,f}=es;
   const th=0,M=margin(th),zR=M.z;
   const Lc=lashLen(0),fr=padFrame(th),pressed=cover>.04,need=2*cover+.05;
-  const arcOf=t=>{const f=padFrame(t);if(!f)return 0;let a=margin(t).distanceTo(f.F(0)),pv=f.F(0);for(let j=1;j<=30;j++){const q=f.F(j/30);a+=q.distanceTo(pv);pv=q}return a};
-  let push=0,ratio=null,arc=0,W=0,err=0;
+  const arcOf=t=>{const g=padFrame(t);if(!g)return 0;let a=margin(t).distanceTo(g.F(0)),pv=g.F(0);for(let j=1;j<=30;j++){const q=g.F(j/30);a+=q.distanceTo(pv);pv=q}return a};
+  let push=0,ratio=null,arc=0,W=0,J={ok:false,why:[],bad:[],err:9};
   if(fr){
     arc=arcOf(0);ratio=Lc/arc;push=fr.rootGap;
     W=fr.q.T*(.3**fr.q.a*.7**fr.q.b)/fr.q.fm;
-    err+=Math.max(0,Math.abs(ratio-.95)-.12);for(const x of[-.6,.6]){const A=arcOf(x*TH);if(A){const r=lashLen(x)/A;err+=(Math.max(0,.5-r)+Math.max(0,r-1.3))/2}}
-    if(push>.12)err+=(push-.12)*4;
-    if(pressed&&W<need)err+=.2+(need-W)*4;
+    let rc=0;for(const x of[-.6,.6]){const A=arcOf(x*TH);if(A)rc=Math.max(rc,lashLen(x)/A)}
+    J=judge(pad,ratio,W,need,push,f,rc);
   }
   [S.pad,S.size,S.gap]=keep;
-  return{M,zR,over,cover,Lc,fr,pressed,need,push,ratio,arc,W,err};
+  return{M,zR,over,cover,f,Lc,fr,pressed,need,push,ratio,arc,W,J,err:J.err};
 }
 let showAll=false;
 function recommend(){
-  const es=eyeShape();
+  const es=eyeShape(),f=es.f;
+  const keys=Object.keys(f).filter(k=>f[k]&&RULES[k]);
+  $('eyetype').innerHTML=(keys.length?keys:['std']).map(k=>`<li><b>${RULES[k][0]}</b><span>${RULES[k][1]}</span></li>`).join('');
   const all=Object.keys(PADS).filter(p=>p!=='none').map(p=>PADS[p].sz.map(s=>s[0]).map(z=>({p,z,...calc(p,z,0,es)})).sort((a,b)=>a.err-b.err)[0]).sort((a,b)=>a.err-b.err);
   const ord=Object.keys(PADS);
-  const ok=all.filter(r=>r.err<.02).sort((a,b)=>ord.indexOf(a.p)-ord.indexOf(b.p)),no=all.filter(r=>r.err>=.02);
+  const ok=all.filter(r=>r.J.ok).sort((a,b)=>ord.indexOf(a.p)-ord.indexOf(b.p)),no=all.filter(r=>!r.J.ok);
   const row=(r,good)=>{
-    const why=[`包覆 Coverage ${Math.round(r.ratio*100)}%`];
-    if(r.pressed)why.push(r.W>=r.need?'底部夠寬可繞出壓睫 Base clears the pressed lid':'底部偏窄 Base too narrow');
-    why.push(r.push>.12?'根部離開眼皮 Lifts off at the root':'背面服貼 Back sits flush');
+    const why=[`包覆 Coverage ${Math.round(r.ratio*100)}%`].concat(good?r.J.why:r.J.bad);
     const on=S.pad===r.p&&S.size===r.z;
     return`<li class="${on?'cur':''} ${good?'good':'bad'}"><span class="chip" style="background:${PADS[r.p].c}"></span><div><b>${good?'✓ ':''}${PADS[r.p].n}・${r.z}</b><span>${why.join('・')}</span></div><button data-apply="${r.p}|${r.z}"${on?' class="on" disabled':''}>${on?'模擬中 Shown':'套用 Apply'}</button></li>`};
   const okList=showAll?ok:ok.slice(0,5);
@@ -419,9 +452,9 @@ function analyse(){
     out.push(S.gap>.25?['w',`墊片離根部 ${S.gap.toFixed(1)} mm Rod is away from the roots`,'根部捲不到，位置擺放最關鍵：盡可能貼合睫毛根部。Roots won\'t lift; placement matters most, keep the rod right at the roots.']:['o','墊片貼合根部 Rod sits at the roots','位置正確。Placement is correct.']);
     out.push(push>.12?['w',`墊片根部離開眼皮 ${mm(push)} mm Rod lifts off near the root`,'眼皮鼓起的地方把墊片往前頂，墊片下緣和根部之間空出來，根部捲不到；可試底部較寬或較矮的墊片。The lid bulge tips the rod forward and leaves a gap at the root; try a rod with a wider base or a lower height.']:['o','墊片背面服貼眼皮 Back of the rod sits flush','墊片靠在眼皮上，根部沒有空隙。The rod rests on the lid with no gap at the root.']);
     const pct=Math.round(ratio*100);
-    out.push(ratio<.75?['w',`睫毛包覆 ${pct}%：偏短 Lashes too short`,`中間睫毛約 ${mm(Lc)} mm，墊片弧長約 ${mm(arc)} mm，捲不到墊片頂端；可試小一號或高度較低的墊片。Middle lashes about ${mm(Lc)} mm vs rod arc ${mm(arc)} mm; try a size smaller or a lower rod.`]
-      :ratio>1.2?['w',`睫毛包覆 ${pct}%：超出 Lashes too long`,`中間睫毛約 ${mm(Lc)} mm，比墊片弧長 ${mm(arc)} mm 長，尾端會折到眼皮上；可試大一號或較高的墊片。Middle lashes about ${mm(Lc)} mm, longer than the rod arc ${mm(arc)} mm; try a size up or a taller rod.`]
-      :['o',`睫毛包覆 ${pct}%：合適 Good coverage`,`中間睫毛約 ${mm(Lc)} mm，墊片弧長約 ${mm(arc)} mm，睫毛能順著弧度貼到頂端。Middle lashes about ${mm(Lc)} mm, rod arc about ${mm(arc)} mm: lashes follow the curve to the top.`]);
+    out.push(ratio>1?['w',`睫毛包覆 ${pct}%：睫毛超過墊片 Lashes exceed the rod`,`中間睫毛約 ${mm(Lc)} mm，比墊片弧長 ${mm(arc)} mm 長。睫毛不可超過墊片，請換大一號。Middle lashes about ${mm(Lc)} mm, longer than the rod arc ${mm(arc)} mm. Lashes must not pass the rod: go one size up.`]
+      :ratio<.45?['w',`睫毛包覆 ${pct}%：墊片太大 Rod too big`,`中間睫毛約 ${mm(Lc)} mm，墊片弧長約 ${mm(arc)} mm，睫毛只蓋到墊片一小段；可換小一號。Lashes cover only a small part of the rod (${mm(Lc)} vs ${mm(arc)} mm); try a size smaller.`]
+      :['o',`睫毛包覆 ${pct}%：${ratio>=.6?'正常尺寸 Normal size':'大一兩號的效果 1–2 sizes up'}`,`中間睫毛約 ${mm(Lc)} mm，墊片弧長約 ${mm(arc)} mm。尺寸越大，捲度越溫和、越往外延伸。Middle lashes about ${mm(Lc)} mm, rod arc about ${mm(arc)} mm. A bigger rod gives a softer curl that extends further out.`]);
   }else out.push(['n','尚未放墊片 No rod yet','從右側選一款墊片，看包覆與服貼程度。Pick a rod to see coverage and fit.']);
   $('metrics').innerHTML=out.map(([c,t,d])=>`<li><i class="${c==='w'?'w':c==='n'?'n':''}"></i><div><b>${t}</b><span>${d}</span></div></li>`).join('');
 
