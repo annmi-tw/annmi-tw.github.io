@@ -6,8 +6,9 @@
 <title>睫毛墊片 3D 模擬 Lash Rod 3D Simulator｜BANHADA</title>
 <meta name="description" content="可旋轉的 3D 眼睛模型：切換睜眼／閉眼、眼皮型態、眼球凹陷或突出、睫毛長度與毛囊方向，放上 BANHADA 墊片看弧度與包覆是否合適。Rotatable 3D eye: open or closed eye, lid type, eyeball depth, lash length and direction, with BANHADA lash-lift rods.">
 <meta name="claude:search" content="雙語（中英）3D 眼睛模擬器，用來模擬 BANHADA 睫毛翹睫墊片放上眼皮的弧度：可選睜眼或閉眼（操作時閉眼）、單眼皮／內雙／雙眼皮、眼皮厚度、泡眼、下垂、壓睫、眼球凹陷或突出、睫毛長度、毛囊方向，墊片有鴨鴨、餅乾、起士、花生一代、花生二代、貝果、奶油一代、奶油二代、三明治、777、布丁，各款可選實際尺寸。附側面剖面圖、推薦墊片與判斷結果。">
-<link rel="icon" href="../../assets/site-icon.png">
-<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="icon" href="../../assets/banhada-icon.png">
+<link rel="apple-touch-icon" href="../../assets/banhada-apple-touch-icon.png">
+<meta property="og:image" content="https://annmi-tw.github.io/assets/banhada-og.png">
 <link rel="canonical" href="https://annmi-tw.github.io/banhada/simulator/">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chiron-fonts/zev-hei-tc-webfont@0.0.8/css/zevheitc_n.css">
 <style>
@@ -25,10 +26,14 @@ header.sh p{margin:0;color:var(--mut);font-size:14px}
 body.embed header.sh{display:none}
 body.embed .simwrap{padding-top:4px}
 body.embed .stage{height:520px}
+@media(max-width:700px){body.embed .stage{height:420px;min-height:0}}
 .simwrap{max-width:1320px;margin:auto;padding:0 16px 32px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px}
 @media(max-width:900px){.simwrap{grid-template-columns:minmax(0,1fr)}}
 .stage{position:relative;background:linear-gradient(#f6efe9,#efe5dc);border-radius:16px;overflow:hidden;min-height:440px;height:62vh}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.lockbtn{position:absolute;right:12px;top:12px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;min-height:40px;font-size:13.5px;cursor:pointer}
+.lockbtn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:700px){.stage{height:52vh;min-height:360px}.views{right:120px}.hint{font-size:11px;right:12px;padding:3px 8px}}
 .views{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap}
 .views button,.seg button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 12px;min-height:40px;cursor:pointer;font-size:13.5px;text-align:left}
 .views button.on,.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -71,7 +76,6 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 .paddesc{font-size:13.5px;color:var(--mut);margin:8px 0 0}
 .chip{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 </style>
-<meta property="og:image" content="https://annmi-tw.github.io/assets/og-image.jpg">
 </head>
 <body>
 <script>if(/[?&]embed/.test(location.search))document.body.classList.add('embed')</script>
@@ -85,7 +89,8 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
       <canvas id="gl"></canvas>
       <div id="loading">3D 模型載入中… Loading 3D model…</div>
       <div class="views" id="views"></div>
-      <div class="hint">拖曳旋轉・滾輪／雙指縮放 Drag to rotate · scroll or pinch to zoom<br>正面：左＝眼頭、右＝眼尾 Front: left = inner corner, right = outer corner</div>
+      <button id="lockbtn" class="lockbtn" hidden>轉動模型 Rotate</button>
+      <div class="hint">拖曳旋轉・滾輪／雙指縮放（手機先按「轉動模型」）Drag to rotate · scroll or pinch to zoom (on phones tap Rotate first)<br>正面：左＝眼頭、右＝眼尾 Front: left = inner corner, right = outer corner</div>
     </div>
     <div class="below">
       <section class="card">
@@ -116,6 +121,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 const bump=(d,c,w)=>Math.exp(-(((d-c)/w)**2));
 const lerp=(a,b,t)=>a+(b-a)*t;
+const TOUCH=matchMedia('(pointer:coarse)').matches;
 
 /* ---------- options ---------- */
 const OPT={
@@ -263,11 +269,12 @@ const mats={};
 function initGL(){
   const cv=$('gl');
   renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.localClippingEnabled=true;
+  renderer.setPixelRatio(Math.min(TOUCH?1.5:2,devicePixelRatio));renderer.localClippingEnabled=true;
   scene=new THREE.Scene();
   camera=new THREE.PerspectiveCamera(32,1,.05,100);
   controls=new THREE.OrbitControls(camera,cv);
   controls.enableDamping=true;controls.target.set(0,.2,1);
+  if(TOUCH){controls.enabled=false;cv.style.touchAction='pan-y';const lb=$('lockbtn');lb.hidden=false;lb.onclick=()=>{const on=!controls.enabled;controls.enabled=on;cv.style.touchAction=on?'none':'pan-y';lb.classList.toggle('on',on);lb.textContent=on?'完成旋轉 Done':'轉動模型 Rotate';}}
   scene.add(new THREE.HemisphereLight(0xfff4ea,0x7a5a48,.75));
   const dl=new THREE.DirectionalLight(0xffffff,.75);dl.position.set(2,4,6);scene.add(dl);
   const dl2=new THREE.DirectionalLight(0xffe2cc,.3);dl2.position.set(-5,1,2);scene.add(dl2);
@@ -286,10 +293,10 @@ function initGL(){
   (function loop(){controls.update();renderer.render(scene,camera);requestAnimationFrame(loop)})();
   $('loading').remove();
 }
-function resize(){const el=$('stage'),w=el.clientWidth,h=el.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+function resize(){const el=$('stage'),w=el.clientWidth,h=el.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();if(typeof S!=='undefined'&&S.view)setView(S.view)}
 function setView(v){
   const P={f:[0,.25,7.2],s:[6.2,.35,2.6],x:[6.6,.3,1.0],q:[4.6,.6,5.6]}[v];
-  camera.position.set(...P);controls.target.set(0,.2,.95);controls.update();applyClip();
+  const zk=Math.max(1,1.25/camera.aspect);camera.position.set(P[0]*zk,P[1],P[2]*zk);controls.target.set(0,.2,.95);controls.update();applyClip();
 }
 function skinPatch(upper){
   const NC=121,NR=upper?56:32,pos=[],idx=[];
@@ -333,8 +340,8 @@ function build(){
   const[dc,dep]=CREASE[S.fold];
   if(dep){const dcc=CLOSED()?dc+.3:dc,c=[];for(let i=0;i<=80;i++){const th=lerp(-.85*TH,.95*TH,i/80),p=phiU(th)+dcc*(.7+.3*Math.sin(Math.PI*i/80));c.push(pt(th,p,rUp(th,p)+.003))}dyn.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(c),mats.crease))}
   const rnd=seeded(7),al=S.foll*Math.PI/180;
-  for(let i=0;i<90;i++){
-    const th=lerp(-.92*TH,.95*TH,(i+rnd()*.6)/90),x=th/TH;
+  const NL=TOUCH?60:90;for(let i=0;i<NL;i++){
+    const th=lerp(-.92*TH,.95*TH,(i+rnd()*.6)/NL),x=th/TH;
     dyn.add(tube(lashPath(th,lashLen(x)*(.88+.24*rnd()),al+(rnd()-.5)*.14),.0055,mats.lash,14));
   }
   for(let i=0;i<34;i++){
@@ -444,7 +451,8 @@ document.addEventListener('click',e=>{
   if(g){S[g.dataset.k]=b.dataset.v;if(g.dataset.k==='pad'&&PADS[S.pad].def)S.size=PADS[S.pad].def;update()}
   else if(b.closest('#views')){S.view=b.dataset.v;syncUI();setView(S.view)}
 });
-for(const k of['lash','foll','gap','thick','puffy','hood'])$('r_'+k).addEventListener('input',e=>{S[k]=+e.target.value;update()});
+let pend=0;const later=()=>{if(pend)return;pend=requestAnimationFrame(()=>{pend=0;update()})};
+for(const k of['lash','foll','gap','thick','puffy','hood'])$('r_'+k).addEventListener('input',e=>{S[k]=+e.target.value;syncUI();later()});
 
 function start(d){
   if(d&&d.S)S=Object.assign(S,d.S);

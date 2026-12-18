@@ -6,8 +6,8 @@
 <title>BANHADA 台灣｜韓國睫毛管理品牌 專業墊片 3D 圖鑑 Korean Lash Lift Rods</title>
 <meta name="description" content="BANHADA 韓國睫毛管理品牌台灣總代理。可旋轉的專業墊片 3D 圖鑑（鴨鴨、餅乾、起士、花生、貝果、奶油、三明治、777、布丁），各尺寸可切換比較，加上 3D 眼睛模擬器。中英雙語。BANHADA Taiwan: rotatable 3D guide to BANHADA lash-lift rods with every size, plus a 3D eye simulator.">
 <meta name="claude:search" content="BANHADA 台灣專頁（中英雙語），橘色點綴、米白底、深墨頁首。內容：BANHADA 專業墊片 3D 圖鑑，可切換十一款墊片（鴨鴨、餅乾、起士、花生一代、花生二代、貝果、奶油一代、奶油二代、三明治、777 新版、布丁，糯米糕準備中），每款可切換尺寸、並排比較、正面／側面／端面／45° 視角，下方有立即購買連到線上選物店；3D 眼睛模擬器（可選閉眼）；課程介紹報名、Annmi 師資介紹、Annmi 介紹與經歷（準備中）；LINE@ 聯絡。">
-<link rel="icon" href="../assets/site-icon.png">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/banhada-icon.png">
+<link rel="apple-touch-icon" href="../assets/banhada-apple-touch-icon.png">
 <link rel="canonical" href="https://annmi-tw.github.io/banhada/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
@@ -43,7 +43,7 @@ h2.sec{font-size:clamp(28px,4.4vw,42px);font-weight:900;margin-top:12px}
 .bar button{font:inherit;font-size:14px;min-height:40px;padding:4px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;color:var(--ink)}
 .bar button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .bar label{display:inline-flex;align-items:center;gap:6px;min-height:40px}
-#cv{height:clamp(320px,52vw,480px);border-radius:14px;background:linear-gradient(#fbf8f4,#f3ece5);cursor:grab;touch-action:none}
+#cv{height:clamp(320px,52vw,480px);border-radius:14px;background:linear-gradient(#fbf8f4,#f3ece5);cursor:grab;touch-action:pan-y}
 .info{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px;align-items:center}
 @media(min-width:760px){.info{grid-template-columns:minmax(0,1fr) auto}}
 .info h3{font-size:24px;font-weight:900}
@@ -65,7 +65,7 @@ h2.sec{font-size:clamp(28px,4.4vw,42px);font-weight:900;margin-top:12px}
 footer.mini{padding:22px 0 30px;font-size:12.5px;color:var(--sub);text-align:center}
 footer.mini a{color:var(--sub)}
 </style>
-<meta property="og:image" content="https://annmi-tw.github.io/assets/og-image.jpg">
+<meta property="og:image" content="https://annmi-tw.github.io/assets/banhada-og.png">
 </head>
 <body>
 <header class="top"><div class="in">
@@ -93,7 +93,7 @@ footer.mini a{color:var(--sub)}
       <div><h3 id="rName"></h3><span class="type" id="rType"></span><p id="rDesc"></p></div>
       <a class="btn buy" id="rBuy" href="https://banhada-tw.gogoshopapp.com/categories/%E5%B0%88%E6%A5%AD%E5%A2%8A%E7%89%87ROD" target="_blank" rel="noopener">立即購買 Buy now ↗</a>
     </div>
-    <p class="note">尺寸比例依實品照片估算，僅供教學參考；「立即購買」會開新分頁到線上選物店。Size ratios are estimated from photos of the real rods, for teaching reference. "Buy now" opens the online shop in a new tab.</p>
+    <p class="note">手機上左右滑動可旋轉，上下滑動會捲動頁面。On phones, swipe sideways to rotate; swipe up or down to scroll.<br>尺寸比例依實品照片估算，僅供教學參考；「立即購買」會開新分頁到線上選物店。Size ratios are estimated from photos of the real rods, for teaching reference. "Buy now" opens the online shop in a new tab.</p>
   </div>
 </div></section>
 
@@ -375,7 +375,7 @@ const INFO={
 const ORDERK=['duck','biscuit','cheese','peanut1','peanut2','bagel','butter1','butter2','sand','s777','pudding'];
 const hex=c=>'#'+c.toString(16).padStart(6,'0');
 document.getElementById('rodPick').innerHTML=ORDERK.map(k=>`<button data-r="${k}"><i style="background:${hex(RODS[k].COL)}"></i>${INFO[k].zh} <small>${INFO[k].en}</small></button>`).join('')+`<button disabled><i style="background:#ddd"></i>糯米糕 <small>Coming soon</small></button>`;
-const el=document.getElementById('cv'),rn=new THREE.WebGLRenderer({antialias:true,alpha:true});rn.setPixelRatio(Math.min(2,devicePixelRatio));el.appendChild(rn.domElement);
+const el=document.getElementById('cv'),rn=new THREE.WebGLRenderer({antialias:true,alpha:true});rn.setPixelRatio(Math.min(matchMedia('(pointer:coarse)').matches?1.5:2,devicePixelRatio));el.appendChild(rn.domElement);
 const sc=new THREE.Scene(),pc=new THREE.PerspectiveCamera(30,1,1,2000),oc=new THREE.OrthographicCamera(-1,1,1,-1,1,2000);let cam=pc;
 sc.add(new THREE.AmbientLight(0xffffff,.55));const l1=new THREE.DirectionalLight(0xffffff,.8);l1.position.set(40,80,80);sc.add(l1);const l2=new THREE.DirectionalLight(0xffffff,.4);l2.position.set(-60,20,-50);sc.add(l2);const l3=new THREE.DirectionalLight(0xffffff,.35);l3.position.set(90,10,0);sc.add(l3);const l4=new THREE.DirectionalLight(0xffffff,.3);l4.position.set(-90,10,0);sc.add(l4);
 const root=new THREE.Group();sc.add(root);let content=null,mode='single',cur='pudding',C=RODS[cur],size=C.DEF,view=C.VIEW0;
@@ -405,7 +405,7 @@ function setV(k){const flip=mode==='cmp'&&((view==='et')!==(k==='et'));view=k;if
  cam.lookAt(0,0,0);rd();}
 function rd(){rn.render(sc,cam)}
 function sz(){rn.setSize(el.clientWidth,el.clientHeight);pc.aspect=el.clientWidth/el.clientHeight;pc.updateProjectionMatrix();if(content)setV(view);else rd();}
-let dn=0,px=0,py=0;el.onpointerdown=e=>{dn=1;px=e.clientX;py=e.clientY;el.setPointerCapture(e.pointerId)};el.onpointermove=e=>{if(!dn)return;root.rotation.y+=(e.clientX-px)*.01;root.rotation.x=Math.max(-1.5,Math.min(1.5,root.rotation.x+(e.clientY-py)*.01));px=e.clientX;py=e.clientY;rd()};el.onpointerup=()=>dn=0;
+let dn=0,px=0,py=0;el.onpointerdown=e=>{dn=1;px=e.clientX;py=e.clientY;el.setPointerCapture(e.pointerId)};el.onpointermove=e=>{if(!dn)return;root.rotation.y+=(e.clientX-px)*.01;if(e.pointerType!=='touch')root.rotation.x=Math.max(-1.5,Math.min(1.5,root.rotation.x+(e.clientY-py)*.01));px=e.clientX;py=e.clientY;rd()};el.onpointerup=el.onpointercancel=()=>dn=0;
 document.getElementById('cmp').onclick=()=>{mode='cmp';build();};
 Object.keys(V).forEach(k=>{const b=document.getElementById(k);if(b)b.onclick=()=>setV(k);});
 document.getElementById('rodPick').onclick=e=>{const b=e.target.closest('button[data-r]');if(b)pickRod(b.dataset.r);};
