@@ -26,6 +26,11 @@
 
 - [IMMII aesthetic 美業預約（LINE 官方帳號 @514hroag）](https://lin.ee/LNFG0MX)：睫毛管理、皮膚管理的預約，加 LINE 官方帳號後可進預約系統選時段。系統、課程和合作的問題也從這個帳號詢問。
 
+## BANHADA 台灣
+
+- [BANHADA 台灣專頁](https://annmi-tw.github.io/banhada/)：BANHADA 韓國睫毛管理品牌專業墊片的 3D 圖鑑（中英雙語），鴨鴨、餅乾、起士、花生一代、花生二代、貝果、奶油一代、奶油二代、三明治、777 新版、布丁，每款可旋轉、切換尺寸並排比較，附購買連結。
+- [睫毛墊片 3D 模擬器](https://annmi-tw.github.io/banhada/simulator/)：3D 眼睛模型，可選閉眼或睜眼、眼皮型態、壓睫、眼球凹陷或突出、睫毛長度，放上墊片看弧度與包覆。
+
 ## 購物
 
 - [線上選物店](https://banhada-tw.gogoshopapp.com)：BANHADA 睫毛產品、19naaaail 穿戴甲、美甲材料用品和 3D 列印小物。

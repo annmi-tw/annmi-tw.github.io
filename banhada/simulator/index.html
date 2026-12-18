@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>睫毛墊片 3D 模擬 Lash Rod 3D Simulator｜BANHADA</title>
+<meta name="description" content="可旋轉的 3D 眼睛模型：切換睜眼／閉眼、眼皮型態、眼球凹陷或突出、睫毛長度與毛囊方向，放上 BANHADA 墊片看弧度與包覆是否合適。Rotatable 3D eye: open or closed eye, lid type, eyeball depth, lash length and direction, with BANHADA lash-lift rods.">
+<meta name="claude:search" content="雙語（中英）3D 眼睛模擬器，用來模擬 BANHADA 睫毛翹睫墊片放上眼皮的弧度：可選睜眼或閉眼（操作時閉眼）、單眼皮／內雙／雙眼皮、眼皮厚度、泡眼、下垂、壓睫、眼球凹陷或突出、睫毛長度、毛囊方向，墊片有鴨鴨、餅乾、起士、花生一代、花生二代、貝果、奶油一代、奶油二代、三明治、777、布丁，各款可選實際尺寸。附側面剖面圖、推薦墊片與判斷結果。">
+<link rel="icon" href="../../assets/cm-icon.png">
+<link rel="canonical" href="https://annmi-tw.github.io/banhada/simulator/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chiron-fonts/zev-hei-tc-webfont@0.0.8/css/zevheitc_n.css">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#1d1915;--mut:#6f655c;--line:#e7e1db;--card:#faf7f4;--acc:#ef6a1f;--ok:#2f8f5b;--warn:#d4492a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'ZevHeiTC-N Web',"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:800}
+h2 small{font-size:13px;color:var(--mut);font-weight:500;margin-left:4px}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header.sh{padding:20px 20px 12px;max-width:1320px;margin:auto;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+header.sh h1{font-size:clamp(26px,4vw,40px)}
+header.sh h1 b{color:var(--acc)}
+header.sh p{margin:0;color:var(--mut);font-size:14px}
+body.embed header.sh{display:none}
+body.embed .simwrap{padding-top:4px}
+body.embed .stage{height:520px}
+.simwrap{max-width:1320px;margin:auto;padding:0 16px 32px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px}
+@media(max-width:900px){.simwrap{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;background:linear-gradient(#f6efe9,#efe5dc);border-radius:16px;overflow:hidden;min-height:440px;height:62vh}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.views{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.views button,.seg button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 12px;min-height:40px;cursor:pointer;font-size:13.5px;text-align:left}
+.views button.on,.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hint{position:absolute;left:12px;bottom:10px;font-size:12.5px;color:#7a6c60;background:#fff9;padding:4px 10px;border-radius:8px;line-height:1.45}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:#7a6c60}
+.below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:16px}
+@media(max-width:700px){.below{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h2{font-size:18px;margin-bottom:8px}
+#sec{width:100%;height:auto;display:block;background:var(--bg);border-radius:10px;color:var(--ink)}
+.cap{font-size:13px;color:var(--mut);margin:6px 0 0}
+#metrics{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#metrics li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
+#metrics i{width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--ok)}
+#metrics i.w{background:var(--warn)}#metrics i.n{background:#a39484}
+#metrics b{display:block}
+#metrics span{color:var(--mut);font-size:14px}
+#rec{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#rec li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+#rec li:first-child{border-color:var(--acc)}
+#rec b{display:block;font-size:15px}#rec span{color:var(--mut);font-size:13px}
+#rec button{border:1px solid var(--acc);color:var(--acc);background:none;border-radius:999px;padding:6px 12px;min-height:40px;cursor:pointer}
+#rec button.on{background:var(--acc);color:#fff;cursor:default}
+aside{display:grid;gap:14px;align-content:start}
+.grp h3{font-size:14.5px;margin-bottom:8px;color:var(--mut);font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.rng{display:grid;gap:4px}
+.rng label{display:flex;justify-content:space-between;gap:8px;font-size:14.5px}
+.rng output{font-weight:800;color:var(--acc);flex:none}
+.rng small{display:flex;justify-content:space-between;color:var(--mut);font-size:12.5px}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+.paddesc{font-size:13.5px;color:var(--mut);margin:8px 0 0}
+.chip{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<script>if(/[?&]embed/.test(location.search))document.body.classList.add('embed')</script>
+<header class="sh">
+  <h1>睫毛<b>墊片</b> 3D 模擬 <small style="font-size:.5em;color:var(--mut)">Lash Rod 3D Simulator</small></h1>
+  <p>選眼型、眼皮、眼球與睫毛，把 BANHADA 墊片放上去看弧度和包覆是否合適。Choose the eye, lid, eyeball and lashes, then place a BANHADA rod to check its curve and fit.</p>
+</header>
+<div class="simwrap">
+  <main>
+    <div class="stage" id="stage">
+      <canvas id="gl"></canvas>
+      <div id="loading">3D 模型載入中… Loading 3D model…</div>
+      <div class="views" id="views"></div>
+      <div class="hint">拖曳旋轉・滾輪／雙指縮放 Drag to rotate · scroll or pinch to zoom<br>正面：左＝眼頭、右＝眼尾 Front: left = inner corner, right = outer corner</div>
+    </div>
+    <div class="below">
+      <section class="card">
+        <h2>側面剖面（瞳孔中間）<small>Side section (through the pupil)</small></h2>
+        <svg id="sec" viewBox="-2.55 -1.25 2.4 2.1" aria-label="側面剖面圖 Side section"></svg>
+        <p class="cap">紅線＝睫毛根部的垂直線。平視時，標準眼型的眼皮不超過這條線；泡眼／眼皮肥厚會超出。<br>Red line = vertical line through the lash roots. Looking straight ahead, a standard eyelid stays behind it; puffy or thick lids pass it.</p>
+      </section>
+      <section class="card">
+        <h2>推薦墊片 <small>Suggested rods</small></h2>
+        <ol id="rec"></ol>
+        <p class="cap" style="margin-bottom:14px">依目前眼型和睫毛長度的模擬數值排序。Ranked by the simulated fit for this eye and lash length.</p>
+        <h2>判斷結果 <small>Assessment</small></h2>
+        <ul id="metrics"></ul>
+        <p class="cap">模擬數值僅供教學參考，實際仍以現場眼型判斷為準。Simulated values are for teaching only; always judge the real eye in person.</p>
+      </section>
+    </div>
+  </main>
+  <aside class="card" id="panel"></aside>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const bump=(d,c,w)=>Math.exp(-(((d-c)/w)**2));
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+/* ---------- options ---------- */
+const OPT={
+  eye:[['closed','閉眼（操作時）Closed (during treatment)'],['open','睜眼 Open']],
+  fold:[['single','單眼皮 Monolid'],['inner','內雙 Inner fold'],['double','雙眼皮 Double lid']],
+  ball:[['sunk','凹陷 Deep-set'],['normal','正常 Normal'],['bulge','突出 Prominent']],
+  press:[['none','沒有壓睫 None'],['light','輕微壓睫 Slight'],['heavy','明顯壓睫 Heavy']]
+};
+const PROF={C:{a:.5,b:.5,H:.6,T:.3},U:{a:.5,b:.5,H:.62,T:.19},L:{a:.3,b:2.2,H:.95,T:.17},LU:{a:.42,b:1.3,H:.8,T:.21},CL:{a:.45,b:1.0,H:.82,T:.26},DROP:{a:.4,b:.75,H:.6,T:.3},D:{a:.35,b:1.1,H:.62,T:.33}};
+const tw=(q,h,t)=>({...q,H:q.H*h,T:q.T*t});
+const lin=(a,b,n)=>Array.from({length:n},(_,i)=>+(a+(b-a)*i/(n-1)).toFixed(3));
+const SZ=(names,f)=>names.map((n,i)=>[n,f[i]]);
+const mix=(p,q,t)=>({a:lerp(p.a,q.a,t),b:lerp(p.b,q.b,t),H:lerp(p.H,q.H,t),T:lerp(p.T,q.T,t)});
+const PADS={
+  none:{n:'不放墊片 No rod',c:'#999'},
+  duck:{n:'鴨鴨 DUCK ROD',c:'#F2C33E',d:'U 型 U-type',p:()=>PROF.U,sz:SZ(['1','2','3','4','5'],[.83,.91,1,1.14,1.24]),def:'5'},
+  biscuit:{n:'餅乾 BISCUIT ROD',c:'#4FC44F',d:'眼頭 C 型、眼尾 LU 型 C at the inner end, LU at the outer end',p:x=>mix(PROF.C,PROF.LU,sm(-.6,.6,x)),sz:SZ(['1','2','3','4','5'],[.78,.88,1,1.12,1.25]),def:'3'},
+  cheese:{n:'起士 CHEESE ROD',c:'#F0883C',d:'LU 型，眼頭薄、眼尾厚 LU-type, thin inner end, thick outer end',p:x=>tw(PROF.LU,lerp(.8,1.05,sm(-1,1,x)),lerp(.65,1.1,sm(-1,1,x))),sz:SZ(['1','2','3','4','5'],[.87,.94,1,1.05,1.09]),def:'2'},
+  peanut1:{n:'花生一代 PEANUT ROD S1',c:'#4FBDE6',d:'C 型飽滿月牙（數字越小越大）Full C crescent (smaller number = bigger rod)',p:()=>({...PROF.C,H:.55,T:.27}),sz:SZ(['5','4','3','2','1'],[.83,.91,1,1.1,1.18]),def:'2'},
+  peanut2:{n:'花生二代 PEANUT ROD S2',c:'#9B5DE5',d:'水滴 C 型，底部圓滾飽滿 Water-drop C, round and full at the base',p:x=>tw(PROF.DROP,lerp(.85,1,sm(-1,1,x)),lerp(.75,1,sm(-1,1,x))),sz:SZ(['1','2','3','4','5','6','7','8'],[.6,.69,.8,.94,1.08,1.18,1.29,1.39]),def:'5'},
+  bagel:{n:'貝果 BAGEL ROD',c:'#F47A55',d:'眼頭眼尾 U、中間 C（U → C → U）U at both ends, C in the middle',p:x=>mix(PROF.U,PROF.C,Math.exp(-3*x*x)),sz:SZ(['S','M','XM','L','LX'],[.87,.93,1,1.07,1.14]),def:'LX'},
+  butter1:{n:'奶油一代 BUTTER ROD 1',c:'#E8434A',d:'L 型，中段飽滿 L-type, full in the middle',p:x=>tw(PROF.L,1,.8+.3*(1-x*x)),sz:SZ(['S','m','m1','m2','L'],[.875,.94,1,1.06,1.14]),def:'L'},
+  butter2:{n:'奶油二代 BUTTER ROD 2',c:'#B57BE8',d:'L 型，眼頭和毛尖更寬 L-type, wider at the ends and tips',p:x=>tw({...PROF.L,a:.32,b:1.8},1,1.25*(.85+.15*(1-x*x))),sz:SZ(['1','2','3','4','5','6'],[.82,.89,.96,1.03,1.1,1.18]),def:'6'},
+  sand:{n:'三明治 SAND ROD',c:'#C98AD6',d:'LU 型，眼頭眼尾同寬 LU-type, same width at both ends',p:()=>PROF.LU,sz:SZ(['1','2','3','4','5','6','7','8'],[.69,.77,.87,.96,1.04,1.12,1.21,1.3]),def:'6'},
+  s777:{n:'777 ROD（新版 New）',c:'#EEC11A',d:'CL 型，胖魚身＋超長尾巴 CL-type, chubby body with an extra-long tail',p:x=>tw(PROF.CL,lerp(1,.7,sm(.1,.9,x)),lerp(1,.45,sm(0,.9,x))),sz:SZ(['1','2','3','4','5','6','7'],[.69,.79,.89,1,1.11,1.22,1.32]),def:'7'},
+  pudding:{n:'布丁 PUDDING ROD',c:'#F28DBA',d:'D 型、底部帶 J，像水滴一樣收束毛髮，適合壓睫嚴重的睫毛 D-type with a J at the base; gathers lashes like a drop, for lashes pressed down by the lid',p:x=>tw(PROF.D,lerp(.85,1.05,sm(-1,1,x)),lerp(.75,1.05,sm(-1,1,x))),sz:SZ(['1','2','3','4','5','6','7','8','9','10'],lin(.69,1.31,10)),def:'10'}
+};
+const padSize=(p,z)=>{const P=PADS[p];if(!P.sz)return 1;const f=P.sz.find(s=>s[0]===z);return f?f[1]:1};
+let S={eye:'closed',fold:'double',thick:30,puffy:0,hood:0,press:'none',ball:'normal',lash:10,foll:10,pad:'butter1',size:'L',gap:0,view:'q'};
+const fixPad=()=>{if(!PADS[S.pad])S.pad='butter1';const P=PADS[S.pad];if(P.sz&&!P.sz.some(s=>s[0]===S.size))S.size=P.def};
+
+/* ---------- panel ---------- */
+const seg=(k,title)=>`<div class="grp"><h3>${title}</h3><div class="seg" data-k="${k}">${OPT[k].map(([v,t])=>`<button data-v="${v}">${t}</button>`).join('')}</div></div>`;
+const rng=(k,title,min,max,step,lo,hi)=>`<div class="rng grp"><label for="r_${k}"><span>${title}</span><output id="o_${k}"></output></label><input type="range" id="r_${k}" min="${min}" max="${max}" step="${step}"><small><span>${lo}</span><span>${hi}</span></small></div>`;
+$('panel').innerHTML=
+  seg('eye','眼睛 Eye')+seg('fold','眼皮褶 Eyelid fold')+rng('thick','眼皮厚度 Lid thickness',0,100,1,'薄 Thin','厚 Thick')+rng('puffy','泡眼程度 Puffiness',0,100,1,'沒有 None','明顯 Strong')+rng('hood','下垂程度 Hooding',0,100,1,'沒有 None','明顯 Strong')+seg('press','壓睫（眼皮壓住睫毛根部）Lid pressing on lash roots')+seg('ball','眼球 Eyeball')+
+  rng('lash','最長睫毛 Longest lash',6,14,.5,'6 mm','14 mm')+
+  rng('foll','毛囊方向 Follicle direction',-40,40,1,'↓ 下垂 Downward','往上 Upward ↑')+
+  `<div class="grp"><h3>墊片 Rod</h3><div class="seg" data-k="pad">${Object.entries(PADS).map(([v,p])=>`<button data-v="${v}"><span class="chip" style="background:${p.c}"></span>${p.n}</button>`).join('')}</div><p class="paddesc" id="paddesc"></p></div>`+
+  `<div class="grp"><h3>墊片尺寸 Rod size</h3><div class="seg" data-k="size" id="sizeSeg"></div></div>`+
+  rng('gap','墊片離根部 Gap from lash roots',0,1.5,.1,'貼合根部 Touching','1.5 mm');
+$('views').innerHTML=[['f','正面 Front'],['s','側面 Side'],['x','剖面 Section'],['q','斜 45°']].map(([v,t])=>`<button data-v="${v}">${t}</button>`).join('');
+
+function syncUI(){
+  fixPad();const PP=PADS[S.pad];$('sizeSeg').innerHTML=PP.sz?PP.sz.map(([z])=>`<button data-v="${z}">${z}</button>`).join(''):'<span class="paddesc" style="margin:0">—</span>';
+  document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',S[g.dataset.k]===b.dataset.v)));
+  document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',S.view===b.dataset.v));
+  for(const k of['lash','foll','gap','thick','puffy','hood']){$('r_'+k).value=S[k]}
+  for(const k of['thick','puffy','hood'])$('o_'+k).textContent=S[k]+'%';
+  $('o_lash').textContent=S.lash+' mm';
+  $('o_foll').textContent=(S.foll>0?'+':'')+S.foll+'°';
+  $('o_gap').textContent=S.gap.toFixed(1)+' mm';
+  $('paddesc').textContent=PP.d?`${PP.n}：${PP.d}`:'只看眼型與睫毛自然生長 Eye and natural lash growth only';
+}
+
+/* ---------- geometry model (1 unit = 10 mm) ---------- */
+const R=1.2,RS=R+.05,TH=.95;
+const PRESS=()=>({none:0,light:.07,heavy:.14})[S.press];
+const EZ=()=>({sunk:-.18,normal:0,bulge:.18})[S.ball];
+const CLOSED=()=>S.eye==='closed';
+const cx=x=>-.04+.05*x;
+function phiU(th){const x=clamp(th/TH,-1,1),a=Math.max(0,1-x*x);return CLOSED()?cx(x)-.02-.1*a**.8:cx(x)+.4*a**.7*(1+.12*x)}
+function phiL(th){const x=clamp(th/TH,-1,1),a=Math.max(0,1-x*x);return CLOSED()?phiU(th)-.012:cx(x)-.2*a**.85}
+const lat=th=>Math.exp(-(Math.max(0,Math.abs(th/TH)-.9)**2)/.12);
+const CREASE={double:[.26,.032],inner:[.09,.02],single:[0,0]};
+function rUp(th,phi){
+  const d=Math.max(0,phi-phiU(th)),x=th/TH,L=lat(th),m=sm(0,.15,d);
+  const k=S.thick/100,pf=S.puffy/100,hd=S.hood/100;
+  const t=.03+.04*k+.12*k*bump(d,.35,.32)+.3*pf*bump(d,.3,.2)+.21*hd*bump(d,.14,.13)*(.45+.55*sm(-.2,.8,x));
+  let r=RS+.015+t*m*L+(1-L)*.06;
+  r+=PRESS()*bump(d,.07,.07)*L*(.7+.3*sm(-.6,.6,x));
+  const[dc,dep]=CREASE[S.fold];
+  const dcc=CLOSED()?dc+.3:dc;
+  if(dep)r-=dep*bump(d,dcc,.03)*L;
+  if(S.fold==='single')r+=.025*bump(d,.25,.2)*L;
+  r+=EZ()*Math.exp(-(phi*phi)/.12)*L;
+  r+=.22*sm(.85,1.3,phi)*(1-.3*x*x);
+  return r;
+}
+function rLo(th,phi){
+  const d=Math.max(0,phiL(th)-phi),L=lat(th);
+  return RS+.015+.05*sm(0,.05,d)+EZ()*Math.exp(-(phi*phi)/.12)*L+.12*sm(.4,1,d)+(1-L)*.06;
+}
+const dir=(th,phi)=>V(Math.cos(phi)*Math.sin(th),Math.sin(phi),Math.cos(phi)*Math.cos(th));
+const pt=(th,phi,r)=>dir(th,phi).multiplyScalar(r);
+const up=(th,phi)=>V(-Math.sin(phi)*Math.sin(th),Math.cos(phi),-Math.sin(phi)*Math.cos(th));
+const side=th=>V(Math.cos(th),0,-Math.sin(th));
+const margin=th=>{const p=phiU(th);return pt(th,p,rUp(th,p))};
+
+const XL=-1.02,XR=1.04;
+function padProf(th){
+  const P=PADS[S.pad];if(!P.p)return null;
+  const x=th/TH;if(x<XL||x>XR)return null;
+  const e=x<0?(x/XL):(x/XR),tp=.55+.45*Math.sqrt(Math.max(0,1-e**6)),k=padSize(S.pad,S.size);
+  const q=P.p(clamp(x,-1,1));
+  const s0=q.a/(q.a+q.b),fm=s0**q.a*(1-s0)**q.b;
+  return{...q,H:q.H*k*tp,T:q.T*k*tp,fm};
+}
+function padFrame(th){
+  const q=padProf(th);if(!q)return null;
+  const p0=phiU(th),M=margin(th),g=S.gap/10;
+  const p1=p0+(g+q.H)/RS,P1=pt(th,p1,rUp(th,p1));
+  const b=P1.clone().sub(M).normalize();
+  const n=dir(th,p0);n.sub(b.clone().multiplyScalar(n.dot(b))).normalize();
+  const B=M.clone().add(b.clone().multiplyScalar(g));
+  const F=(s,off=0)=>B.clone().add(b.clone().multiplyScalar(q.H*s)).add(n.clone().multiplyScalar(q.T*(s**q.a*(1-s)**q.b)/q.fm+off));
+  return{q,M,b,n,B,F};
+}
+function seeded(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+
+function lashPath(th,L,al){
+  const p0=phiU(th),M=margin(th),n=dir(th,p0),tu=up(th,p0),ts=side(th),x=th/TH;
+  const fr=padFrame(th);
+  if(fr){
+    const pts=[M.clone().add(n.clone().multiplyScalar(.006))];let left=L;
+    const K=18;
+    for(let j=0;j<=K&&left>0;j++){
+      const q=fr.F(j/K,.01),last=pts[pts.length-1],d=q.distanceTo(last);
+      if(d>=left){pts.push(last.clone().add(q.sub(last).multiplyScalar(left/d)));left=0;break}
+      pts.push(q);left-=d;
+    }
+    if(left>0){const last=pts[pts.length-1];pts.push(last.clone().add(fr.b.clone().multiplyScalar(left)))}
+    return pts;
+  }
+  const pts=[M.clone().add(n.clone().multiplyScalar(.006))];
+  let a=al-PRESS()*3-(CLOSED()?1.25:0),p=pts[0].clone();const N=12,ds=L/N;
+  for(let j=0;j<N;j++){
+    const d=n.clone().multiplyScalar(Math.cos(a)).add(tu.clone().multiplyScalar(Math.sin(a))).add(ts.clone().multiplyScalar(x*.18)).normalize();
+    p=p.clone().add(d.multiplyScalar(ds));pts.push(p);a+=.9*ds;
+  }
+  return pts;
+}
+const lashLen=x=>S.lash/10*(.6+.4*Math.exp(-(((x-.4)/.6)**2)));
+
+/* ---------- three.js scene ---------- */
+let renderer,scene,camera,controls,dyn;
+const mats={};
+function initGL(){
+  const cv=$('gl');
+  renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.localClippingEnabled=true;
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(32,1,.05,100);
+  controls=new THREE.OrbitControls(camera,cv);
+  controls.enableDamping=true;controls.target.set(0,.2,1);
+  scene.add(new THREE.HemisphereLight(0xfff4ea,0x7a5a48,.75));
+  const dl=new THREE.DirectionalLight(0xffffff,.75);dl.position.set(2,4,6);scene.add(dl);
+  const dl2=new THREE.DirectionalLight(0xffe2cc,.3);dl2.position.set(-5,1,2);scene.add(dl2);
+  mats.skin=new THREE.MeshStandardMaterial({color:0xe8c0a4,roughness:.72,side:THREE.DoubleSide});
+  mats.rim=new THREE.MeshStandardMaterial({color:0xd89a86,roughness:.6});
+  mats.lash=new THREE.MeshStandardMaterial({color:0x1a1310,roughness:.5});
+  mats.crease=new THREE.LineBasicMaterial({color:0x8e5f4c});
+  const eye=new THREE.Group();eye.name='eye';
+  const sg=new THREE.SphereGeometry(R,64,40,0,Math.PI*2,0,Math.PI*.62);sg.rotateX(Math.PI/2);
+  eye.add(new THREE.Mesh(sg,new THREE.MeshStandardMaterial({color:0xf7f2ee,roughness:.35,side:THREE.DoubleSide})));
+  const cap=(r,len,col,o)=>{const g=new THREE.SphereGeometry(r,64,16,0,Math.PI*2,0,len);g.rotateX(Math.PI/2);return new THREE.Mesh(g,new THREE.MeshStandardMaterial(Object.assign({color:col,roughness:.4},o||{})))};
+  eye.add(cap(R+.004,.42,0x5b3a24));eye.add(cap(R+.007,.17,0x0e0b0a));
+  eye.add(cap(R+.03,.5,0xffffff,{transparent:true,opacity:.12,roughness:.05}));
+  scene.add(eye);
+  new ResizeObserver(resize).observe($('stage'));resize();
+  (function loop(){controls.update();renderer.render(scene,camera);requestAnimationFrame(loop)})();
+  $('loading').remove();
+}
+function resize(){const el=$('stage'),w=el.clientWidth,h=el.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+function setView(v){
+  const P={f:[0,.25,7.2],s:[6.2,.35,2.6],x:[6.6,.3,1.0],q:[4.6,.6,5.6]}[v];
+  camera.position.set(...P);controls.target.set(0,.2,.95);controls.update();applyClip();
+}
+function skinPatch(upper){
+  const NC=121,NR=upper?56:32,pos=[],idx=[];
+  for(let i=0;i<NC;i++){
+    const th=-1.6+3.2*i/(NC-1);
+    for(let j=0;j<NR;j++){
+      const s=j/(NR-1);let phi,r;
+      if(upper){const p=phiU(th);phi=p+(1.45-p)*s**1.7;r=rUp(th,phi)}
+      else{const p=phiL(th);phi=p-(p+1.15)*s**1.5;r=rLo(th,phi)}
+      const q=pt(th,phi,r);pos.push(q.x,q.y,q.z);
+    }
+  }
+  for(let i=0;i<NC-1;i++)for(let j=0;j<NR-1;j++){const a=i*NR+j,b=a+NR;idx.push(a,b,a+1,b,b+1,a+1)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+  return new THREE.Mesh(g,mats.skin);
+}
+function tube(pts,r,m,seg){return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),seg||16,r,5,false),m)}
+function padMesh(){
+  if(S.pad==='none')return null;
+  const NI=56,K=18,pos=[],idx=[];let rings=0;
+  for(let i=0;i<=NI;i++){
+    const th=lerp(XL*TH,XR*TH,i/NI),fr=padFrame(th);if(!fr)continue;
+    for(let j=0;j<=K;j++){const q=fr.F(j/K);pos.push(q.x,q.y,q.z)}
+    for(let j=K;j>=0;j--){const q=fr.B.clone().add(fr.b.clone().multiplyScalar(fr.q.H*j/K)).add(fr.n.clone().multiplyScalar(-.004));pos.push(q.x,q.y,q.z)}
+    rings++;
+  }
+  const RN=2*(K+1);
+  for(let i=0;i<rings-1;i++)for(let j=0;j<RN;j++){const a=i*RN+j,b=i*RN+(j+1)%RN,c=a+RN,d=b+RN;idx.push(a,c,b,b,c,d)}
+  for(const ri of[0,rings-1]){const base=ri*RN;for(let j=1;j<RN-1;j++)idx.push(base,base+j,base+j+1)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+  return new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:PADS[S.pad].c,roughness:.35,transparent:true,opacity:.72,side:THREE.DoubleSide,depthWrite:false}));
+}
+function build(){
+  if(dyn){dyn.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material.opacity<1&&o.material!==mats.skin)o.material.dispose()});scene.remove(dyn)}
+  dyn=new THREE.Group();
+  scene.getObjectByName('eye').position.set(0,0,EZ());
+  dyn.add(skinPatch(true));dyn.add(skinPatch(false));
+  const ru=[],rl=[];
+  for(let i=0;i<=60;i++){const th=lerp(-TH,TH,i/60);let p=phiU(th);ru.push(pt(th,p,rUp(th,p)-.02));p=phiL(th);rl.push(pt(th,p,rLo(th,p)-.02))}
+  dyn.add(tube(ru,.035,mats.rim,80));dyn.add(tube(rl,.03,mats.rim,80));
+  const[dc,dep]=CREASE[S.fold];
+  if(dep){const dcc=CLOSED()?dc+.3:dc,c=[];for(let i=0;i<=80;i++){const th=lerp(-.85*TH,.95*TH,i/80),p=phiU(th)+dcc*(.7+.3*Math.sin(Math.PI*i/80));c.push(pt(th,p,rUp(th,p)+.003))}dyn.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(c),mats.crease))}
+  const rnd=seeded(7),al=S.foll*Math.PI/180;
+  for(let i=0;i<90;i++){
+    const th=lerp(-.92*TH,.95*TH,(i+rnd()*.6)/90),x=th/TH;
+    dyn.add(tube(lashPath(th,lashLen(x)*(.88+.24*rnd()),al+(rnd()-.5)*.14),.0055,mats.lash,14));
+  }
+  for(let i=0;i<34;i++){
+    const th=lerp(-.7*TH,.85*TH,(i+rnd()*.6)/34),p=phiL(th),M=pt(th,p,rLo(th,p)),n=dir(th,p),tu=up(th,p),pts=[M];
+    let a=-.45,q=M.clone();for(let j=0;j<6;j++){q=q.clone().add(n.clone().multiplyScalar(Math.cos(a)).add(tu.clone().multiplyScalar(Math.sin(a))).multiplyScalar(.06*(.7+.6*rnd())));pts.push(q);a-=.12}
+    dyn.add(tube(pts,.004,mats.lash,8));
+  }
+  const pm=padMesh();if(pm)dyn.add(pm);
+  scene.add(dyn);applyClip();
+}
+const CLIP=new THREE.Plane(new THREE.Vector3(-1,0,0),0);
+function applyClip(){const cp=S.view==='x'?[CLIP]:[];scene.traverse(o=>{if(o.material&&o.material.clippingPlanes!==cp){o.material.clippingPlanes=cp;o.material.needsUpdate=true}})}
+
+/* ---------- section + metrics (θ = 0) ---------- */
+const svgP=p=>`${(-p.z).toFixed(3)},${(-p.y).toFixed(3)}`;
+function calc(pad,size,gap){
+  const keep=[S.pad,S.size,S.gap];S.pad=pad;S.size=size;S.gap=gap;
+  const th=0,p0=phiU(th),M=margin(th),zR=M.z;
+  let over=-9,cover=-9;
+  for(let k=1;k<=80;k++){const phi=p0+.8*k/80,z=pt(th,phi,rUp(th,phi)).z-zR;if(phi-p0>=.18)over=Math.max(over,z);else cover=Math.max(cover,z)}
+  const Lc=lashLen(0),fr=padFrame(th),pressed=cover>.04,need=2*cover+.05;
+  const arcOf=t=>{const f=padFrame(t);if(!f)return 0;let a=margin(t).distanceTo(f.F(0)),pv=f.F(0);for(let j=1;j<=30;j++){const q=f.F(j/30);a+=q.distanceTo(pv);pv=q}return a};
+  let push=0,ratio=null,arc=0,W=0,err=0;
+  if(fr){
+    arc=arcOf(0);ratio=Lc/arc;
+    for(let k=1;k<40;k++){const s=k/40,phi=p0+(S.gap/10+fr.q.H*s)/RS,P=pt(th,phi,rUp(th,phi));push=Math.max(push,P.clone().sub(fr.B).dot(fr.n))}
+    push-=(fr.q.H**2)/(8*RS);
+    W=fr.q.T*(.3**fr.q.a*.7**fr.q.b)/fr.q.fm;
+    for(const x of[-.4,0,.55]){const A=arcOf(x*TH);if(A)err+=Math.abs(lashLen(x)/A-.95)/3}
+    if(push>.08)err+=(push-.08)*6;
+    if(pressed&&W<need)err+=.5+(need-W)*6;
+  }
+  [S.pad,S.size,S.gap]=keep;
+  return{M,zR,over,cover,Lc,fr,pressed,need,push,ratio,arc,W,err};
+}
+function recommend(){
+  const best=Object.keys(PADS).filter(p=>p!=='none').map(p=>PADS[p].sz.map(s=>s[0]).map(z=>({p,z,...calc(p,z,0)})).sort((a,b)=>a.err-b.err)[0]).sort((a,b)=>a.err-b.err).slice(0,3);
+  $('rec').innerHTML=best.map((r,i)=>{
+    const why=[`包覆 Coverage ${Math.round(r.ratio*100)}%`];
+    if(r.pressed)why.push(r.W>=r.need?'底部夠寬，可繞出壓睫 Base wide enough':'底部仍偏窄 Base still narrow');
+    why.push(r.push>.08?'眼皮會頂到墊片 Lid pushes the rod':'背面服貼 Back sits flush');
+    const on=S.pad===r.p&&S.size===r.z;
+    return`<li><span class="chip" style="background:${PADS[r.p].c}"></span><div><b>${i+1}. ${PADS[r.p].n}・${r.z}</b><span>${why.join('・')}</span></div><button data-apply="${r.p}|${r.z}"${on?' class="on" disabled':''}>${on?'使用中 In use':'套用 Apply'}</button></li>`}).join('');
+}
+function analyse(){
+  const mm=v=>(v*10).toFixed(1),out=[];
+  const{M,zR,over,cover,Lc,fr,pressed,need,push,ratio,arc,W}=calc(S.pad,S.size,S.gap);
+  const th=0,p0=phiU(th);
+  recommend();
+  out.push(over>.05
+    ?['w',`眼皮超出根部垂直線 ${mm(over)} mm Lid passes the root line`,'泡眼／眼皮肥厚型：墊片容易被眼皮推開，擺放時盡量貼合睫毛根部，眼瞼不可以翻出來。Puffy or thick lid: the rod is easily pushed away, so place it right at the lash roots without turning the lid margin out.']
+    :['o','眼皮沒有超出根部垂直線 Lid stays behind the root line','平視時眼球與睫毛根部成一直線，屬於標準眼型的關係。The eyeball and lash roots line up vertically: a standard eye.']);
+  out.push(pressed
+    ?['w',`眼皮會壓睫（往前壓住根部約 ${mm(cover)} mm）Lid presses on the roots`,'要選比較大、或弧度底部比較寬的墊片，讓睫毛先繞出眼皮壓住的地方，再順著弧度往上捲。Choose a bigger rod or one with a wider base, so lashes clear the pressed area before curving up.']
+    :['o','眼皮沒有壓睫 No lid pressure on the roots','睫毛根部沒有被眼皮壓住，依眼型選擇墊片弧度即可。Lash roots are free; choose the curve by eye shape.']);
+  if(fr){
+    if(pressed){
+      out.push(W>=need
+        ?['o',`墊片底部夠寬（約 ${mm(W)} mm）Base wide enough`,`可以讓睫毛繞出壓睫處（至少需要約 ${mm(need)} mm）。Lashes can clear the pressed area (needs about ${mm(need)} mm).`]
+        :['w',`墊片底部不夠寬（約 ${mm(W)} mm）Base too narrow`,`壓睫處需要約 ${mm(need)} mm；建議換大一號，或底部弧度較寬的墊片。Needs about ${mm(need)} mm; go one size up or pick a rod with a wider base.`]);
+    }
+    out.push(S.gap>.25?['w',`墊片離根部 ${S.gap.toFixed(1)} mm Rod is away from the roots`,'根部捲不到，位置擺放最關鍵：盡可能貼合睫毛根部。Roots won\'t lift; placement matters most, keep the rod right at the roots.']:['o','墊片貼合根部 Rod sits at the roots','位置正確。Placement is correct.']);
+    out.push(push>.08?['w',`眼皮頂到墊片背面 ${mm(push)} mm Lid pushes the back of the rod`,'墊片背面和眼皮之間不服貼，容易往前倒或翹起。The rod does not sit flush and may tip forward or lift.']:['o','墊片背面服貼眼皮 Back of the rod sits flush','墊片和眼皮之間沒有被頂開。No gap between rod and lid.']);
+    const pct=Math.round(ratio*100);
+    out.push(ratio<.75?['w',`睫毛包覆 ${pct}%：偏短 Lashes too short`,`中間睫毛約 ${mm(Lc)} mm，墊片弧長約 ${mm(arc)} mm，捲不到墊片頂端；可試小一號或高度較低的墊片。Middle lashes about ${mm(Lc)} mm vs rod arc ${mm(arc)} mm; try a size smaller or a lower rod.`]
+      :ratio>1.2?['w',`睫毛包覆 ${pct}%：超出 Lashes too long`,`中間睫毛約 ${mm(Lc)} mm，比墊片弧長 ${mm(arc)} mm 長，尾端會折到眼皮上；可試大一號或較高的墊片。Middle lashes about ${mm(Lc)} mm, longer than the rod arc ${mm(arc)} mm; try a size up or a taller rod.`]
+      :['o',`睫毛包覆 ${pct}%：合適 Good coverage`,`中間睫毛約 ${mm(Lc)} mm，墊片弧長約 ${mm(arc)} mm，睫毛能順著弧度貼到頂端。Middle lashes about ${mm(Lc)} mm, rod arc about ${mm(arc)} mm: lashes follow the curve to the top.`]);
+  }else out.push(['n','尚未放墊片 No rod yet','從右側選一款墊片，看包覆與服貼程度。Pick a rod to see coverage and fit.']);
+  $('metrics').innerHTML=out.map(([c,t,d])=>`<li><i class="${c==='w'?'w':c==='n'?'n':''}"></i><div><b>${t}</b><span>${d}</span></div></li>`).join('');
+
+  const up=[],lo=[];
+  for(let k=0;k<=70;k++){const phi=p0+(1.45-p0)*(k/70)**1.4;up.push(svgP(pt(th,phi,rUp(th,phi))))}
+  const pl=phiL(th);for(let k=0;k<=40;k++){const phi=pl-(pl+1.1)*(k/40)**1.4;lo.push(svgP(pt(th,phi,rLo(th,phi))))}
+  const ez=EZ(),lash=lashPath(0,Lc,S.foll*Math.PI/180).map(svgP).join(' ');
+  let pad='';
+  if(fr){const a=[];for(let j=0;j<=24;j++)a.push(svgP(fr.F(j/24)));for(let j=24;j>=0;j--)a.push(svgP(fr.B.clone().add(fr.b.clone().multiplyScalar(fr.q.H*j/24))));pad=`<polygon points="${a.join(' ')}" fill="${PADS[S.pad].c}" fill-opacity=".8"/>`}
+  const sk='stroke="currentColor" fill="none" stroke-width=".022" stroke-linecap="round" stroke-linejoin="round"';
+  $('sec').innerHTML=
+    `<circle cx="${-ez}" cy="0" r="${R}" fill="none" stroke="#b9aca1" stroke-width=".014"/>`+
+    `<path d="M${(-(ez+R*Math.cos(.42))).toFixed(3)},${(-R*Math.sin(.42)).toFixed(3)} A${R} ${R} 0 0 0 ${(-(ez+R*Math.cos(.42))).toFixed(3)},${(R*Math.sin(.42)).toFixed(3)}" stroke="#5b3a24" stroke-width=".07" fill="none"/>`+
+    pad+`<polyline points="${up.join(' ')}" ${sk}/><polyline points="${lo.join(' ')}" ${sk}/>`+
+    `<line x1="${-zR}" x2="${-zR}" y1="${(-M.y-1.05).toFixed(3)}" y2="${(-M.y+.75).toFixed(3)}" stroke="#e0485a" stroke-width=".03" stroke-linecap="round"/>`+
+    `<polyline points="${lash}" fill="none" stroke="currentColor" stroke-width=".016" stroke-linecap="round"/>`+
+    `<circle cx="${-zR}" cy="${-M.y}" r=".03" fill="#e0485a"/>`;
+  if(window.parent!==window)try{parent.postMessage({simH:document.documentElement.scrollHeight},'*')}catch(e){}
+}
+
+function update(){syncUI();build();analyse()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.apply){[S.pad,S.size]=b.dataset.apply.split('|');update();return}
+  const g=b.closest('.seg');
+  if(g){S[g.dataset.k]=b.dataset.v;if(g.dataset.k==='pad'&&PADS[S.pad].def)S.size=PADS[S.pad].def;update()}
+  else if(b.closest('#views')){S.view=b.dataset.v;syncUI();setView(S.view)}
+});
+for(const k of['lash','foll','gap','thick','puffy','hood'])$('r_'+k).addEventListener('input',e=>{S[k]=+e.target.value;update()});
+
+function start(d){
+  if(d&&d.S)S=Object.assign(S,d.S);
+  window.claude?.hot?.snapshot?.(()=>({S}));
+  syncUI();
+  if(!window.THREE){$('loading').textContent='3D 模型無法載入，請重新整理 Could not load the 3D model, please reload';return}
+  initGL();setView(S.view);build();analyse();
+  if(window.parent!==window){new ResizeObserver(()=>{try{parent.postMessage({simH:document.documentElement.scrollHeight},'*')}catch(e){}}).observe(document.body)}
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body></html>
