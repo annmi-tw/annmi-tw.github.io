@@ -48,7 +48,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 #metrics span{color:var(--mut);font-size:14px}
 #rec{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 #rec li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-#rec li:first-child{border-color:var(--acc)}
+#rec li.cur{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+#rec em{font-style:normal;font-weight:600;color:var(--mut);font-size:13px;margin-left:4px}
+#rec li.hd{display:block;border:0;background:none;padding:6px 2px 0;font-size:13px;font-weight:800;color:var(--mut)}
+#rec li.bad{opacity:.75}
+#rec li.more{display:block;border:0;background:none;padding:0}
+#rec li.more button{width:100%;border-color:var(--line);color:var(--ink)}
+.now{display:flex;align-items:center;gap:4px;flex-wrap:wrap;background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:8px 12px;margin-bottom:14px;font-size:15px}
+.now b{font-weight:800}
 #rec b{display:block;font-size:15px}#rec span{color:var(--mut);font-size:13px}
 #rec button{border:1px solid var(--acc);color:var(--acc);background:none;border-radius:999px;padding:6px 12px;min-height:40px;cursor:pointer}
 #rec button.on{background:var(--acc);color:#fff;cursor:default}
@@ -85,9 +92,10 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
         <p class="cap">紅線＝睫毛根部的垂直線。平視時，標準眼型的眼皮不超過這條線；泡眼／眼皮肥厚會超出。<br>Red line = vertical line through the lash roots. Looking straight ahead, a standard eyelid stays behind it; puffy or thick lids pass it.</p>
       </section>
       <section class="card">
-        <h2>推薦墊片 <small>Suggested rods</small></h2>
+        <div class="now" id="now"></div>
+        <h2>可以用的墊片 <small>Rods that fit this eye</small></h2>
         <ol id="rec"></ol>
-        <p class="cap" style="margin-bottom:14px">依目前眼型和睫毛長度的模擬數值排序。Ranked by the simulated fit for this eye and lash length.</p>
+        <p class="cap" style="margin-bottom:14px">依目前眼型和睫毛長度的模擬數值判斷：包覆長度、背面是否服貼、底部是否能繞出壓睫。Judged by simulation: lash coverage, whether the back sits flush, and whether the base clears a pressed lid.</p>
         <h2>判斷結果 <small>Assessment</small></h2>
         <ul id="metrics"></ul>
         <p class="cap">模擬數值僅供教學參考，實際仍以現場眼型判斷為準。Simulated values are for teaching only; always judge the real eye in person.</p>
@@ -207,12 +215,19 @@ function padProf(th){
 function padFrame(th){
   const q=padProf(th);if(!q)return null;
   const p0=phiU(th),M=margin(th),g=S.gap/10;
-  const p1=p0+(g+q.H)/RS,P1=pt(th,p1,rUp(th,p1));
-  const b=P1.clone().sub(M).normalize();
-  const n=dir(th,p0);n.sub(b.clone().multiplyScalar(n.dot(b))).normalize();
-  const B=M.clone().add(b.clone().multiplyScalar(g));
-  const F=(s,off=0)=>B.clone().add(b.clone().multiplyScalar(q.H*s)).add(n.clone().multiplyScalar(q.T*(s**q.a*(1-s)**q.b)/q.fm+off));
-  return{q,M,b,n,B,F};
+  const n0=dir(th,p0),t0=up(th,p0);
+  /* the rod's back follows the lid (parallel to the lid chord) and rests on its most outward point;
+     a puffy or pressing lid pushes the whole rod away from the lash roots */
+  const pts=[];for(let k=1;k<=40;k++){const phi=p0+(g+q.H)*k/40/RS;pts.push(pt(th,phi,rUp(th,phi)).sub(M))}
+  const E=pts[pts.length-1],ph=Math.atan2(E.dot(n0),E.dot(t0));
+  const b=t0.clone().multiplyScalar(Math.cos(ph)).add(n0.clone().multiplyScalar(Math.sin(ph))).normalize();
+  const n=t0.clone().multiplyScalar(-Math.sin(ph)).add(n0.clone().multiplyScalar(Math.cos(ph))).normalize();
+  let off=0;pts.forEach((P,k)=>{if(k>=6)off=Math.max(off,P.dot(n)-.03)});off=Math.max(0,off-(g+q.H)**2/(8*RS));
+  const B=M.clone().add(n.clone().multiplyScalar(off)).add(b.clone().multiplyScalar(g));
+  const sag=(g+q.H)**2/(8*RS);
+  const K=s=>B.clone().add(b.clone().multiplyScalar(q.H*s)).add(n.clone().multiplyScalar(sag*4*s*(1-s)));
+  const F=(s,o=0)=>K(s).add(n.clone().multiplyScalar(q.T*(s**q.a*(1-s)**q.b)/q.fm+o));
+  return{q,M,b,n,B,F,K,rootGap:off,tilt:ph};
 }
 function seeded(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
 
@@ -296,7 +311,7 @@ function padMesh(){
   for(let i=0;i<=NI;i++){
     const th=lerp(XL*TH,XR*TH,i/NI),fr=padFrame(th);if(!fr)continue;
     for(let j=0;j<=K;j++){const q=fr.F(j/K);pos.push(q.x,q.y,q.z)}
-    for(let j=K;j>=0;j--){const q=fr.B.clone().add(fr.b.clone().multiplyScalar(fr.q.H*j/K)).add(fr.n.clone().multiplyScalar(-.004));pos.push(q.x,q.y,q.z)}
+    for(let j=K;j>=0;j--){const q=fr.K(j/K).add(fr.n.clone().multiplyScalar(-.004));pos.push(q.x,q.y,q.z)}
     rings++;
   }
   const RN=2*(K+1);
@@ -333,40 +348,53 @@ function applyClip(){const cp=S.view==='x'?[CLIP]:[];scene.traverse(o=>{if(o.mat
 
 /* ---------- section + metrics (θ = 0) ---------- */
 const svgP=p=>`${(-p.z).toFixed(3)},${(-p.y).toFixed(3)}`;
-function calc(pad,size,gap){
-  const keep=[S.pad,S.size,S.gap];S.pad=pad;S.size=size;S.gap=gap;
-  const th=0,p0=phiU(th),M=margin(th),zR=M.z;
-  let over=-9,cover=-9;
+function eyeShape(){
+  /* eye-shape checks are judged with the eye open, looking straight ahead */
+  const ke=S.eye;S.eye='open';
+  const th=0,p0=phiU(th),M=margin(th),zR=M.z;let over=-9,cover=-9;
   for(let k=1;k<=80;k++){const phi=p0+.8*k/80,z=pt(th,phi,rUp(th,phi)).z-zR;if(phi-p0>=.18)over=Math.max(over,z);else cover=Math.max(cover,z)}
+  S.eye=ke;return{over,cover};
+}
+function calc(pad,size,gap,es){
+  const keep=[S.pad,S.size,S.gap];S.pad=pad;S.size=size;S.gap=gap;
+  es=es||eyeShape();const{over,cover}=es;
+  const th=0,M=margin(th),zR=M.z;
   const Lc=lashLen(0),fr=padFrame(th),pressed=cover>.04,need=2*cover+.05;
   const arcOf=t=>{const f=padFrame(t);if(!f)return 0;let a=margin(t).distanceTo(f.F(0)),pv=f.F(0);for(let j=1;j<=30;j++){const q=f.F(j/30);a+=q.distanceTo(pv);pv=q}return a};
   let push=0,ratio=null,arc=0,W=0,err=0;
   if(fr){
-    arc=arcOf(0);ratio=Lc/arc;
-    for(let k=1;k<40;k++){const s=k/40,phi=p0+(S.gap/10+fr.q.H*s)/RS,P=pt(th,phi,rUp(th,phi));push=Math.max(push,P.clone().sub(fr.B).dot(fr.n))}
-    push-=(fr.q.H**2)/(8*RS);
+    arc=arcOf(0);ratio=Lc/arc;push=fr.rootGap;
     W=fr.q.T*(.3**fr.q.a*.7**fr.q.b)/fr.q.fm;
-    for(const x of[-.4,0,.55]){const A=arcOf(x*TH);if(A)err+=Math.abs(lashLen(x)/A-.95)/3}
-    if(push>.08)err+=(push-.08)*6;
-    if(pressed&&W<need)err+=.5+(need-W)*6;
+    err+=Math.max(0,Math.abs(ratio-.95)-.12);for(const x of[-.6,.6]){const A=arcOf(x*TH);if(A){const r=lashLen(x)/A;err+=(Math.max(0,.5-r)+Math.max(0,r-1.3))/2}}
+    if(push>.12)err+=(push-.12)*4;
+    if(pressed&&W<need)err+=.2+(need-W)*4;
   }
   [S.pad,S.size,S.gap]=keep;
   return{M,zR,over,cover,Lc,fr,pressed,need,push,ratio,arc,W,err};
 }
+let showAll=false;
 function recommend(){
-  const best=Object.keys(PADS).filter(p=>p!=='none').map(p=>PADS[p].sz.map(s=>s[0]).map(z=>({p,z,...calc(p,z,0)})).sort((a,b)=>a.err-b.err)[0]).sort((a,b)=>a.err-b.err).slice(0,3);
-  $('rec').innerHTML=best.map((r,i)=>{
+  const es=eyeShape();
+  const all=Object.keys(PADS).filter(p=>p!=='none').map(p=>PADS[p].sz.map(s=>s[0]).map(z=>({p,z,...calc(p,z,0,es)})).sort((a,b)=>a.err-b.err)[0]).sort((a,b)=>a.err-b.err);
+  const ord=Object.keys(PADS);
+  const ok=all.filter(r=>r.err<.02).sort((a,b)=>ord.indexOf(a.p)-ord.indexOf(b.p)),no=all.filter(r=>r.err>=.02);
+  const row=(r,good)=>{
     const why=[`包覆 Coverage ${Math.round(r.ratio*100)}%`];
-    if(r.pressed)why.push(r.W>=r.need?'底部夠寬，可繞出壓睫 Base wide enough':'底部仍偏窄 Base still narrow');
-    why.push(r.push>.08?'眼皮會頂到墊片 Lid pushes the rod':'背面服貼 Back sits flush');
+    if(r.pressed)why.push(r.W>=r.need?'底部夠寬可繞出壓睫 Base clears the pressed lid':'底部偏窄 Base too narrow');
+    why.push(r.push>.12?'根部離開眼皮 Lifts off at the root':'背面服貼 Back sits flush');
     const on=S.pad===r.p&&S.size===r.z;
-    return`<li><span class="chip" style="background:${PADS[r.p].c}"></span><div><b>${i+1}. ${PADS[r.p].n}・${r.z}</b><span>${why.join('・')}</span></div><button data-apply="${r.p}|${r.z}"${on?' class="on" disabled':''}>${on?'使用中 In use':'套用 Apply'}</button></li>`}).join('');
+    return`<li class="${on?'cur':''} ${good?'good':'bad'}"><span class="chip" style="background:${PADS[r.p].c}"></span><div><b>${good?'✓ ':''}${PADS[r.p].n}・${r.z}</b><span>${why.join('・')}</span></div><button data-apply="${r.p}|${r.z}"${on?' class="on" disabled':''}>${on?'模擬中 Shown':'套用 Apply'}</button></li>`};
+  const okList=showAll?ok:ok.slice(0,5);
+  $('rec').innerHTML=(ok.length?`<li class="hd">適合 ${ok.length} 款（各款顯示最合適的尺寸）Fits: ${ok.length} rods, each at its best size</li>`+okList.map(r=>row(r,true)).join(''):`<li class="hd">目前沒有完全合適的墊片，以下依接近程度排列 No rod fits perfectly; closest first</li>`)+
+    ((showAll||!ok.length)&&no.length?`<li class="hd">較不適合 Less suitable</li>`+no.map(r=>row(r,false)).join(''):'')+
+    `<li class="more"><button data-more="1">${showAll?'收起 Show less':'看全部 '+all.length+' 款 Show all '+all.length}</button></li>`;
 }
 function analyse(){
   const mm=v=>(v*10).toFixed(1),out=[];
   const{M,zR,over,cover,Lc,fr,pressed,need,push,ratio,arc,W}=calc(S.pad,S.size,S.gap);
   const th=0,p0=phiU(th);
   recommend();
+  {const P=PADS[S.pad];$('now').innerHTML=`<span class="chip" style="background:${P.c}"></span>目前模擬 Now simulating：<b>${P.n}${P.sz?'・'+S.size:''}</b>`}
   out.push(over>.05
     ?['w',`眼皮超出根部垂直線 ${mm(over)} mm Lid passes the root line`,'泡眼／眼皮肥厚型：墊片容易被眼皮推開，擺放時盡量貼合睫毛根部，眼瞼不可以翻出來。Puffy or thick lid: the rod is easily pushed away, so place it right at the lash roots without turning the lid margin out.']
     :['o','眼皮沒有超出根部垂直線 Lid stays behind the root line','平視時眼球與睫毛根部成一直線，屬於標準眼型的關係。The eyeball and lash roots line up vertically: a standard eye.']);
@@ -380,7 +408,7 @@ function analyse(){
         :['w',`墊片底部不夠寬（約 ${mm(W)} mm）Base too narrow`,`壓睫處需要約 ${mm(need)} mm；建議換大一號，或底部弧度較寬的墊片。Needs about ${mm(need)} mm; go one size up or pick a rod with a wider base.`]);
     }
     out.push(S.gap>.25?['w',`墊片離根部 ${S.gap.toFixed(1)} mm Rod is away from the roots`,'根部捲不到，位置擺放最關鍵：盡可能貼合睫毛根部。Roots won\'t lift; placement matters most, keep the rod right at the roots.']:['o','墊片貼合根部 Rod sits at the roots','位置正確。Placement is correct.']);
-    out.push(push>.08?['w',`眼皮頂到墊片背面 ${mm(push)} mm Lid pushes the back of the rod`,'墊片背面和眼皮之間不服貼，容易往前倒或翹起。The rod does not sit flush and may tip forward or lift.']:['o','墊片背面服貼眼皮 Back of the rod sits flush','墊片和眼皮之間沒有被頂開。No gap between rod and lid.']);
+    out.push(push>.12?['w',`墊片根部離開眼皮 ${mm(push)} mm Rod lifts off near the root`,'眼皮鼓起的地方把墊片往前頂，墊片下緣和根部之間空出來，根部捲不到；可試底部較寬或較矮的墊片。The lid bulge tips the rod forward and leaves a gap at the root; try a rod with a wider base or a lower height.']:['o','墊片背面服貼眼皮 Back of the rod sits flush','墊片靠在眼皮上，根部沒有空隙。The rod rests on the lid with no gap at the root.']);
     const pct=Math.round(ratio*100);
     out.push(ratio<.75?['w',`睫毛包覆 ${pct}%：偏短 Lashes too short`,`中間睫毛約 ${mm(Lc)} mm，墊片弧長約 ${mm(arc)} mm，捲不到墊片頂端；可試小一號或高度較低的墊片。Middle lashes about ${mm(Lc)} mm vs rod arc ${mm(arc)} mm; try a size smaller or a lower rod.`]
       :ratio>1.2?['w',`睫毛包覆 ${pct}%：超出 Lashes too long`,`中間睫毛約 ${mm(Lc)} mm，比墊片弧長 ${mm(arc)} mm 長，尾端會折到眼皮上；可試大一號或較高的墊片。Middle lashes about ${mm(Lc)} mm, longer than the rod arc ${mm(arc)} mm; try a size up or a taller rod.`]
@@ -393,7 +421,7 @@ function analyse(){
   const pl=phiL(th);for(let k=0;k<=40;k++){const phi=pl-(pl+1.1)*(k/40)**1.4;lo.push(svgP(pt(th,phi,rLo(th,phi))))}
   const ez=EZ(),lash=lashPath(0,Lc,S.foll*Math.PI/180).map(svgP).join(' ');
   let pad='';
-  if(fr){const a=[];for(let j=0;j<=24;j++)a.push(svgP(fr.F(j/24)));for(let j=24;j>=0;j--)a.push(svgP(fr.B.clone().add(fr.b.clone().multiplyScalar(fr.q.H*j/24))));pad=`<polygon points="${a.join(' ')}" fill="${PADS[S.pad].c}" fill-opacity=".8"/>`}
+  if(fr){const a=[];for(let j=0;j<=24;j++)a.push(svgP(fr.F(j/24)));for(let j=24;j>=0;j--)a.push(svgP(fr.K(j/24)));pad=`<polygon points="${a.join(' ')}" fill="${PADS[S.pad].c}" fill-opacity=".8"/>`}
   const sk='stroke="currentColor" fill="none" stroke-width=".022" stroke-linecap="round" stroke-linejoin="round"';
   $('sec').innerHTML=
     `<circle cx="${-ez}" cy="0" r="${R}" fill="none" stroke="#b9aca1" stroke-width=".014"/>`+
@@ -408,6 +436,7 @@ function analyse(){
 function update(){syncUI();build();analyse()}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.more){showAll=!showAll;recommend();return}
   if(b.dataset.apply){[S.pad,S.size]=b.dataset.apply.split('|');update();return}
   const g=b.closest('.seg');
   if(g){S[g.dataset.k]=b.dataset.v;if(g.dataset.k==='pad'&&PADS[S.pad].def)S.size=PADS[S.pad].def;update()}
