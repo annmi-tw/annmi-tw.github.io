@@ -2,6 +2,12 @@
 User-agent: *
 Allow: /
 
+# AI 搜尋（GEO）：明確開放，包含墊片模擬器
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+Allow: /
+
 # AI 訓練爬蟲：整個網站都不准拿去訓練
 User-agent: GPTBot
 User-agent: ClaudeBot
@@ -15,11 +21,12 @@ User-agent: Diffbot
 User-agent: cohere-ai
 Disallow: /
 
-# 使用者把網址貼給 AI 時的代抓工具：不准抓 BANHADA 專頁與模擬器
+# 使用者把網址貼給 AI 時的代抓工具：不准抓 BANHADA 專頁（模擬器開放）
 User-agent: ChatGPT-User
 User-agent: Claude-User
 User-agent: Perplexity-User
 User-agent: MistralAI-User
+Allow: /banhada/simulator/
 Disallow: /banhada/
 
 Sitemap: https://annmi-tw.github.io/sitemap.xml
