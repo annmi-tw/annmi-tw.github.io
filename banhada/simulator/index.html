@@ -9,6 +9,7 @@
 <link rel="icon" href="../../assets/banhada-icon.png">
 <link rel="apple-touch-icon" href="../../assets/banhada-apple-touch-icon.png">
 <meta property="og:image" content="https://annmi-tw.github.io/assets/banhada-og.png">
+<meta name="robots" content="noai, noimageai">
 <link rel="canonical" href="https://annmi-tw.github.io/banhada/simulator/">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chiron-fonts/zev-hei-tc-webfont@0.0.8/css/zevheitc_n.css">
 <style>
@@ -135,10 +136,9 @@ const bump=(d,c,w)=>Math.exp(-(((d-c)/w)**2));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const TOUCH=matchMedia('(pointer:coarse)').matches;
 /* educator mode: full judging rules. Codes are stored as SHA-256 hashes; add one hash per licensed educator. */
-const PRO_CODES=['e4cbbac708baf56a60b4e800402438496495e7015861bc3b7b2446d347214b35'];
-let PRO=false;try{PRO=localStorage.getItem('bh_pro')==='1'}catch(e){}
+let PRO=false;
 const COURSE_URL='https://annmi-tw.github.io/banhada/#courses';
-async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+
 
 /* ---------- options ---------- */
 const OPT={
@@ -388,26 +388,26 @@ function eyeShape(){
   return{over,cover,f};
 }
 /* rules from the BANHADA handout (eye-type judgement and rod choice) */
-const RULES={
-  std:['標準眼型 Standard eye','看得到睫毛根部、眼皮厚度適中：依客人喜好選形狀，依睫毛長度選尺寸，睫毛約蓋到墊片六到十成。Roots visible, normal lid: choose the shape by preference and the size by lash length; lashes should cover about 60–100% of the rod.'],
-  puffy:['泡眼／眼皮肥厚 Puffy or thick lid','平視時眼皮超出睫毛根部的垂直線：選路徑較遠的 C 型墊片，或大一兩號。The lid passes the vertical line at the roots: pick a C-type rod with a longer path, or go 1–2 sizes up.'],
-  pressed:['上眼瞼壓睫 Lid presses on the roots','選較大尺寸，或底部較寬、能讓睫毛繞出的墊片。Pick a bigger size, or a rod with a wider base so lashes wrap out.'],
-  inner:['蒙古摺／眼頭壓睫 Epicanthic fold','眼頭看不到睫毛根部：選較大尺寸或形狀繞出，並以整雙眼最嚴苛的條件挑選。Inner-corner roots hidden: go bigger or pick a shape that wraps out, judging by the most demanding part of the eye.'],
-  deep:['眉骨突出／眼窩深 High brow bone, deep-set eye','睫毛末端可能倒捲碰到眼皮：選大 1–2 號的墊片。Lash tips may curl back onto the lid: go 1–2 sizes up.'],
-  bulge:['凸眼 Prominent eye','讓睫毛往外延伸約 45°：用 C／L 弧度較大的正常尺寸墊片。Let lashes extend outward about 45°: use a normal-size rod with a strong C or L curve.']
-};
+const RULES={std:['標準眼型 Standard eye',''],puffy:['泡眼／眼皮肥厚 Puffy or thick lid',''],pressed:['上眼瞼壓睫 Lid presses on the roots',''],inner:['蒙古摺／眼頭壓睫 Epicanthic fold',''],deep:['眉骨突出／眼窩深 High brow bone, deep-set eye',''],bulge:['凸眼 Prominent eye','']};
+let TXT={};const T=k=>TXT[k]||'';
+/* educator text is encrypted; each licensed educator code unwraps the same key */
+const VAULT={"i": "iB9YcEjadNSb/bPv", "c": "R7e/IDYE9dDpTUBRRZciNVOJHzy0CngE1WWNeQBfP/cEMnT5rY8BebUMwwpa9LS9yTyhXu+95FKz9aD0+V6e7n0Bn0jCDsApGUi4ctq1agGk1m4nJVe97midBC/D8/nsT5I06xW0Scuw9Ahu9kNcb6vMn5chaqqU/RYXFgUkWhHoDQ+TBJCQRFDPCVwKj3+jL4f5vv0Nr+4PmJ0nlHQ2EREZySH7tWEt5DVdl+0Mqra1ptBVrLsiNJHmZVh9t2t7zOp4hIjy++NYuWf31x+rC2LlovbX89mi/LZSOd4WW27Obw2WoOhjNvfX3MqXaMFCedYv4IYp5lXGVx9EQ+bTj/1AEE0JNNV34yxeQT4CmxuQ/eHWSVyYZNOZqqzQTb7YvEsT3g3ojsCYHhDDpX2K8Eof1+vUm82k9gUtpFk4L/Jz1OfGhfkd0hAk3v0IsiDXGd3tKQq4tU/bc+OGOFxMq13SLWP8WwHfE1xVLpm16tffJvuyUB+PHWE97awiFonnKhD72mXE34ZRT7rjMfjvVACng5tFG+FodokPGVg378OQnLIDgxoh4/DquimnIGMB6sIzYPMlauB2eaLgDQVgUGhMndr2Iw9AHywh3kDx6y4F8JlEdOPPv+qFECmdc9ggKVM/zlnH2SdeQ6cd4Ttat102f9WWxy6ORJtbA8hMiCsQd3GkiLgHMF1oTayBzwl67VWyTUHEsB7Q4KldwcA+gNkzlLoXQzfO6YT7cmvki5Gsbrrawlh/I53C8TGaFEqo4yoK0KbjDIlcPCaCVquZkf5ol0uNYgIBZW+ZWoxBK8fz8ViXQHmqYIucSUEEMEcAVtGKV0h2ehZT5KFPYsWJLUTaxqBcVOa/gAlwenGja3uhGBQiBE6UCLKQJmYXYwb9VZHra+nR3cRQ8Che2BZAysoSiTAJCU+Lw6qqXYjSxTRhK4HC33J4o/Z2fBDYSbglwGR6xAcCI6oZKjh6mB8zoKLU0ShvekQ0Io4q71JxLv+Xx64PiHGRXqMtJT5gIiTTli4RmXi7KWuCiEeho54pjNTtN9NGeE5tj+aBgYuDISG/pD+C3QZLbEHHWZ1nWhrxGv047/KO+gIjzuqoxH5GUhZzVBwnqgQEyMEP1gVtK6+rHj000j27JNafePTt6YcG3wZF7OzC0f7NHHko5aHJATy+3o/JgZyjUpsPK9UA+439HOowRo9j0YT7Lk2Sb/rusMDq6tlqI8ZOv4vrKT96qfnEs3cBkUDZMhxgKk3a9B+4vLpNcKd5nSo9ReYw8li6WzaorjUoDPmTDl1v89lxQ9hiMSUzGgl6l7RCYUhnaapPnaY0QNlWBED2PtlpXopd7LgbX3CvmDBAwZUIE+zRmfjtSWv8TjYkQbVwo2iAIK/2zcsB4Gd12i6x2Qq0I/NgOPFsWMZtcwdeZaede4Mmt7o3rU1T0sDVb19YdS/44tE+VuJKepZGg01eAAAVEzKkscyWzZTLXEjEbMWNkplm8qNAotRADkFn0SEn39UcppN8WmkBZ9UDx7mj1COXSXxm/F3AlRoA6dF9N9HMKwwJ6QrewMNR8QoM01oKCvjmgIylcTL7cKYpcCpywnzoP5370KUN2Hujzqa1rnUgUL4c78pJJ+pTwCIYPANllX38guyOc2EvKVuZXgGcME0KNkzhK8laVbbK/+uH7rcJw8On7j8lvfjNDISo8BoZx7otRXUu3Ci67L6d6x9iGHcBDZ+a2aPAvLcK+BCk3TDyiuaFSe4lLWnIbE5EmR2UXlPI9zXu2VXoCCCjmPvC8Nen00/F6rGwXHFAg3tf5Z2XavmGhtvh4veSBTeeYNVaRUr1aVV+1IGR/I8YtP3f0z5r5P6EyOTaaXJeOTc0otMONXkbFoiN5NQQme2FiGqHbo/ReXr/rbaqULuhphgVugVqZooRtW2Bx1spwpSFvzXjoDaavti1KPOqsahsxFHSM07edhHZfIKLb9STbi5Cb4eolrN7PqR6xi2nNCN9b/gtZrhbhEcc8yssqdrD/DPKAQJPTws12IHa5FDL3CwkrxJvRczxfVIw1gHu6YbaT8j5TMSUq+qvUhaFbtkMjySfZPrCXxrD/R9qAmfypv0eHx8K6evnRrv6TmxHuS6FXuDy4pXBXTlrvHhyKJdFDC6zyVMgBjleDo6K4hkgfRdBPRqQJgUc1fmnpohzfTX+xXOTyrCNQJIlGGFEefChtkhuipdxaxz8w1+UhXfo3JETVmljQGh9EvRRjT88R9KmfU2AXsz87f6G8H882+hTKJ0Q1PWApjhJPJBiLSLx0AdPZE0wLmJ4Xay2+V4EhyFGKeY0R2zddbOrsZVdq7TPfPCTnzVEUpQ6VoZ3JHaiBN4QVmqvBnraJoIAOATmgkoXfrptAnEGwpFs7BweZ9BOsnPtH9NDTa9FmW37f5R+kBjc9c0NgfBYyungIBuPwSK4TnnWAypD0eTbU3p+17Vzi4xhY/Faen5QZH3FEENYZyaT5GcS3THwZxcVP33cBPnUgsDE2+TMQ2NUf/OQZBIRzlri36XMtWaCfhpcWyLtPl18HopkB7PmLkefM9ZH8BapAwow5QF2a4dIPLmc7fzX7zebOnUMQZa8Ql7jm+lBc8uyaf12iLYs3whE+vlyk4fWCoR2CbvA3Mvjt+DHCTA5Mhor1uV+pYUzKLOZblYqI9OyKNk1SXAUayvuck7vk+VRhZZjKLIXqAZ51UXARkLGr3V/v8/ZO/2cWmj5YHufFGikwjFRiJtZ7MNWKG/LXXsm+c4ac9TJ3FC/KPtXjWgZeBMqSz/1pd2CHtN0C7mAjCwCzvwt3O9fbvD48UoWYwAekk7UoU51kZIezZN8Ifs0YyZLDAfy9/w3Cdx2wH6UesGAix60jPX96bru5k6slEl/6ewYR1dfhheHdv3oyNIGlrPs3R67vi14h6eHb46dEqGO6yt9OZbMZpPyINk+lz1khERkjCvWL0jOxnA=", "keys": [{"s": "t0sSfJoDZC/t9ag/NtE5JQ==", "i": "xQd7Htv+TUIYVsR9", "c": "+Mmu4xyAeux87GFCAwqCJm1FhypMAwg/1qDuueeKI8EV4jlcbr+AFDIUfv2LxvEe"}]};
+const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+async function openVault(raw){const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(VAULT.i)},await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),b64(VAULT.c))));for(const k in d.rules)RULES[k][1]=d.rules[k];TXT=d.reasons;}
+async function tryCode(code){for(const w of VAULT.keys){try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);const kk=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(w.s),iterations:150000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);const raw=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(w.i)},kk,b64(w.c)));await openVault(raw);return raw}catch(e){}}return null}
+
 const isC=t=>/C|D/.test(t),isCL=t=>/C|L|D/.test(t),headC=p=>['biscuit','peanut1','peanut2','s777','pudding'].includes(p);
 function judge(p,r,W,need,push,f,rc){
   const inN=r>=.6&&r<=1.0,inB=r>=.45&&r<=.85,t=PADS[p].t,why=[],bad=[];
-  if(r>1.0)bad.push('睫毛超過墊片 Lashes exceed the rod');
-  if(rc>1.05)bad.push('眼頭／眼尾睫毛超過墊片 Corner lashes exceed the rod');
-  if(!f.big&&!f.bulge){if(inN)why.push('尺寸合適 Right size');else if(r<.6)bad.push('墊片太大 Rod too big')}
-  if(f.puffy){if(isC(t)&&inN)why.push('C 型路徑較遠 Long C path');else if(inB)why.push('大一兩號 1–2 sizes up');else bad.push('泡眼：需 C 型或大一兩號 Needs C-type or bigger')}
-  if(f.pressed){if(inB)why.push('較大尺寸繞出壓睫 Bigger size clears the lid');else if(W>=need&&inN)why.push('底部夠寬 Wide base');else bad.push('壓睫：需較大或底部較寬 Needs bigger or wider base')}
-  if(f.inner){if(inB)why.push('較大尺寸繞出眼頭 Bigger size clears the inner corner');else if(headC(p)&&inN)why.push('眼頭 C 型繞出 C at the inner end');else bad.push('眼頭壓睫：需較大或眼頭 C 型 Needs bigger or C at the inner end')}
-  if(f.deep){if(inB)why.push('大 1–2 號 1–2 sizes up');else bad.push('眼窩深：需大 1–2 號 Needs 1–2 sizes up')}
-  if(f.bulge){if(isCL(t)&&(f.big?inB:inN))why.push('C／L 弧度 C or L curve');else bad.push(isCL(t)?'凸眼：用正常尺寸 Use normal size':'凸眼：需 C／L 弧度 Needs a C or L curve')}
-  if(push>.2)bad.push('墊片被眼皮頂開 Lid pushes the rod away');
+  if(r>1.0)bad.push(T('r16'));
+  if(rc>1.05)bad.push(T('r15'));
+  if(!f.big&&!f.bulge){if(inN)why.push(T('r9'));else if(r<.6)bad.push(T('r4'))}
+  if(f.puffy){if(isC(t)&&inN)why.push(T('r0'));else if(inB)why.push(T('r8'));else bad.push(T('r11'))}
+  if(f.pressed){if(inB)why.push(T('r17'));else if(W>=need&&inN)why.push(T('r10'));else bad.push(T('r6'))}
+  if(f.inner){if(inB)why.push(T('r18'));else if(headC(p)&&inN)why.push(T('r13'));else bad.push(T('r14'))}
+  if(f.deep){if(inB)why.push(T('r7'));else bad.push(T('r12'))}
+  if(f.bulge){if(isCL(t)&&(f.big?inB:inN))why.push(T('r1'));else bad.push(isCL(t)?T('r2'):T('r3'))}
+  if(push>.2)bad.push(T('r5'));
   const ctr=f.big?.65:.8;
   return{ok:!bad.length,why,bad,err:bad.length+Math.abs(r-ctr)};
 }
@@ -492,13 +492,13 @@ function proUI(){
   $('wm').hidden=!PRO;
   $('proBox').innerHTML=PRO?`<h3>講師模式 Educator mode</h3><p class="paddesc" style="margin:0 0 8px">已開啟：顯示完整判斷依據。Full judging rules are shown.</p><button data-pro="out">關閉講師模式 Turn off</button>`
    :`<h3>講師模式 Educator mode</h3><form id="proForm" class="proform"><input id="proCode" type="password" autocomplete="off" placeholder="講師密碼 Educator code" aria-label="講師密碼 Educator code"><button>開啟 Unlock</button></form><p class="paddesc" id="proMsg" style="margin:6px 0 0">授權講師輸入密碼，可看到完整判斷依據。Licensed educators can unlock the full judging rules.</p>`;
-  const f=$('proForm');if(f)f.onsubmit=async e=>{e.preventDefault();const v=$('proCode').value.trim();let h='';try{h=await sha(v)}catch(err){}
-    if(PRO_CODES.includes(h)){PRO=true;try{localStorage.setItem('bh_pro','1')}catch(err){}proUI();analyse()}else{$('proMsg').textContent='密碼不正確 Wrong code'}};
+  const f=$('proForm');if(f)f.onsubmit=async e=>{e.preventDefault();$('proMsg').textContent='…';const raw=await tryCode($('proCode').value.trim());
+    if(raw){PRO=true;try{localStorage.setItem('bh_pro_k',btoa(String.fromCharCode(...raw)))}catch(err){}proUI();analyse()}else{$('proMsg').textContent='密碼不正確 Wrong code'}};
 }
 function update(){syncUI();build();analyse()}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.pro==='out'){PRO=false;try{localStorage.removeItem('bh_pro')}catch(err){}proUI();analyse();return}
+  if(b.dataset.pro==='out'){PRO=false;try{localStorage.removeItem('bh_pro_k')}catch(err){}proUI();analyse();return}
   if(b.dataset.more){showAll=!showAll;recommend();return}
   if(b.dataset.apply){[S.pad,S.size]=b.dataset.apply.split('|');update();return}
   const g=b.closest('.seg');
@@ -512,6 +512,7 @@ function start(d){
   if(d&&d.S)S=Object.assign(S,d.S);
   window.claude?.hot?.snapshot?.(()=>({S}));
   syncUI();proUI();
+  (async()=>{try{const k=localStorage.getItem('bh_pro_k');if(k){await openVault(b64(k));PRO=true;proUI();analyse()}}catch(e){}})();
   if(!window.THREE){$('loading').textContent='3D 模型無法載入，請重新整理 Could not load the 3D model, please reload';return}
   initGL();setView(S.view);build();analyse();
   if(window.parent!==window){new ResizeObserver(()=>{try{parent.postMessage({simH:document.documentElement.scrollHeight},'*')}catch(e){}}).observe(document.body)}

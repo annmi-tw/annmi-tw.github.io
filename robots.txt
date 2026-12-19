@@ -1,4 +1,25 @@
+# 一般搜尋引擎與 AI 搜尋：可以收錄（讓 AI 推薦 BANHADA、Annmi）
 User-agent: *
 Allow: /
+
+# AI 訓練爬蟲：整個網站都不准拿去訓練
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: Diffbot
+User-agent: cohere-ai
+Disallow: /
+
+# 使用者把網址貼給 AI 時的代抓工具：不准抓 BANHADA 專頁與模擬器
+User-agent: ChatGPT-User
+User-agent: Claude-User
+User-agent: Perplexity-User
+User-agent: MistralAI-User
+Disallow: /banhada/
 
 Sitemap: https://annmi-tw.github.io/sitemap.xml
