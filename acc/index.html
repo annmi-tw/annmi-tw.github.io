@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Annmi 雲端會計</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6f5f2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="雲端會計">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chiron-fonts/zev-hei-tc-webfont@0.0.8/css/zevheitc_n.css">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f5f2,#141414);--card:light-dark(#fff,#1d1d1d);--ink:light-dark(#1b1b1b,#eee);--mut:light-dark(#77736c,#9b968e);
+  --line:light-dark(#e6e2da,#2e2e2e);--soft:light-dark(#f1eee8,#252525);--a:light-dark(#1f5aa8,#7fa8e6);--b:light-dark(#b23a64,#e48aaa);
+  --ok:light-dark(#2f7d4f,#7cc79a);--warn:light-dark(#b0671a,#e3a560)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'ZevHeiTC-N Web',system-ui,sans-serif;font-size:15px;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 60px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;padding-top:14px;padding-bottom:10px;flex-wrap:wrap}
+h1{font-size:19px;margin:0;letter-spacing:.5px}
+h1 small{color:var(--mut);font-size:13px;margin-left:8px;font-weight:normal}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{padding:6px 12px;border-radius:99px;color:var(--mut);text-decoration:none;cursor:pointer;font-size:14px}
+nav a.on{background:var(--ink);color:var(--bg)}
+select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+input{width:100%}
+h2{font-size:17px;margin:26px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.mut{color:var(--mut);font-size:13px}
+.big{font-size:40px;font-weight:bold;letter-spacing:-.5px;line-height:1.2}
+.neg{color:var(--b)}.pos{color:var(--ok)}.wn{color:var(--warn)}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.kp div{background:var(--soft);border-radius:10px;padding:8px 10px}
+.kp b{display:block;font-size:16px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:14px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--mut)}
+.bars i{display:block;width:100%;border-radius:5px 5px 0 0;background:var(--a);min-height:2px}
+.bars i.n{background:var(--b)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:normal;font-size:13px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.h td{background:var(--soft);font-weight:bold}
+tr.s td{font-weight:bold;border-bottom:2px solid var(--ink)}
+td.in{padding-left:20px}
+.seg{display:inline-flex;background:var(--soft);border-radius:99px;padding:3px;gap:2px}
+.seg button{border:0;background:none;font:inherit;color:var(--mut);padding:5px 14px;border-radius:99px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.todo li:last-child{border:0}
+.todo .d{min-width:62px;font-weight:bold}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--mut);margin-left:6px}
+.tag.a{color:var(--a)}.tag.b{color:var(--b)}
+.eq div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+.eq div.t{border-bottom:0;font-weight:bold;font-size:17px;padding-top:10px}
+.note{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--mut);margin-top:12px}
+.note b{color:var(--ink)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.form label{font-size:13px;color:var(--mut)}
+button.go{font:inherit;border:0;background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:99px;cursor:pointer}
+button.sub{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 16px;border-radius:99px;cursor:pointer}
+.box{display:inline-block;min-width:34px;font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:5px;text-align:center;margin-right:6px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mut)}
+.sec{display:none}.sec.on{display:block}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:9;color:var(--mut)}
+.cmp td.r{min-width:90px}
+td input{padding:4px 6px;width:80px;text-align:right}
+@media(max-width:640px){.big{font-size:32px}.kp{grid-template-columns:1fr 1fr}nav{margin-left:0}}
+@media print{header,nav,.noprint{display:none}body{background:#fff;color:#000}.card{border-color:#999}.sec{display:block!important;break-after:page}}
+header{padding-top:env(safe-area-inset-top)}
+#net{font-size:12px;color:var(--mut);font-weight:normal}#net.off{color:var(--warn);font-weight:bold}
+#lock{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;align-items:center;justify-content:center;padding:24px}#lock.on{display:flex}
+#lock .in{width:100%;max-width:320px;text-align:center}#lock h2{margin:0 0 6px;font-size:22px}#lock input{font-size:26px;text-align:center;letter-spacing:10px;padding:12px;margin:18px 0 12px;border-radius:14px}
+#lock .go{width:100%;padding:12px}#lockMsg{min-height:24px;margin-top:12px;color:var(--b);font-size:14px}
+@media(max-width:640px){#main table{display:block;overflow-x:auto}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav a{white-space:nowrap}td.in{min-width:130px}#ctab td:first-child{min-width:76px}}
+</style>
+</head>
+<body>
+<div id="load" style="display:none">正在讀你的記帳本…</div>
+<div id="lock"><div class="in"><h2>Annmi 雲端會計</h2><div class="mut" id="lockTip">輸入記帳本的開啟密碼</div><div id="lockForm"><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="開啟密碼"><button class="go" id="pinGo">打開</button></div><div id="lockMsg"></div></div></div>
+<header><div class="wrap">
+  <h1>Annmi 雲端會計<small id="sub"></small><div id="net"></div></h1>
+  <select id="ym" onchange="load(this.value)"></select>
+  <nav id="nav"></nav>
+</div></header>
+<div class="wrap" id="main"></div>
+
+<script>
+/* ===== 跟記帳本共用連線和開啟密碼（同一台手機已經連好記帳本就不用再設定） =====
+ * 手機只存加密後的報表；帳務資料只在手機和自己的 Google 試算表之間傳送。 */
+var LS=window.localStorage, CONN=null, PIN='', TOKEN='', VK=null, TK=null, BOX={d:{}}, DIRTY=false, SEQ=0, LASTAT=0, HID=0;
+function b64(buf){var u=new Uint8Array(buf),s='';for(var i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)}
+function unb64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function jget(k){try{return JSON.parse(LS.getItem(k)||'null')}catch(e){return null}}
+function derive(pin,salt){return crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']).then(function(k){return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:310000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])})}
+function unseal(str,key){var p=str.split('.');return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(p[0])},key,unb64(p[1])).then(function(b){return JSON.parse(new TextDecoder().decode(b))})}
+function saveBox(){if(!VK)return Promise.resolve();var key=VK,iv=crypto.getRandomValues(new Uint8Array(12)),ks=Object.keys(BOX.d).sort(function(a,b){return BOX.d[b].at-BOX.d[a].at});ks.slice(8).forEach(function(k){delete BOX.d[k]});
+  return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,new TextEncoder().encode(JSON.stringify(BOX))).then(function(c){if(key===VK)try{LS.setItem('ledger_acc',b64(iv)+'.'+b64(c))}catch(e){}})}
+function keep(d){BOX.d[d.ym]={at:Date.now(),d:d};saveBox()}
+function localYm(back){var t=new Date();t.setDate(1);t.setMonth(t.getMonth()-(back||0));return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)}
+function netErr(m){var e=new Error(m);e.net=true;return e}
+function post(url,body,ms){var c=new AbortController(),t=setTimeout(function(){c.abort()},ms||60000);
+  return fetch(url,{method:'POST',body:JSON.stringify(body),credentials:'omit',referrerPolicy:'no-referrer',signal:c.signal}).then(function(r){return r.text()}).then(function(s){clearTimeout(t);try{return JSON.parse(s)}catch(e){throw netErr('Google 暫時沒有回應，等一下再試')}},function(){clearTimeout(t);throw netErr('目前沒有網路')})}
+/* 通行證：記帳本確認過開啟密碼才會發 */
+var asking=null;
+function ticket(){
+  if(TK&&TK.x>Date.now()+60000)return Promise.resolve(TK);
+  if(asking)return asking;
+  var key=VK,L=function(fn,args){return post(CONN.u,{action:'rpc',key:CONN.k,token:TOKEN,fn:fn,args:args||[]})};
+  asking=L('apiAccTicket').then(function(j){
+    if(j.ok||!/需要解鎖/.test(j.error))return j;
+    return L('apiPinUnlock',[PIN]).then(function(u){if(!u.ok)throw new Error(u.error);if(!u.r.ok){if(u.r.wait)throw new Error('密碼錯太多次，請稍後再試');lock('開啟密碼改過了，請先打開記帳本用新密碼解鎖一次');throw netErr('')}TOKEN=u.r.token;return L('apiAccTicket')})
+  }).then(function(j){asking=null;if(key!==VK)throw netErr('');if(!j.ok)throw new Error(/bad key/.test(j.error)?'記帳本的連結失效了，請先打開記帳本重新連結':j.error);TK=j.r;BOX.tk=TK;return TK},function(e){asking=null;throw e});
+  return asking;
+}
+function rpc(fn,args,rid,again){return ticket().then(function(t){return post(t.u,{t:t.t,fn:fn,args:args,rid:rid})}).then(function(j){if(j.ok)return j.r;if(/需要解鎖/.test(j.error)&&!again){TK=null;return rpc(fn,args,rid,true)}throw new Error(j.error)})}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+/* 要存檔的動作：斷線會自動重送，同一個編號雲端只做一次 */
+function run(ok,fn,args){
+  var rid=Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)),function(x){return('0'+x.toString(16)).slice(-2)}).join(''),key=VK;
+  if(navigator.onLine===false){fail(netErr('現在沒有網路，這次沒有存進去。連上網路後再按一次'));return}
+  (function go(i){return rpc(fn,args,rid).catch(function(e){if(e.net&&e.message&&i<2)return wait(1500*(i+1)).then(function(){return go(i+1)});if(e.net&&e.message)e=netErr('網路不穩，不確定有沒有存到。請重新整理看一下，沒有的話再按一次');throw e})})(0).then(function(r){if(key===VK)ok(r)},function(e){if(key===VK&&e.message)fail(e);else $('load').style.display='none'});
+}
+function net(s,off){var el=$('net');el.className=off?'off':'';el.textContent=s||''}
+function hm(t){t=new Date(t);return (t.toDateString()===new Date().toDateString()?'':(t.getMonth()+1)+'/'+t.getDate()+' ')+('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)}
+/* 先顯示手機裡上次的報表，同時在背後更新 */
+function load(ym){
+  ym=ym||localYm(1);var c=BOX.d[ym],my=++SEQ,key=VK,old=c?JSON.stringify(c.d):'';
+  if(c){if(!DIRTY&&(!D||D!==c.d)){D=c.d;draw()}net('更新中…');$('load').style.display='none'}else $('load').style.display='flex';
+  if(!c)net('');LASTAT=Date.now();
+  return rpc('apiMonth',[ym]).then(function(d){
+    if(key!==VK)return;keep(d);if(my!==SEQ)return;$('load').style.display='none';net('已更新 '+hm(Date.now()));
+    if(JSON.stringify(d)!==old){if(DIRTY){net('有新數字，存完再更新');return}D=d;draw()}
+  }).catch(function(e){
+    if(key!==VK||my!==SEQ)return;$('load').style.display='none';
+    if(c){net((e.net?'離線中':'更新失敗：'+e.message)+'・資料到 '+hm(c.at),true);return}
+    var ks=Object.keys(BOX.d).sort();if(!D&&ks.length){D=BOX.d[ks[ks.length-1]].d;draw()}
+    if(D){$('ym').value=D.ym;net((e.net?'離線中，這個月還沒存在手機':'讀取失敗：'+e.message),true)}else if(e.message)lock(e.message);
+  });
+}
+/* ---------- 鎖 ---------- */
+function lock(msg){
+  VK=null;PIN='';TOKEN='';TK=null;BOX={d:{}};D=null;DIRTY=false;SEQ++;$('main').innerHTML='';$('nav').innerHTML='';$('ym').innerHTML='';$('load').style.display='none';net('');
+  $('lock').classList.add('on');$('lockMsg').textContent=msg||'';$('pin').value='';$('pinGo').disabled=false;
+  CONN=jget('ledger_conn');var ok=CONN&&jget('ledger_vault');
+  $('lockForm').style.display=ok?'':'none';$('lockTip').innerHTML=ok?'輸入記帳本的開啟密碼':'這台手機還沒連結記帳本。<br>先打開 <a href="../ledger/">記帳本</a> 連結好、解鎖一次，再回來這裡。';
+}
+function unlock(){
+  var pin=$('pin').value.trim(),v=jget('ledger_vault'),w=Number(LS.getItem('ledger_wait')||0)-Date.now();
+  if(w>0){$('lockMsg').textContent='錯太多次，請 '+Math.ceil(w/60000)+' 分鐘後再試';return}
+  if(!/^(\d{4}|\d{6})$/.test(pin)||$('pinGo').disabled)return;
+  $('pinGo').disabled=true;$('lockMsg').textContent='';
+  derive(pin,unb64(v.salt)).then(function(k){return unseal(v.data,k).then(function(x){
+    LS.removeItem('ledger_fail');VK=k;PIN=pin;TOKEN=x.token||'';
+    var s=LS.getItem('ledger_acc');return (s?unseal(s,k).catch(function(){return null}):Promise.resolve(null)).then(function(b){BOX=b&&b.d?b:{d:{}};TK=BOX.tk||null;$('lock').classList.remove('on');load('')});
+  },function(){
+    var f=Number(LS.getItem('ledger_fail')||0)+1;$('pinGo').disabled=false;$('pin').value='';
+    if(f>=5){LS.removeItem('ledger_fail');LS.setItem('ledger_wait',Date.now()+600000);$('lockMsg').textContent='錯太多次，請 10 分鐘後再試'}
+    else{LS.setItem('ledger_fail',f);$('lockMsg').textContent='密碼不對，還可以試 '+(5-f)+' 次'}
+  })}).catch(function(e){$('pinGo').disabled=false;$('lockMsg').textContent='打不開：'+e.message});
+}
+function boot(){
+  lock();$('pinGo').onclick=unlock;$('pin').onkeydown=function(e){if(e.key==='Enter')unlock()};
+  $('pin').oninput=function(){var v=jget('ledger_vault');if(v&&this.value.length===(v.len||4))unlock()};
+  $('main').addEventListener('input',function(e){if(e.target.closest('#ctab,#s_imp,#s_set,#s_cnt'))DIRTY=true});
+  document.addEventListener('visibilitychange',function(){if(document.hidden){HID=Date.now();return}if(!VK)return;if(HID&&Date.now()-HID>300000)lock();else if(D&&Date.now()-LASTAT>60000)load(D.ym)});
+  window.addEventListener('online',function(){if(VK&&D)load(D.ym)});window.addEventListener('offline',function(){if(VK)net('離線中',true)});
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+var D = null, SHOP = '50嵐';
+var TABS = [['ov','總覽'],['pl','損益表'],['bs','資產負債表'],['vat','401'],['tax','稅務試算'],['cal','報稅日曆'],['cnt','盤點'],['imp','進口成本'],['set','匯入與設定']];
+var cur = location.hash.slice(1) || 'ov';
+
+function $(id){return document.getElementById(id)}
+function n(v){if(v===''||v===null||v===undefined)return '';v=Math.round(Number(v));return (v<0?'−':'')+Math.abs(v).toLocaleString('zh-TW')}
+function sn(v){return '<span class="'+(v<0?'neg':'')+'">'+n(v)+'</span>'}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ymTxt(ym){return (Number(ym.slice(0,4))-1911)+' 年 '+Number(ym.slice(5))+' 月'}
+function md(d){return Number(d.slice(5,7))+'/'+Number(d.slice(8,10))}
+function shopOf(k){return D.shops.filter(function(s){return s.k===k})[0]}
+function segShop(fn){return '<div class="seg noprint">'+D.shops.map(function(s){return '<button class="'+(SHOP===s.k?'on':'')+'" onclick="SHOP=\''+s.k+'\';'+fn+'()">'+s.name+'</button>'}).join('')+'</div>'}
+function fail(e){$('load').style.display='none';alert((e&&e.net?'':'出錯了：')+(e&&e.message||e))}
+
+function draw(){
+  $('ym').innerHTML=D.months.map(function(m){return '<option value="'+m+'"'+(m===D.ym?' selected':'')+'>'+ymTxt(m)+'</option>'}).join('');
+  $('sub').textContent='管理帳・不是正式申報';
+  $('nav').innerHTML=TABS.map(function(t){return '<a class="'+(cur===t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</a>'}).join('');
+  DIRTY=false;var sy=window.scrollY;$('main').innerHTML=TABS.map(function(t){return '<div class="sec'+(cur===t[0]?' on':'')+'" id="s_'+t[0]+'"></div>'}).join('');
+  ov();pl();bs();vat();tax();cal();cnt();imp();setp();window.scrollTo(0,sy);
+}
+function go(t){cur=t;history.replaceState(null,'','#'+t);document.querySelectorAll('nav a').forEach(function(a,i){a.className=TABS[i][0]===t?'on':''});document.querySelectorAll('.sec').forEach(function(s){s.classList.toggle('on',s.id==='s_'+t)});window.scrollTo(0,0)}
+
+/* ---------- 總覽 ---------- */
+function ov(){
+  var h='<h2>'+ymTxt(D.ym)+'，兩間店賺多少</h2><div class="grid">';
+  D.shops.forEach(function(s){
+    var p=s.pl, diff=p.net-s.prev.net, max=Math.max.apply(null,s.trend.map(function(t){return Math.abs(t[1])}))||1;
+    h+='<div class="card"><h3>'+s.name+'<span class="tag '+(s.k==='50嵐'?'a':'b')+'">'+(s.vat==='一般'?'開發票・401':'小規模・查定')+'</span></h3>'+
+      '<div class="mut">本月淨利</div><div class="big '+(p.net<0?'neg':'')+'">'+n(p.net)+'</div>'+
+      '<div class="mut">比上個月'+(diff>=0?'多 ':'少 ')+n(Math.abs(diff))+'，今年累計 '+n(s.ytd)+'</div>'+
+      '<div class="kp"><div><span class="mut">營業收入</span><b>'+n(p.rev)+'</b></div><div><span class="mut">進貨成本</span><b>'+n(p.cogs)+'</b></div><div><span class="mut">費用</span><b>'+n(p.opex)+'</b></div></div>'+
+      '<div class="bars">'+s.trend.map(function(t){return '<div><i class="'+(t[1]<0?'n':'')+'" style="height:'+Math.max(2,Math.abs(t[1])/max*70)+'px"></i>'+Number(t[0].slice(5))+'月</div>'}).join('')+'</div></div>';
+  });
+  h+='</div><h2>接下來要注意</h2><div class="grid"><div class="card"><ul class="todo">'+
+    D.calendar.filter(function(c){return c[0]>=D.today}).slice(0,6).map(function(c){return '<li><span class="d">'+md(c[0])+'</span><span>'+esc(c[2])+'<span class="tag">'+esc(c[1])+'</span><div class="mut">'+esc(c[3])+(c[4]?'・'+esc(c[4]):'')+'</div></span></li>'}).join('')+'</ul></div>';
+  var v=D.vat.boxes, sm=D.small;
+  h+='<div class="card"><h3>稅金先抓多少</h3><div class="eq">'+
+    '<div><span>50嵐 '+D.vat.label+' 營業稅（估）</span><b>'+n(v['111'])+'</b></div>'+
+    '<div><span>工作室 '+sm.label+' 營業稅（估）</span><b>'+(sm.under?'沒到起徵點，免繳':n(sm.pay))+'</b></div>'+
+    (D.payroll.nhiEmployer!==null?'<div><span>50嵐 '+Number(D.ym.slice(5))+' 月二代健保（雇主）</span><b>'+n(D.payroll.nhiEmployer)+'</b></div>':'')+
+    '</div>'+(D.review.length?'<div class="note">有 <b>'+D.review.length+' 筆</b>看不出是什麼費用，在「匯入與設定」可以看是哪幾筆。</div>':'')+'</div></div>';
+  $('s_ov').innerHTML=h;
+}
+
+/* ---------- 損益表 ---------- */
+function pl(){
+  var s=shopOf(SHOP), p=s.pl, q=s.prev.lines;
+  var row=function(name,v,pv,cls){return '<tr class="'+(cls||'')+'"><td class="'+(cls?'':'in')+'">'+esc(name)+'</td><td class="r">'+sn(v)+'</td><td class="r mut">'+(pv===null?'':n(pv))+'</td></tr>'};
+  var find=function(k,name){var x=(q[k]||[]).filter(function(y){return y[0]===name})[0];return x?x[1]:0};
+  var sec=function(k,title,tot,ptot){var h=row(title,tot,ptot,'h');p.lines[k].forEach(function(l){h+=row(l[0],l[1],find(k,l[0]))});return h};
+  var pp=s.prev;
+  var h='<h2>損益表</h2>'+segShop('pl')+'<div class="card" style="margin-top:14px"><h3>'+s.name+'<span class="mut">'+ymTxt(D.ym)+'・未稅金額</span></h3>'+
+    '<table class="cmp"><tr><th>科目</th><th class="r">本月</th><th class="r">上月</th></tr>'+
+    sec('營業收入','營業收入',p.rev,pp.rev)+sec('銷貨成本','銷貨成本',p.cogs,pp.cogs)+
+    row('營業毛利',p.gross,pp.gross,'s')+sec('營業費用','營業費用',p.opex,pp.opex)+row('營業淨利',p.op,pp.op,'s');
+  if(p.lines['營業外收入'].length)h+=sec('營業外收入','營業外收入',p.otherIn,pp.otherIn);
+  if(p.lines['營業外支出'].length)h+=sec('營業外支出','營業外支出',p.otherOut,pp.otherOut);
+  h+=row('本期淨利',p.net,pp.net,'s')+'</table>'+
+    '<div class="note">'+(SHOP==='50嵐'?'營收和有發票的進貨、費用都先拿掉 5% 營業稅；繳營業稅那筆不列進來，避免重複扣。':'工作室是小規模，收入和成本照記帳本的金額。')+
+    '毛利率 <b>'+(p.rev?Math.round(p.gross/p.rev*100):0)+'%</b>，淨利率 <b>'+(p.rev?Math.round(p.net/p.rev*100):0)+'%</b>。</div></div>';
+  $('s_pl').innerHTML=h;
+}
+
+/* ---------- 資產負債表 ---------- */
+function bs(){
+  var s=shopOf(SHOP), b=s.bs;
+  var L='<table><tr class="h"><td>流動資產</td><td class="r"></td></tr>';
+  b.assets.forEach(function(a){L+='<tr><td class="in">'+esc(a[0])+' <span class="mut">'+esc(a[1])+'</span></td><td class="r">'+n(a[2])+'</td></tr>'});
+  if(b.fixed.length){L+='<tr class="h"><td>固定資產</td><td class="r"></td></tr>';b.fixed.forEach(function(f){L+='<tr><td class="in">'+esc(f[0])+'</td><td class="r">'+n(f[1])+'</td></tr><tr><td class="in mut">累計折舊－'+esc(f[0])+'</td><td class="r">('+n(f[2])+')</td></tr>'})}
+  L+='<tr class="s"><td>資產總額</td><td class="r">'+n(b.sumA)+'</td></tr></table>';
+  var R='<table><tr class="h"><td>流動負債</td><td class="r"></td></tr>';
+  if(!b.liab.length)R+='<tr><td class="in mut">無</td><td class="r">0</td></tr>';
+  b.liab.forEach(function(a){R+='<tr><td class="in">'+esc(a[0])+' <span class="mut">'+esc(a[1])+'</span></td><td class="r">'+n(a[2])+'</td></tr>'});
+  R+='<tr class="s"><td>負債總額</td><td class="r">'+n(b.sumL)+'</td></tr><tr class="h"><td>業主權益</td><td class="r"></td></tr>'+
+    '<tr><td class="in">資本</td><td class="r">'+n(b.capital)+'</td></tr><tr><td class="in">本年度損益</td><td class="r">'+sn(b.ytd)+'</td></tr>'+
+    '<tr><td class="in">業主往來及以前年度累積</td><td class="r">'+sn(b.other)+'</td></tr>'+
+    '<tr class="s"><td>權益總額</td><td class="r">'+n(b.equity)+'</td></tr><tr class="s"><td>負債及權益總額</td><td class="r">'+n(b.sumL+b.equity)+'</td></tr></table>';
+  $('s_bs').innerHTML='<h2>資產負債表</h2>'+segShop('bs')+'<div class="card" style="margin-top:14px"><h3>'+s.name+'<span class="mut">截至 '+(Number(b.end.slice(0,4))-1911)+'/'+b.end.slice(5).replace('-','/')+'</span></h3>'+
+    '<div class="grid" style="gap:28px">'+'<div>'+L+'</div><div>'+R+'</div></div>'+
+    (b.warn.length?'<div class="note">'+b.warn.map(esc).join('<br>')+'</div>':'')+
+    '<div class="note">現金、銀行存款用記帳本的帳戶餘額推回月底；存貨用盤點；押金、借款等可以在設定試算表的「其他資產負債」補。「業主往來及以前年度累積」是補平差額，包含你從店裡拿回家的錢和以前年度的盈餘。</div></div>';
+}
+
+/* ---------- 401 ---------- */
+function vat(){
+  var v=D.vat, b=v.boxes, a=v.actual;
+  var line=function(code1,code2,name){return '<tr><td><span class="box">'+code1+'</span>'+esc(name)+'</td><td class="r">'+n(b[code1])+'</td><td class="r">'+(code2?n(b[code2]):'')+'</td></tr>'};
+  var h='<h2>401 營業稅試算・50嵐</h2><div class="grid"><div class="card"><h3>'+v.label+'<span class="mut">'+md(v.due)+' 前申報</span></h3>'+
+    '<table><tr><th>銷項</th><th class="r">銷售額</th><th class="r">稅額</th></tr>'+
+    line('1','2','三聯式發票、電子計算機發票')+line('5','6','收銀機發票（三聯式）及電子發票')+line('9','10','二聯式發票、收銀機發票（二聯式）')+
+    line('13','14','免用發票')+line('17','18','減：退回及折讓')+'<tr class="s"><td><span class="box">21</span>合計</td><td class="r">'+n(b['21'])+'</td><td class="r">'+n(b['22'])+'</td></tr>'+
+    line('25','','銷售額總計')+
+    '<tr><th>進項</th><th class="r">金額</th><th class="r">稅額</th></tr>'+
+    line('28','29','統一發票扣抵聯・進貨及費用')+line('30','31','統一發票扣抵聯・固定資產')+
+    line('32','33','三聯式收銀機發票扣抵聯及電子發票・進貨及費用')+line('34','35','同上・固定資產')+
+    line('36','37','載有稅額之其他憑證・進貨及費用')+
+    '<tr class="s"><td><span class="box">44</span>合計・進貨及費用</td><td class="r">'+n(b['44'])+'</td><td class="r">'+n(b['45'])+'</td></tr>'+
+    line('46','47','合計・固定資產')+line('48','','進項總金額（包括不得扣抵憑證及普通收據）')+'</table></div>';
+  h+='<div class="card"><h3>稅額計算</h3><div class="eq">'+
+    '<div><span><span class="box">101</span>本期銷項稅額合計</span><b>'+n(b['101'])+'</b></div>'+
+    '<div><span><span class="box">107</span>得扣抵進項稅額合計</span><b>'+n(b['107'])+'</b></div>'+
+    '<div><span><span class="box">108</span>上期累積留抵稅額</span><b>'+n(b['108'])+'</b></div>'+
+    '<div><span><span class="box">110</span>小計</span><b>'+n(b['110'])+'</b></div>'+
+    '<div class="t"><span><span class="box">111</span>本期應實繳稅額</span><span>'+n(b['111'])+'</span></div>'+
+    '<div><span><span class="box">112</span>本期申報留抵稅額</span><b>'+n(b['112'])+'</b></div></div>'+
+    '<div class="note">進項來源：<b>'+esc(v.source)+'</b>。'+(v.source==='記帳本估算'?'目前用記帳本裡有發票的支出推算，到「匯入與設定」上傳電子發票平台的進項檔，數字會更準。':'')+'</div>';
+  if(a){
+    h+='<h3 style="margin-top:16px">跟記帳士申報的數字比</h3><table><tr><th></th><th class="r">系統估</th><th class="r">記帳士</th><th class="r">差</th></tr>'+
+      [['銷項稅額',b['101'],a.out],['得扣抵進項',b['107'],a.inp],['應實繳',b['111'],a.pay]].map(function(r){return '<tr><td>'+r[0]+'</td><td class="r">'+n(r[1])+'</td><td class="r">'+n(r[2])+'</td><td class="r">'+sn(r[1]-r[2])+'</td></tr>'}).join('')+'</table>';
+  } else h+='<div class="note">記帳士報完後，把 101、107、111、112 填到設定試算表的「401紀錄」，這裡就會並排比對，下一期的留抵也會用實際數字。</div>';
+  h+='</div></div><h2>進項明細</h2><div class="card"><table><tr><th>日期</th><th>對象</th><th>發票・筆數</th><th class="r">金額</th><th class="r">稅額</th></tr>'+
+    (v.detail.length?v.detail.map(function(r){return '<tr><td>'+esc(r[0]?md(r[0]):'')+'</td><td>'+esc(r[1])+'</td><td class="mut">'+esc(r[2])+'</td><td class="r">'+n(r[3])+'</td><td class="r">'+n(r[4])+'</td></tr>'}).join(''):'<tr><td colspan="5" class="mut">這期還沒有進項資料</td></tr>')+'</table></div>';
+  $('s_vat').innerHTML=h;
+}
+
+/* ---------- 稅務試算 ---------- */
+function tax(){
+  var s=D.small, p=D.payroll;
+  var h='<h2>工作室・小規模營業稅</h2><div class="grid"><div class="card"><h3>'+s.label+'<span class="mut">'+md(s.payFrom)+'–'+md(s.payTo)+' 繳</span></h3><div class="eq">'+
+    '<div><span>這季服務收入</span><b>'+n(s.svc)+'</b></div><div><span>這季賣商品收入</span><b>'+n(s.goods)+'</b></div>'+
+    '<div><span>每月查定銷售額'+(s.assessed?'（國稅局核定）':'（用記帳本估）')+'</span><b>'+n(s.monthly)+'</b></div>'+
+    '<div><span>起徵點（'+esc(s.type)+'，每月）</span><b>'+n(s.threshold)+'</b></div>'+
+    '<div><span>查定稅額 = 月銷售額 × 3 × 1%</span><b>'+n(s.taxBase)+'</b></div>'+
+    '<div><span>進項稅額 '+n(s.inTax)+' × 10% 可扣</span><b>−'+n(s.credit)+'</b></div>'+
+    '<div class="t"><span>預估要繳</span><span>'+(s.under?'免繳':n(s.pay))+'</span></div></div>'+
+    '<div class="note">'+(s.under?'<b>每月銷售額沒到起徵點</b>，國稅局不會寄繳款書。':'')+
+    '有打工作室統編的進貨發票，在 <b>'+md(s.invoiceDue)+' 前</b>送國稅局，可以扣查定稅額的 10%（扣不完留到下一季）。查定銷售額請以國稅局通知為準，填進設定試算表的「工作室查定銷售額」會更準。</div></div>';
+  h+='<div class="card"><h3>小規模要做的事</h3><ul class="todo">'+
+    '<li><span class="d">1・4・7・10 月</span><span>5 日前送上一季有稅額的進項憑證<div class="mut">送了才能扣 10%；沒到起徵點就不用送</div></span></li>'+
+    '<li><span class="d">2・5・8・11 月</span><span>1–10 日繳國稅局寄來的繳款書<div class="mut">繳的是上一季的營業稅</div></span></li>'+
+    '<li><span class="d">5 月</span><span>綜合所得稅，工作室利潤併進來</span></li></ul>'+
+    '<div class="note">小規模不用自己報營業額，國稅局會依查定的金額寄繳款書。如果你有收到國稅局要求定期申報的信，再拿給我看。</div></div></div>';
+  h+='<h2>50嵐・扣繳與二代健保</h2><div class="grid"><div class="card"><h3>'+ymTxt(D.ym)+'二代健保（雇主）<span class="mut">'+md(p.nhiDue)+' 前繳</span></h3><div class="eq">'+
+    '<div><span>本月薪資總額</span><b>'+n(p.salary)+'</b></div><div><span>員工投保金額總額</span><b>'+(p.insured?n(p.insured):'還沒填')+'</b></div>'+
+    '<div class="t"><span>補充保費 =（薪資 − 投保）× '+p.rate+'%</span><span>'+(p.nhiEmployer===null?'—':n(p.nhiEmployer))+'</span></div></div>'+
+    (p.insured?'':'<div class="note">到設定試算表填「員工投保金額總額」就能算。</div>')+'</div>';
+  h+='<div class="card"><h3>房租扣繳</h3>'+(p.landlord==='是'?'':'<div class="note">房東是個人還是公司？在設定試算表的「50嵐房東是個人」填是或否。個人房東每次房租超過 2 萬要先扣 10% 所得稅（'+md(p.withholdDue)+' 前繳），2 萬以上還要扣 2.11% 補充保費。</div>')+
+    '<table><tr><th>日期</th><th class="r">房租</th><th class="r">扣繳 10%</th><th class="r">補充保費</th></tr>'+
+    (p.rents.length?p.rents.map(function(r){return '<tr><td>'+md(r.date)+'</td><td class="r">'+n(r.amt)+'</td><td class="r">'+n(r.withhold)+'</td><td class="r">'+n(r.nhi)+'</td></tr>'}).join(''):'<tr><td colspan="4" class="mut">這個月沒有房租紀錄</td></tr>')+'</table></div></div>';
+  $('s_tax').innerHTML=h;
+}
+
+/* ---------- 報稅日曆 ---------- */
+function cal(){
+  var by={};D.calendar.forEach(function(c){var m=c[0].slice(0,7);(by[m]=by[m]||[]).push(c)});
+  var h='<h2>報稅日曆</h2><div class="grid">';
+  Object.keys(by).slice(0,6).forEach(function(m){
+    h+='<div class="card"><h3>'+Number(m.slice(5))+' 月</h3><ul class="todo">'+by[m].map(function(c){return '<li><span class="d">'+md(c[0])+'</span><span>'+esc(c[2])+'<span class="tag '+(c[1]==='50嵐'?'a':c[1]==='工作室'?'b':'')+'">'+esc(c[1])+'</span><div class="mut">'+esc(c[3])+'</div></span></li>'}).join('')+'</ul></div>';
+  });
+  $('s_cal').innerHTML=h+'</div><div class="note">遇到假日會順延。每天早上的播報可以讀這份日曆提醒你。</div>';
+}
+
+/* ---------- 盤點 ---------- */
+function cnt(){
+  var c=D.counts[SHOP];
+  var h='<h2>盤點與萬元用量</h2>'+segShop('cnt')+'<div class="card" style="margin-top:14px"><h3>'+shopOf(SHOP).name+'・'+ymTxt(D.ym)+'<span class="mut">本月營業額 '+n(c.rev)+'</span></h3>'+
+    '<table id="ctab"><tr><th>品項</th><th class="r">單價</th><th class="r">期初</th><th class="r">進貨</th><th class="r">期末盤點</th><th class="r">用量</th><th class="r">萬元用量</th><th class="r">庫存金額</th></tr>'+
+    (c.rows.length?c.rows.map(function(r,i){return '<tr data-i="'+i+'"><td>'+esc(r.item)+' <span class="mut">'+esc(r.unit)+'</span></td>'+
+      '<td class="r"><input data-k="price" value="'+(r.price||'')+'"></td><td class="r"><input data-k="open" value="'+r.open+'"></td><td class="r"><input data-k="buy" value="'+r.buy+'"></td><td class="r"><input data-k="close" value="'+r.close+'"></td>'+
+      '<td class="r">'+(r.used===''?'':r.used)+(r.cupDiff!==undefined?'<div class="'+(Math.abs(r.cupDiff)>20?'wn':'mut')+'" style="font-size:12px">日報 '+n(c.cupsSold)+'，差 '+n(r.cupDiff)+'</div>':'')+'</td><td class="r">'+(r.perWan===''?'':r.perWan)+'</td><td class="r">'+n(r.value)+'</td></tr>'}).join(''):'<tr><td colspan="8" class="mut">還沒有品項，下面可以新增</td></tr>')+
+    '<tr class="s"><td colspan="7">庫存金額合計</td><td class="r">'+n(c.total)+'</td></tr></table>'+
+    '<div style="margin-top:12px" class="noprint"><button class="go" onclick="saveCnt()">存盤點</button></div>'+
+    '<div class="note">用量 = 期初 + 進貨 − 期末；萬元用量 = 用量 ÷（營業額 ÷ 1 萬），代表每賣 1 萬元用掉多少，月和月比就知道有沒有浪費。'+(SHOP==='50嵐'?'杯子會跟日報的賣出杯數加員工杯對帳。':'')+'</div></div>'+
+    '<div class="card noprint" style="margin-top:16px"><h3>新增品項</h3><div class="form">'+
+    '<div><label>品項</label><input id="ni"></div><div><label>單位</label><input id="nu"></div><div><label>單價</label><input id="np"></div>'+
+    '<div><label>類型</label><select id="nt"><option>原料</option><option>杯材</option><option>商品</option><option>耗材</option></select></div>'+
+    '<div style="align-self:end"><button class="sub" onclick="addItem()">新增</button></div></div></div>';
+  $('s_cnt').innerHTML=h;
+}
+function saveCnt(){
+  var rows=[];document.querySelectorAll('#ctab tr[data-i]').forEach(function(tr){var r=D.counts[SHOP].rows[tr.dataset.i],o={item:r.item,unit:r.unit};tr.querySelectorAll('input').forEach(function(x){o[x.dataset.k]=x.value.trim()});rows.push(o)});
+  $('load').style.display='flex';
+  run(function(c){D.counts[SHOP]=c;DIRTY=false;$('load').style.display='none';cnt();keep(D);load(D.ym)},'apiSaveCount',[SHOP,D.ym,rows]);
+}
+function addItem(){
+  run(function(){DIRTY=false;load(D.ym)},'apiAddItem',[SHOP,$('ni').value.trim(),$('nu').value.trim(),$('np').value,$('nt').value]);
+}
+
+/* ---------- 進口成本 ---------- */
+function imp(){
+  var cur=Object.keys(D.fx);
+  var f=function(id,label,val,type){return '<div><label>'+label+'</label>'+(type==='sel'?'<select id="'+id+'" onchange="impRate()">'+cur.map(function(c){return '<option'+(c===val?' selected':'')+'>'+c+'</option>'}).join('')+'</select>':'<input id="'+id+'" value="'+(val||'')+'">')+'</div>'};
+  var h='<h2>進口成本試算</h2><div class="grid"><div class="card"><h3>輸入</h3><div class="form">'+
+    '<div><label>店</label><select id="i_shop"><option>工作室</option><option>50嵐</option></select></div>'+f('i_name','品名')+f('i_qty','數量','1')+
+    f('i_price','貨價（外幣）')+f('i_cur','幣別',cur.indexOf('USD')>=0?'USD':cur[0],'sel')+f('i_rate','匯率',D.fx.USD||'')+
+    f('i_frt','運費（台幣）')+f('i_ins','保險費（台幣）')+f('i_duty','關稅稅率 %')+f('i_exc','貨物稅稅率 %','0')+'</div>'+
+    '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="sub" onclick="impRun(false)">試算</button><button class="go" onclick="impRun(true)">試算並存起來</button>'+
+    '<label class="mut" style="align-self:center"><input type="checkbox" id="i_upd" style="width:auto"> 存的時候把每件成本帶進盤點品項</label></div>'+
+    '<div class="note">關稅稅率可以用關務署「稅則稅率綜合查詢」查貨品號列。運費、保險費沒有單據時，海關會用貨價的一定比例估。</div></div>'+
+    '<div class="card"><h3>結果</h3><div class="eq" id="i_out"><div><span class="mut">填好左邊按試算</span></div></div></div></div>'+
+    '<h2>存過的試算</h2><div class="card"><table><tr><th>日期</th><th>品名</th><th class="r">數量</th><th class="r">完稅價格</th><th class="r">關稅</th><th class="r">進口營業稅</th><th class="r">每件成本</th></tr>'+
+    (D.imports.length?D.imports.map(function(r){return '<tr><td>'+md(r[0])+'</td><td>'+esc(r[2])+' <span class="tag">'+esc(r[1])+'</span></td><td class="r">'+n(r[3])+'</td><td class="r">'+n(r[4])+'</td><td class="r">'+n(r[5])+'</td><td class="r">'+n(r[6])+'</td><td class="r">'+r[8]+'</td></tr>'}).join(''):'<tr><td colspan="7" class="mut">還沒有</td></tr>')+'</table></div>';
+  $('s_imp').innerHTML=h;
+}
+function impRate(){$('i_rate').value=D.fx[$('i_cur').value]||''}
+function impRun(save){
+  var o={shop:$('i_shop').value,name:$('i_name').value,qty:$('i_qty').value,price:$('i_price').value,currency:$('i_cur').value,rate:$('i_rate').value,
+    freight:$('i_frt').value,insurance:$('i_ins').value,dutyRate:$('i_duty').value,exciseRate:$('i_exc').value,updateItem:$('i_upd').checked};
+  run(function(c){
+    $('i_out').innerHTML='<div><span>完稅價格（貨價×匯率＋運費＋保險）</span><b>'+n(c.cif)+'</b></div><div><span>關稅</span><b>'+n(c.duty)+'</b></div>'+
+      (c.excise?'<div><span>貨物稅</span><b>'+n(c.excise)+'</b></div>':'')+'<div><span>推廣貿易服務費 0.04%</span><b>'+n(c.fee)+'</b></div>'+
+      '<div><span>進口營業稅 5%</span><b>'+n(c.vat)+'</b></div><div><span>到岸成本（不含營業稅）</span><b>'+n(c.landed)+'</b></div>'+
+      '<div class="t"><span>每件成本（含營業稅）</span><span>'+c.unit+'</span></div>';
+    if(save){DIRTY=false;load(D.ym)}
+  },'apiImportCost',[o,save]);
+}
+
+/* ---------- 匯入與設定 ---------- */
+function setp(){
+  var h='<h2>上傳進項發票</h2><div class="grid"><div class="card"><h3>電子發票平台的進項檔</h3>'+
+    '<div class="form"><div><label>這是哪間店的</label><select id="u_shop"><option>50嵐</option><option>工作室</option></select></div></div>'+
+    '<div class="drop" style="margin-top:12px"><input type="file" id="u_file" accept=".csv,text/csv" onchange="upPreview()" style="border:0"><div style="margin-top:6px">財政部電子發票整合服務平台 → 查詢進項發票 → 下載 CSV</div></div>'+
+    '<div id="u_out"></div></div>'+
+    '<div class="card"><h3>設定都在這份試算表</h3><p class="mut">科目對照、帳戶歸屬、固定資產、稅務設定、401 紀錄、盤點品項，都可以直接在試算表改，改完重新整理這頁就會更新。</p>'+
+    '<a href="'+esc(D.sheetUrl)+'" target="_blank"><button class="sub">打開設定試算表</button></a>'+
+    '<div class="note">你的記帳本這邊只讀不改。</div></div></div>';
+  h+='<h2>'+ymTxt(D.ym)+' 看不出是什麼的支出</h2><div class="card"><table><tr><th>店</th><th>日期</th><th>類別</th><th>備註</th><th class="r">金額</th></tr>'+
+    (D.review.length?D.review.map(function(r){return '<tr><td>'+esc(r.shop)+'</td><td>'+md(r.date)+'</td><td>'+esc(r.cat)+'</td><td>'+esc(r.note)+'</td><td class="r">'+n(r.amt)+'</td></tr>'}).join(''):'<tr><td colspan="5" class="mut">這個月都分好了</td></tr>')+
+    '</table><div class="note">在設定試算表的「科目對照」加一行「備註含」關鍵字，以後同樣的就會自動分好。</div></div>';
+  $('s_set').innerHTML=h;
+}
+var CSV='';
+function upPreview(){
+  var f=$('u_file').files[0];if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    CSV=rd.result;
+    if(CSV.indexOf('發票')<0&&CSV.indexOf('�')>=0){var r2=new FileReader();r2.onload=function(){CSV=r2.result;sendCsv(true)};r2.readAsText(f,'big5');return}
+    sendCsv(true);
+  };
+  rd.readAsText(f,'utf-8');
+}
+function sendCsv(preview){
+  run(function(r){
+    $('u_out').innerHTML='<div class="note">找到 <b>'+r.total+'</b> 張，新的 <b>'+r.fresh+'</b> 張（重複 '+r.dup+'），未稅 '+n(r.net)+'，稅額 '+n(r.tax)+'</div>'+
+      (r.sample.length?'<table style="margin-top:8px">'+r.sample.map(function(x){return '<tr><td>'+md(x[0])+'</td><td>'+esc(x[1])+'</td><td class="r">'+n(x[2])+'</td><td class="r">'+n(x[3])+'</td></tr>'}).join('')+'</table>':'')+
+      (preview&&r.fresh?'<div style="margin-top:10px"><button class="go" onclick="sendCsv(false)">確定匯入 '+r.fresh+' 張</button></div>':'')+(!preview?'<div class="note">匯入好了。</div>':'');
+    if(!preview){DIRTY=false;load(D.ym)}
+  },'apiImportInvoices',[$('u_shop').value,CSV,preview]);
+}
+
+boot();
+</script>
+</body>
+</html>
