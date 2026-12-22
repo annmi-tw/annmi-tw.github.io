@@ -291,7 +291,7 @@ var charts = {};
  * 手機裡只存加密後的資料，用開啟密碼解開。帳務資料只在你的手機和你自己的 Google 試算表之間傳送，不經過這個網站。 */
 var LS = window.localStorage, CONN = null, TOKEN = '', PIN = '', VK = null, VAULT = { cache: {}, token: '', at: 0 };
 var QUEUE = [], SYNCED = [], NET = { off: false, busy: false, last: 0 }, BADQ = 0;
-var READS = { apiDashboard: 1, apiCards: 1, apiInvMeta: 1, apiInvReport: 1, apiStoreCheck: 1, apiBudget: 1, apiReport: 1, apiSearch: 1, apiReadCards: 1, apiInvoiceList: 1, apiMeta: 1, apiPinStatus: 1, apiPinUnlock: 1, apiSync: 1, apiInvoicePreview: 1 };
+var READS = { apiDashboard: 1, apiCards: 1, apiInvMeta: 1, apiInvReport: 1, apiStoreCheck: 1, apiBudget: 1, apiReport: 1, apiSearch: 1, apiReadCards: 1, apiInvoiceList: 1, apiMeta: 1, apiPinStatus: 1, apiPinUnlock: 1, apiSync: 1, apiInvoicePreview: 1, apiNewSiteLink: 1 };
 var KEEP = { apiDashboard: 1, apiCards: 1, apiStoreCheck: 1, apiBudget: 1, apiReport: 1, apiMeta: 1, apiReadCards: 1, apiInvMeta: 1, apiInvReport: 1 }; // 會留在手機，離線時可看
 var CACHE = {}, CACHE_MS = 5 * 60 * 1000;
 
@@ -516,6 +516,7 @@ function showConnect(msg) {
 }
 function connectPaste() {
   var c = parseLink($('connIn').value); if (!c) { $('connMsg').textContent = '這個連結不完整，請從舊版重新複製整段'; return; }
+  LS.setItem('ledger_hash', $('connIn').value.match(/#c=[\w-]+/)[0]);
   setConn(c); $('connect').classList.remove('on'); boot();
 }
 function setConn(c) { LS.setItem('ledger_conn', JSON.stringify(c)); CONN = c; }
@@ -528,6 +529,8 @@ function boot() {
   var t = new Date(); S.month = t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2);
   document.body.classList.add('locked');
   var c = parseLink(location.hash), old = null; try { old = JSON.parse(LS.getItem('ledger_conn') || 'null'); } catch (e) { }
+  if (c && location.hash === LS.getItem('ledger_hash')) c = null; // 這個連結處理過了
+  if (c) LS.setItem('ledger_hash', location.hash);
   if (c && (!old || ((old.u !== c.u || old.k !== c.k) && confirm('要把這台手機改連到這個新連結嗎？')))) { setConn(c); }
   CONN = CONN || old; if (!CONN) { showConnect(); return; }
   var m = vaultMeta();
@@ -559,7 +562,16 @@ function unlock(pin) {
     }, function (e) { if (had && !changed) return { ok: false, left: 5 - Number(LS.getItem('ledger_fail') || 0) }; throw e; });
   });
 }
-function afterUnlock() { FIRST = true; lockClose(); load(); flush(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () { }); }
+/* 把舊連結的密碼換成 App 專用密碼（自動，只做一次） */
+function upgradeKey() {
+  if (CONN.a) return;
+  rpc('apiNewSiteLink', []).then(function (u) {
+    var c = parseLink(u); if (!c || !VK) return;
+    if (location.hash) LS.setItem('ledger_hash', location.hash);
+    setConn({ u: CONN.u, k: c.k, a: 1 });
+  }).catch(function () { });
+}
+function afterUnlock() { FIRST = true; lockClose(); load().then(upgradeKey, function () { }); flush(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () { }); }
 if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { }); });
 
 function $(id) { return document.getElementById(id); }
