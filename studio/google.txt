@@ -1,0 +1,174 @@
+/**
+ * 工作室後台：Google 行事曆同步＋每天備份
+ *
+ * 1. 每 10 分鐘：把你的行事曆和 50嵐班表的「忙碌時間」送到後台，自動關掉那些空檔（不送行程名稱）。
+ *    再把後台的預約寫進你的「工作室預約」行事曆，改期和取消也會跟著改。
+ * 2. 每天凌晨：把後台資料備份到 Google 雲端硬碟的「工作室備份」資料夾。
+ *
+ * 使用方法：整份貼上 → 上方選 start → 按「執行」→ 允許權限。只要做一次。
+ * 這份程式裡有你的連接碼，不要傳給別人。
+ */
+const 設定 = {
+  網址: '__URL__',
+  金鑰: '__KEY__',
+  連接碼: '__TOKEN__',
+  班表檔案: '__FILE__',      // 雲端店長的資料檔
+  員工編號: '__ME__',        // 你在雲端店長的編號
+  預約行事曆: '工作室預約',
+  備份資料夾: '工作室備份',
+  往後幾天: 90,
+  通勤分鐘: 30,              // 上班和私人行程前後
+  客人間隔: 15               // 夯客客人前後
+};
+
+/** 第一次使用請執行這個 */
+function start() {
+  ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
+  sync();
+  backup();
+  ScriptApp.newTrigger('sync').timeBased().everyMinutes(10).create();
+  ScriptApp.newTrigger('backup').timeBased().everyDays(1).atHour(4).inTimezone('Asia/Taipei').create();
+  console.log('完成！回到後台重新整理，就會看到「行事曆剛剛同步」。');
+}
+
+/** 停止同步和備份 */
+function stop() {
+  ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
+  console.log('已停止');
+}
+
+/** 行事曆同步 */
+function sync() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) return;            // 上一次還沒跑完就跳過
+  try {
+    const from = 日期加(今天(), 0), to = 日期加(今天(), 設定.往後幾天);
+    const target = 找或建行事曆();
+    const shifts = 讀班表(from, to);
+    const busy = 讀行事曆(from, to, target.getId()).concat(shifts.busy);
+    const bookings = 呼叫('sync_push', { p_busy: busy, p_days: shifts.days });
+    寫入預約(target, bookings);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** 每天備份，留最近 30 份，加上每個月 1 號的 */
+function backup() {
+  const data = 呼叫('sync_backup', {});
+  const folder = 找或建資料夾();
+  const name = '工作室備份_' + 今天() + '.json';
+  const old = folder.getFilesByName(name);
+  while (old.hasNext()) old.next().setTrashed(true);
+  folder.createFile(name, JSON.stringify(data), 'application/json');
+
+  const limit = 日期加(今天(), -30);
+  const files = folder.getFiles();
+  while (files.hasNext()) {
+    const f = files.next(), m = f.getName().match(/^工作室備份_(\d{4}-\d{2}-\d{2})\.json$/);
+    if (m && m[1] < limit && m[1].slice(8) !== '01') f.setTrashed(true);
+  }
+}
+
+/* ---------- 以下不用改 ---------- */
+
+function 呼叫(name, args) {
+  args.p_token = 設定.連接碼;
+  const res = UrlFetchApp.fetch(設定.網址 + '/rest/v1/rpc/' + name, {
+    method: 'post', contentType: 'application/json', headers: { apikey: 設定.金鑰 },
+    payload: JSON.stringify(args), muteHttpExceptions: true
+  });
+  const text = res.getContentText('UTF-8');
+  if (res.getResponseCode() >= 300) {
+    let msg = text;
+    try { msg = JSON.parse(text).message || text; } catch (e) {}
+    throw new Error('後台沒有收到：' + msg);
+  }
+  return text ? JSON.parse(text) : null;
+}
+
+function 今天() { return Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd'); }
+function 日期加(d, n) { return new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10); }
+function 時間(d, min) { return new Date(Date.parse(d + 'T00:00:00+08:00') + min * 6e4); }
+function 分鐘(s) { const a = String(s).split(':'); return Number(a[0]) * 60 + (Number(a[1]) || 0); }
+
+function 讀行事曆(from, to, skipId) {
+  const out = [], cals = CalendarApp.getAllCalendars();
+  if (!cals.some(c => /#hgr_/.test(c.getName()))) console.warn('找不到夯客的行事曆，夯客的客人不會算進去');
+  cals.forEach(c => {
+    const id = c.getId();
+    if (id === skipId || /#(holiday|contacts|weeknum)@/.test(id)) return;   // 預約行事曆自己、節日、生日不算
+    const hgr = /#hgr_/.test(c.getName());
+    c.getEvents(時間(from, 0), 時間(to, 1440)).forEach(e => {
+      if (e.getMyStatus && String(e.getMyStatus()) === 'NO') return;         // 你已經拒絕的邀請
+      const all = e.isAllDayEvent();
+      if (all && !hgr && /\d{3,}|扣款|繳|貸|卡費|帳單/.test(e.getTitle())) return;  // 繳費提醒不算
+      const s = all ? 時間(Utilities.formatDate(e.getAllDayStartDate(), Session.getScriptTimeZone(), 'yyyy-MM-dd'), 0) : e.getStartTime();
+      const x = all ? 時間(Utilities.formatDate(e.getAllDayEndDate(), Session.getScriptTimeZone(), 'yyyy-MM-dd'), 0) : e.getEndTime();
+      if (x <= s) return;
+      out.push({ src: hgr ? 'hgr' : 'cal', id: (id + '|' + e.getId() + '|' + s.getTime()).slice(0, 400), s: s.toISOString(), e: x.toISOString(), pad: hgr ? 設定.客人間隔 : all ? 0 : 設定.通勤分鐘 });
+    });
+  });
+  return out;
+}
+
+/** 只讀你自己的班；沒排班的日子不會開放預約 */
+function 讀班表(from, to) {
+  const s = JSON.parse(DriveApp.getFileById(設定.班表檔案).getBlob().getDataAsString('UTF-8'));
+  const me = 設定.員工編號, defs = {}, days = {}, busy = [];
+  s.settings.shiftDefs.forEach(d => { defs[d.code] = d; });
+  Object.values(s.schedules).forEach(m => Object.entries((m && m.cells) || {}).forEach(([d, cells]) => {
+    if (d < from || d > to || !Object.keys(cells).length) return;
+    const code = cells[me], f = defs[code];
+    if (!f) { if (!code || code === 'OFF') days[d] = 1; return; }
+    days[d] = 1;
+    [[f.start, f.end], [f.start2, f.end2]].forEach(([a, b], i) => {
+      if (!a || !b) return;
+      const x = 分鐘(a); let y = 分鐘(b);
+      if (y <= x) y += 1440;
+      busy.push({ src: 'shift', id: d + '|' + i, s: 時間(d, x).toISOString(), e: 時間(d, y).toISOString(), pad: 設定.通勤分鐘 });
+    });
+  }));
+  Object.values(s.leaves || {}).forEach(m => Object.keys((m && m[me] && m[me].entries) || {}).forEach(d => { if (d >= from && d <= to) days[d] = 1; }));
+  return { days: Object.keys(days), busy: busy };
+}
+
+function 找或建行事曆() {
+  const p = PropertiesService.getScriptProperties(), id = p.getProperty('calendar');
+  let c = id && CalendarApp.getCalendarById(id);
+  if (!c) {
+    c = CalendarApp.createCalendar(設定.預約行事曆, { timeZone: 'Asia/Taipei', color: CalendarApp.Color.PINK });
+    p.setProperty('calendar', c.getId());
+  }
+  return c;
+}
+
+function 找或建資料夾() {
+  const p = PropertiesService.getScriptProperties(), id = p.getProperty('folder');
+  if (id) { try { const f = DriveApp.getFolderById(id); if (!f.isTrashed()) return f; } catch (e) {} }
+  const f = DriveApp.createFolder(設定.備份資料夾);
+  p.setProperty('folder', f.getId());
+  return f;
+}
+
+function 寫入預約(cal, list) {
+  const have = {};
+  cal.getEvents(new Date(Date.now() - 3 * 864e5), new Date(Date.now() + 400 * 864e5)).forEach(e => {
+    const id = e.getTag('booking');
+    if (!id) return;                            // 你自己手動加的行程不會動
+    if (have[id]) e.deleteEvent(); else have[id] = e;
+  });
+  list.forEach(b => {
+    const title = b.name + '｜' + b.items + (b.wait ? '（等訂金）' : '');
+    const s = new Date(b.s), x = new Date(b.e), place = b.address || b.where, note = (b.phone ? '電話 ' + b.phone + '\n' : '') + b.where + '\n要改時間或取消，請到工作室後台。';
+    const e = have[b.id];
+    delete have[b.id];
+    if (!e) { cal.createEvent(title, s, x, { location: place, description: note }).setTag('booking', b.id); return; }
+    if (e.getStartTime().getTime() !== s.getTime() || e.getEndTime().getTime() !== x.getTime()) e.setTime(s, x);
+    if (e.getTitle() !== title) e.setTitle(title);
+    if (e.getLocation() !== place) e.setLocation(place);
+    if (e.getDescription() !== note) e.setDescription(note);
+  });
+  const old = Date.now() - 2 * 864e5;           // 太久以前的留著當紀錄
+  Object.values(have).forEach(e => { if (e.getStartTime().getTime() > old) e.deleteEvent(); });
+}
