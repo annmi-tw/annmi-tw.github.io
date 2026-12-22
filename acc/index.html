@@ -120,7 +120,7 @@ function ticket(){
   var key=VK,L=function(fn,args){return post(CONN.u,{action:'rpc',key:CONN.k,token:TOKEN,fn:fn,args:args||[]})};
   asking=L('apiAccTicket').then(function(j){
     if(j.ok||!/需要解鎖/.test(j.error))return j;
-    return L('apiPinUnlock',[PIN]).then(function(u){if(!u.ok)throw new Error(u.error);if(!u.r.ok){if(u.r.wait)throw new Error('密碼錯太多次，請稍後再試');lock('開啟密碼改過了，請先打開記帳本用新密碼解鎖一次');throw netErr('')}TOKEN=u.r.token;return L('apiAccTicket')})
+    return L('apiPinUnlock',[PIN]).then(function(u){if(!u.ok)throw new Error(u.error);if(!u.r.ok){if(u.r.wait)throw new Error('密碼錯太多次，請稍後再試');LS.removeItem('ledger_avault');lock(jget('ledger_vault')?'開啟密碼改過了，請先打開記帳本用新密碼解鎖一次':'開啟密碼改過了，請輸入新密碼');throw netErr('')}TOKEN=u.r.token;return L('apiAccTicket')})
   }).then(function(j){asking=null;if(key!==VK)throw netErr('');if(!j.ok)throw new Error(/bad key/.test(j.error)?'記帳本的連結失效了，請先打開記帳本重新連結':j.error);TK=j.r;BOX.tk=TK;return TK},function(e){asking=null;throw e});
   return asking;
 }
@@ -149,21 +149,40 @@ function load(ym){
     if(D){$('ym').value=D.ym;net((e.net?'離線中，這個月還沒存在手機':'讀取失敗：'+e.message),true)}else if(e.message)lock(e.message);
   });
 }
+/* 連線：從記帳本按過來的連結會自動帶上；同一個瀏覽器裡也會直接用記帳本的 */
+function parseLink(s){var m=String(s||'').match(/#c=([\w-]+)/);if(!m)return null;try{var c=JSON.parse(new TextDecoder().decode(unb64(m[1].replace(/-/g,'+').replace(/_/g,'/'))));return /^https:\/\/script\.google\.com\/(a\/)?(macros|[\w.-]+\/macros)\/[\w\/.-]+\/exec$/.test(c.u)&&c.k?{u:c.u,k:c.k}:null}catch(e){return null}}
+function conn(){
+  var led=jget('ledger_conn'),own=jget('ledger_aconn'),h=parseLink(location.hash);
+  if(led)return led;
+  if(h&&location.hash!==LS.getItem('ledger_ahash')){if(!own||(own.u===h.u&&own.k===h.k)||confirm('要把雲端會計改連到這個新連結嗎？')){LS.setItem('ledger_aconn',JSON.stringify(h));own=h;}LS.setItem('ledger_ahash',location.hash)}
+  return own;
+}
+/* 打開：有存過就在手機上驗證（離線也能開），第一次才問記帳本 */
+function vault(){return jget('ledger_vault')||jget('ledger_avault')}
+function firstUnlock(pin){return post(CONN.u,{action:'rpc',key:CONN.k,token:'',fn:'apiPinUnlock',args:[pin]}).then(function(j){
+  if(!j.ok)throw new Error(/bad key/.test(j.error)?'連結失效，請從記帳本重新打開雲端會計':j.error);
+  if(!j.r.ok)throw new Error(j.r.wait?'錯太多次，請 '+Math.ceil(j.r.wait/60)+' 分鐘後再試':'密碼不對，還可以試 '+j.r.left+' 次');
+  var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  return derive(pin,salt).then(function(k){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode('{}')).then(function(c){LS.setItem('ledger_avault',JSON.stringify({salt:b64(salt),len:pin.length,data:b64(iv)+'.'+b64(c)}));LS.removeItem('ledger_acc');open_(k,pin,j.r.token)})})})}
+function open_(k,pin,token){
+  LS.removeItem('ledger_fail');VK=k;PIN=pin;TOKEN=token||'';
+  var s=LS.getItem('ledger_acc');return (s?unseal(s,k).catch(function(){return null}):Promise.resolve(null)).then(function(b){BOX=b&&b.d?b:{d:{}};TK=BOX.tk||null;$('lock').classList.remove('on');load('');if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})});
+}
 /* ---------- 鎖 ---------- */
 function lock(msg){
   VK=null;PIN='';TOKEN='';TK=null;BOX={d:{}};D=null;DIRTY=false;SEQ++;$('main').innerHTML='';$('nav').innerHTML='';$('ym').innerHTML='';$('load').style.display='none';net('');
   $('lock').classList.add('on');$('lockMsg').textContent=msg||'';$('pin').value='';$('pinGo').disabled=false;
-  CONN=jget('ledger_conn');var ok=CONN&&jget('ledger_vault');
-  $('lockForm').style.display=ok?'':'none';$('lockTip').innerHTML=ok?'輸入記帳本的開啟密碼':'這台手機還沒連結記帳本。<br>先打開 <a href="../ledger/">記帳本</a> 連結好、解鎖一次，再回來這裡。';
+  CONN=conn();var ok=!!CONN;
+  $('lockForm').style.display=ok?'':'none';$('lockTip').innerHTML=ok?'輸入記帳本的開啟密碼':'這台手機還沒連結記帳本。<br>請打開 <a href="../ledger/">記帳本</a> → 設定 →「打開雲端會計」，就會自動連好。';
 }
 function unlock(){
-  var pin=$('pin').value.trim(),v=jget('ledger_vault'),w=Number(LS.getItem('ledger_wait')||0)-Date.now();
+  var pin=$('pin').value.trim(),v=vault(),w=Number(LS.getItem('ledger_wait')||0)-Date.now();
   if(w>0){$('lockMsg').textContent='錯太多次，請 '+Math.ceil(w/60000)+' 分鐘後再試';return}
   if(!/^(\d{4}|\d{6})$/.test(pin)||$('pinGo').disabled)return;
   $('pinGo').disabled=true;$('lockMsg').textContent='';
+  if(!v){firstUnlock(pin).catch(function(e){$('pinGo').disabled=false;$('pin').value='';$('lockMsg').textContent=e.message});return}
   derive(pin,unb64(v.salt)).then(function(k){return unseal(v.data,k).then(function(x){
-    LS.removeItem('ledger_fail');VK=k;PIN=pin;TOKEN=x.token||'';
-    var s=LS.getItem('ledger_acc');return (s?unseal(s,k).catch(function(){return null}):Promise.resolve(null)).then(function(b){BOX=b&&b.d?b:{d:{}};TK=BOX.tk||null;$('lock').classList.remove('on');load('')});
+    return open_(k,pin,x.token);
   },function(){
     var f=Number(LS.getItem('ledger_fail')||0)+1;$('pinGo').disabled=false;$('pin').value='';
     if(f>=5){LS.removeItem('ledger_fail');LS.setItem('ledger_wait',Date.now()+600000);$('lockMsg').textContent='錯太多次，請 10 分鐘後再試'}
@@ -172,7 +191,7 @@ function unlock(){
 }
 function boot(){
   lock();$('pinGo').onclick=unlock;$('pin').onkeydown=function(e){if(e.key==='Enter')unlock()};
-  $('pin').oninput=function(){var v=jget('ledger_vault');if(v&&this.value.length===(v.len||4))unlock()};
+  $('pin').oninput=function(){var v=vault();if(v&&this.value.length===(v.len||4))unlock()};
   $('main').addEventListener('input',function(e){if(e.target.closest('#ctab,#s_imp,#s_set,#s_cnt'))DIRTY=true});
   document.addEventListener('visibilitychange',function(){if(document.hidden){HID=Date.now();return}if(!VK)return;if(HID&&Date.now()-HID>300000)lock();else if(D&&Date.now()-LASTAT>60000)load(D.ym)});
   window.addEventListener('online',function(){if(VK&&D)load(D.ym)});window.addEventListener('offline',function(){if(VK)net('離線中',true)});
@@ -180,7 +199,7 @@ function boot(){
 }
 var D = null, SHOP = '50嵐';
 var TABS = [['ov','總覽'],['pl','損益表'],['bs','資產負債表'],['vat','401'],['tax','稅務試算'],['cal','報稅日曆'],['cnt','盤點'],['imp','進口成本'],['set','匯入與設定']];
-var cur = location.hash.slice(1) || 'ov';
+var cur = 'ov';
 
 function $(id){return document.getElementById(id)}
 function n(v){if(v===''||v===null||v===undefined)return '';v=Math.round(Number(v));return (v<0?'−':'')+Math.abs(v).toLocaleString('zh-TW')}
@@ -199,7 +218,7 @@ function draw(){
   DIRTY=false;var sy=window.scrollY;$('main').innerHTML=TABS.map(function(t){return '<div class="sec'+(cur===t[0]?' on':'')+'" id="s_'+t[0]+'"></div>'}).join('');
   ov();pl();bs();vat();tax();cal();cnt();imp();setp();window.scrollTo(0,sy);
 }
-function go(t){cur=t;history.replaceState(null,'','#'+t);document.querySelectorAll('nav a').forEach(function(a,i){a.className=TABS[i][0]===t?'on':''});document.querySelectorAll('.sec').forEach(function(s){s.classList.toggle('on',s.id==='s_'+t)});window.scrollTo(0,0)}
+function go(t){cur=t;document.querySelectorAll('nav a').forEach(function(a,i){a.className=TABS[i][0]===t?'on':''});document.querySelectorAll('.sec').forEach(function(s){s.classList.toggle('on',s.id==='s_'+t)});window.scrollTo(0,0)}
 
 /* ---------- 總覽 ---------- */
 function ov(){
