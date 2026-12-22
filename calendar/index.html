@@ -32,14 +32,15 @@ body{padding-bottom:84px}button,input,textarea,select{font:inherit;color:inherit
 input[type=range]{width:100%;height:36px;accent-color:var(--vio)}input[type=color]{width:56px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:4px}
 .bar{position:fixed;inset:auto 0 0;background:#fffffff2;border-top:1.5px solid var(--line);padding:10px max(16px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));z-index:5}.bar div{max-width:620px;margin:auto;display:flex;gap:8px}.bar button{flex:1;min-height:48px;border-radius:12px;font-weight:800;border:2px solid var(--vio);color:var(--vio);background:#fff;padding:4px 6px}.bar .p{background:var(--vio);color:#fff}
 dialog{border:0;border-radius:18px;padding:20px;width:min(440px,calc(100vw - 24px));max-height:88dvh;overflow:auto;color:var(--ink)}dialog::backdrop{background:#17141c99}dialog h2{font-size:23px;font-weight:900}.dh{display:flex;justify-content:space-between;align-items:center;gap:8px}dialog>*+*{margin-top:14px}
-#txt{width:100%;min-height:260px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:12px;line-height:1.65}
+#ptx{display:block;width:100%;min-height:190px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:12px;line-height:1.6}.err{flex-basis:100%;font-size:14px;color:#b3261e;font-weight:700}.add input{width:min(190px,48vw)}#txt{width:100%;min-height:260px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:12px;line-height:1.65}
 .free{background:var(--soft);padding:34px 0}.free h2{font-size:24px;font-weight:900}.free p{margin:8px 0 14px;max-width:38em}
 </style></head><body>
 <header class="top"><div class="in"><a class="logo" href="../">Ann<i>mi</i></a><nav aria-label="主選單"><a href="../cloud-manager/">雲端店長</a><a href="../cloud-books/">雲端記帳本</a><a href="../ai-workflow/">AI 工作流</a></nav></div></header>
-<main class="in"><div class="intro"><h1>空檔月曆產生器</h1><p>點一點日期，預約時段圖就排好了。免費、不用註冊。</p></div>
+<main class="in"><div class="intro"><h1>空檔月曆產生器</h1><p>貼上空檔文字，或點一點日期，預約時段圖就排好了。免費、不用註冊。</p></div>
 <p class="warn" id="inapp" hidden>你正在 App 內建的瀏覽器裡，可能沒辦法存圖。請點右上角選單，改用 Safari 或 Chrome 開啟。</p>
 <div class="lay"><section class="pv" style="padding:0" aria-label="預覽">
 <div class="nav"><button class="b" id="prev" aria-label="上個月">←</button><b id="mon"></b><button class="b" id="next" aria-label="下個月">→</button></div>
+<button class="btn pri" id="imp" style="width:100%">貼上空檔文字，自動排好</button>
 <div class="seg" id="brush"></div>
 <div id="stage"><canvas id="cv" role="img" aria-label="空檔月曆預覽"></canvas><div id="hot"></div></div>
 <p class="hint" id="hint"></p>
@@ -72,8 +73,10 @@ dialog{border:0;border-radius:18px;padding:20px;width:min(440px,calc(100vw - 24p
 </div></div></main>
 <section class="free"><div class="in"><h2>這是 Annmi 自己在用的小工具</h2><p>我開飲料店也做美容工作室，排空檔圖排到很煩，就自己做了一個，順便分享給你。有店員要排班、或想把帳記清楚的，也可以看看我做的系統。</p><a class="btn pri" href="../cloud-manager/">看雲端店長</a></div></section>
 <footer class="site"><div class="in"><span>© 2026 Annmi 著作權所有</span><span class="links"><a href="../">回首頁</a><a href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">聯絡 Annmi</a></span></div></footer>
-<div class="bar"><div><button id="text">複製文字</button><button id="save">下載圖片</button><button class="p" id="share">分享</button></div></div>
+<div class="bar"><div><button id="text">文字版</button><button id="save">下載圖片</button><button class="p" id="share">分享</button></div></div>
 <dialog id="dlg" aria-labelledby="dT"><div class="dh"><button class="b" id="dP" aria-label="前一天">←</button><h2 id="dT"></h2><button class="b" id="dN" aria-label="後一天">→</button></div><p class="hint" style="text-align:left">點時段切換可約或劃線。</p><div class="chips" id="dS"></div><div class="chips" id="dA"></div><div class="chips"><button class="b" data-a="full">整天滿</button><button class="b" data-a="rest">公休</button><button class="b" data-a="open">全部可約</button><button class="b" data-a="reset">恢復預設</button></div><button class="btn pri" id="dX" style="width:100%">完成</button></dialog>
+<dialog id="pdlg" aria-labelledby="pT"><h2 id="pT">貼上空檔文字</h2><p style="font-size:15px;color:var(--sub)">從預約系統或 LINE 複製空檔，整段貼上就好，日期和時間會自動辨識。</p><textarea id="ptx" aria-label="空檔文字" placeholder="1/5（二）10:00、13:00、16:30&#10;1/6（三）已約滿&#10;1/7（四）14:00、19:00"></textarea>
+<label class="chk"><input type="checkbox" id="pfull" checked>沒寫到的日子標成滿</label><label class="chk"><input type="checkbox" id="pcross">平常的時段沒寫到就劃線</label><p id="pmsg" role="status" style="font-weight:700"></p><button class="btn pri" id="pgo" style="width:100%">排進月曆</button><button class="b" id="pX" style="width:100%">關閉</button></dialog>
 <dialog id="tdlg" aria-labelledby="tT"><h2 id="tT">空檔文字</h2><div class="seg" id="tf"></div><label class="chk"><input type="checkbox" id="tfull">約滿的日子也寫出來</label><textarea id="txt" aria-label="空檔文字"></textarea><button class="btn pri" id="tC" style="width:100%">複製</button><button class="b" id="tX" style="width:100%">關閉</button></dialog>
 <dialog id="idlg" aria-labelledby="iT"><h2 id="iT">長按圖片儲存</h2><img id="im" alt="做好的空檔月曆圖"><button class="b" id="iX" style="width:100%">關閉</button></dialog>
 <script src="qrcode.min.js"></script>
@@ -83,14 +86,31 @@ dialog{border:0;border-radius:18px;padding:20px;width:min(440px,calc(100vw - 24p
 const $=i=>document.getElementById(i),W='日一二三四五六',p2=n=>String(n).padStart(2,'0'),KEY='annmi-calendar-v1';
 const T0=new Date(),today=T0.getFullYear()+'-'+p2(T0.getMonth()+1)+'-'+p2(T0.getDate());
 const addD=(d,n)=>new Date(Date.parse(d+'T00:00Z')+n*864e5).toISOString().slice(0,10),dow=d=>new Date(d+'T00:00Z').getUTCDay(),addM=(y,n)=>{const t=new Date(y+'-01T00:00Z');t.setUTCMonth(t.getUTCMonth()+n);return t.toISOString().slice(0,7)};
-const md=d=>+d.slice(5,7)+'/'+ +d.slice(8)+'（'+W[dow(d)]+'）',mins=t=>{const a=t.split(':');return a[0]*60+ +a[1]},srt=a=>[...new Set(a)].sort((x,y)=>mins(x)-mins(y));
+const md=d=>+d.slice(5,7)+'/'+ +d.slice(8)+'（'+W[dow(d)]+'）',mins=t=>{const a=t.split(':');return a[0]*60+parseInt(a[1],10)},srt=a=>[...new Set(a)].sort((x,y)=>mins(x)-mins(y));
 const DEF={sl:['10:00','13:00','16:00','19:00'],sw:null,rest:[1],ov:{},title:'預約時段',shop:'',contact:'預約請私訊',notes:'時段可以前後微調，歡迎詢問\n劃線的時段已無法預約',q1:'',q2:'',size:'story',look:'kr',bg:'solid',solid:'#c9ced8',pos:50,dark:15,op:65,ink:'white',color:'#dcff45',miss:'strike',tf:'list',tfull:false};
 let S={...DEF,ov:{}};try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')S={...S,...v,ov:{...v.ov}}}catch(e){}
+const okT=a=>Array.isArray(a)?a.filter(t=>/^\d{1,2}:\d{2}(–\d{1,2}:\d{2})?$/.test(t)):[];S.sl=okT(S.sl);if(S.sw)S.sw=okT(S.sw);
 let ym=T0.getDate()>20?addM(today.slice(0,7),1):today.slice(0,7),brush='edit',photo=null,cur='',blob=null,drawNo=0,tm;
 const keep=()=>{Object.keys(S.ov).forEach(d=>{if(d<addM(today.slice(0,7),-1))delete S.ov[d]});try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
+/* ---------- 看懂時間和日期 ---------- */
+const half=x=>String(x||'').replace(/[０-９：／．－～]/g,c=>'0123456789:/.-~'['０１２３４５６７８９：／．－～'.indexOf(c)]);
+function pt(x,loose=true){ // 文字 → 時段；認得 10:30、1030、10點半、下午2點、10:00-12:00
+  x=half(x);const o=[],P='(上午|早上|凌晨|中午|下午|傍晚|晚上|am|pm)?\\s*',T='(?:(\\d{1,2})\\s*:\\s*(\\d{2})(?::\\d{2})?|(\\d{1,2})\\s*[點点時](?!\\s*段)\\s*(半|\\d{1,2}(?=\\s*分))?分?'+(loose?'|(\\d{3,4})(?!\\d)|(\\d{1,2})(?!\\d)':'')+')\\s*(am|pm)?';
+  const one=(m,k,ap0)=>{let h,n=0;if(m[k+1]!=null){h=+m[k+1];n=+m[k+2]}else if(m[k+3]!=null){h=+m[k+3];n=m[k+4]==='半'?30:+(m[k+4]||0)}else if(loose&&m[k+5]!=null){h=+m[k+5].slice(0,-2);n=+m[k+5].slice(-2)}else if(loose&&m[k+6]!=null)h=+m[k+6];const w=loose?7:5,ap=(m[k]||m[k+w]||ap0||'').toLowerCase();if(/下午|傍晚|晚上|pm/.test(ap)&&h<12)h+=12;if(/中午/.test(ap)&&h<3)h+=12;if(/凌晨|am/.test(ap)&&h===12)h=0;return h<24&&n<60?{t:h+':'+p2(n),ap}:null};
+  const re=new RegExp(P+T+'(?:\\s*(?:-|–|—|~|至|到)\\s*'+P+T+')?','gi'),g=loose?8:6;let m;while(m=re.exec(x)){const a=one(m,1);if(!a)continue;const b=[1,3,5,6].some(i=>m[g+i]!=null&&(loose||i<4))?one(m,1+g,a.ap):null;o.push(b&&mins(b.t)>mins(a.t)?a.t+'–'+b.t:a.t)}return srt(o)}
+function parse(x){ // 整段文字 → 每天的空檔
+  x=half(x);const days={},Y=+today.slice(0,4);let cur=null,mon=null;const put=(m,d,y)=>{if(m<1||m>12||d<1||d>31)return null;if(!y){y=Y;if(Date.parse(y+'-'+p2(m)+'-'+p2(d)+'T00:00Z')<Date.parse(today+'T00:00Z')-60*864e5)y++}const k=y+'-'+p2(m)+'-'+p2(d);return new Date(k+'T00:00Z').getUTCDate()===d?k:null};
+  const D=/(?:^|[^\d:])(?:(20\d{2})\s*[\/.\-年]\s*)?(\d{1,2})\s*(?:[\/.\-]|月)\s*(\d{1,2})(?![\d:])\s*[日號号]?(?:\s*[(（]?\s*(?:星期|週|周|禮拜)?\s*[一二三四五六日天]\s*[)）])?/g,D2=/^\s*(\d{1,2})\s*(?:[日號号]|[(（]\s*(?:星期|週|周)?[一二三四五六日天]\s*[)）])/;
+  const eat=t=>{if(!cur)return;const e=days[cur]=days[cur]||{t:[],full:false,rest:false};if(/公休|店休|休假|(^|[\s:：)）])休(\s|$)/.test(t))e.rest=true;if(/約滿|滿/.test(t))e.full=true;e.t=srt([...e.t,...pt(t,false)])};
+  x.split(/\r?\n/).forEach(l=>{const h=l.match(/(?:(20\d{2})\s*年\s*)?(\d{1,2})\s*月(?!\s*\d)/);if(h)mon=[+h[2],h[1]?+h[1]:0];
+    let i=0,m,hit=false;D.lastIndex=0;const seg=[];while(m=D.exec(l)){const a=l.slice(m.index+m[0].length).match(/^\s*(?:-|–|~|至|到)\s*\d{1,2}\s*[\/月]/),k=put(+m[2],+m[3],+m[1]||0);if(!k)continue;if(a){hit=true;D.lastIndex=l.length;cur=null;break}seg.push([k,m.index,m.index+m[0].length]);hit=true}
+    if(seg.length){seg.forEach(([k,,b],q)=>{cur=k;eat(l.slice(b,q+1<seg.length?seg[q+1][1]:l.length))});return}
+    if(hit)return;if(mon&&(m=l.match(D2))){const k=put(mon[0],+m[1],mon[1]);if(k){cur=k;return eat(l.slice(m[0].length))}}eat(l)});
+  return days}
+
 /* ---------- 每天的狀態 ---------- */
-const base=d=>(S.sw&&[0,6].includes(dow(d))?S.sw:S.sl);
+const dflt=d=>(S.sw&&[0,6].includes(dow(d))?S.sw:S.sl),base=d=>(S.ov[d]&&S.ov[d].only)||dflt(d);
 function day(d){const o=S.ov[d]||{},rest='rest' in o?o.rest:S.rest.includes(dow(d)),off=o.off||[],past=d<today;
   return{d,past,rest,slots:rest?[]:srt([...base(d),...(o.add||[])]).map(t=>({t,ok:!off.includes(t)}))}}
 const month=()=>{const a=[];for(let d=ym+'-01';d.slice(0,7)===ym;d=addD(d,1))a.push(day(d));return a};
@@ -153,9 +173,9 @@ function artB({g,w,h,put,weeks,times,slot,cell,wide,st}){
 const O={brush:{edit:'改時段',full:'整天滿',rest:'公休'},size:{story:'限動',post:'貼文',wide:'橫式'},look:{kr:'韓系細字',script:'手寫月份',block:'色塊'},bg:{solid:'純色',photo:'照片',clear:'透明'},ink:{white:'白字',black:'黑字'},miss:{strike:'不能約劃線',hide:'不能約隱藏'},tf:{list:'一天一行',week:'分週'}};
 const seg=(id,v)=>$(id).innerHTML=Object.entries(O[id]).map(([k,t])=>`<button data-v="${k}" aria-pressed="${k===v}">${t}</button>`).join('');
 Object.keys(O).forEach(id=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;if(id==='brush')brush=b.dataset.v;else S[id]=b.dataset.v;keep();id==='tf'?text():render();$(id).querySelector('[aria-pressed=true]').focus()});
-const chips=(id,a,rm)=>$(id).innerHTML=a.map(t=>`<button class="chip" data-t="${t}" aria-label="移除 ${t}">${t} ×</button>`).join('')+`<span class="add"><input type="time" id="${id}T" aria-label="新增時段"><button class="b" data-add="1">加入</button></span>`;
-['sl','sw'].forEach(id=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.add){const v=$(id+'T').value;if(!v)return $(id+'T').focus();S[id]=srt([...S[id],nt(v)]).slice(0,12)}else S[id]=S[id].filter(t=>t!==b.dataset.t);keep();render()});
-const nt=v=>+v.slice(0,2)+':'+v.slice(3,5);
+const chips=(id,a,rm)=>$(id).innerHTML=a.map(t=>`<button class="chip" data-t="${t}" aria-label="移除 ${t}">${t} ×</button>`).join('')+`<span class="add"><input type="text" id="${id}T" aria-label="新增時段" placeholder="打時間，例 10:30" enterkeyhint="done"><button class="b" data-add="1">加入</button></span><span class="err" id="${id}E" role="status"></span>`;
+['sl','sw'].forEach(id=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.add){const v=pt($(id+'T').value);if(!v.length){$(id+'E').textContent='請先打上時間，例如 10:30，一次打好幾個也可以';return $(id+'T').focus()}S[id]=srt([...S[id],...v]).slice(0,12)}else S[id]=S[id].filter(t=>t!==b.dataset.t);keep();render()});
+['sl','sw','dA'].forEach(id=>$(id).onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&!e.isComposing){e.preventDefault();$(id).querySelector('[data-add]').click()}});
 $('wk').onchange=e=>{S.sw=e.target.checked?[...S.sl]:null;keep();render()};
 $('rest').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;S.rest=S.rest.includes(i)?S.rest.filter(x=>x!==i):[...S.rest,i];keep();render()};
 const TX=['title','shop','contact','notes','q1','q2'],RG=['pos','dark','op','solid','color'];[...TX,...RG].forEach(i=>$(i).oninput=e=>{S[i]=e.target.type==='range'?+e.target.value:e.target.value;clearTimeout(tm);tm=setTimeout(()=>{keep();draw()},RG.includes(i)?20:180)});
@@ -167,13 +187,22 @@ $('prev').onclick=()=>{ym=addM(ym,-1);render()};$('next').onclick=()=>{ym=addM(y
 $('hot').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;if(d<today)return;if(brush==='edit')return open_(d);const r=day(d);if(brush==='full')act(d,!r.rest&&r.slots.length&&full(r)?'open':'full');else act(d,'rest');keep();render();$('hot').querySelector(`[data-d="${d}"]`)?.focus({preventScroll:true})};
 function open_(d){cur=d;paintD();if(!$('dlg').open)$('dlg').showModal()}
 function paintD(){const r=day(cur);$('dT').textContent=md(cur);$('dP').disabled=cur<=today||cur.slice(8)==='01';$('dN').disabled=addD(cur,1).slice(0,7)!==ym;$('dS').innerHTML=r.rest?'<span class="hint">這天公休</span>':r.slots.map(s=>`<button class="chip ${s.ok?'':'x'}" data-t="${s.t}" aria-pressed="${s.ok}">${s.t}</button>`).join('')||'<span class="hint">還沒有時段</span>';
-  $('dA').innerHTML='<span class="add"><input type="time" id="dTi" aria-label="這天多加的時段"><button class="b" data-add="1">這天多加</button></span>'}
+  $('dA').innerHTML='<span class="add"><input type="text" id="dTi" aria-label="這天多加的時段" placeholder="打時間，例 10:30" enterkeyhint="done"><button class="b" data-add="1">這天多加</button></span><span class="err" id="dE" role="status"></span>'}
 $('dS').onclick=e=>{const t=e.target.dataset.t;if(!t)return;const o={...(S.ov[cur]||{})},f=o.off||[];o.off=f.includes(t)?f.filter(x=>x!==t):[...f,t];S.ov[cur]=o;keep();paintD();draw()};
-$('dA').onclick=e=>{if(!e.target.dataset.add)return;const v=$('dTi').value;if(!v)return $('dTi').focus();const o={...(S.ov[cur]||{})},t=nt(v);o.rest=false;o.add=srt([...(o.add||[]),t]);o.off=(o.off||[]).filter(x=>x!==t);S.ov[cur]=o;keep();paintD();draw()};
+$('dA').onclick=e=>{if(!e.target.dataset.add)return;const v=pt($('dTi').value);if(!v.length){$('dE').textContent='請先打上時間，例如 10:30';return $('dTi').focus()}const o={...(S.ov[cur]||{})};o.rest=false;o.add=srt([...(o.add||[]),...v]);o.off=(o.off||[]).filter(x=>!v.includes(x));S.ov[cur]=o;keep();paintD();draw()};
 $('dlg').addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(a){act(cur,a);keep();paintD();draw()}else if(e.target===$('dlg'))$('dlg').close()});
 $('dP').onclick=()=>{cur=addD(cur,-1);paintD()};$('dN').onclick=()=>{cur=addD(cur,1);paintD()};$('dX').onclick=()=>$('dlg').close();
 $('ph').onchange=async e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,2400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);photo=c;URL.revokeObjectURL(u);$('phL').textContent='換一張照片';draw()};im.onerror=()=>{$('phL').textContent='這張照片讀不到，換一張 JPG 或 PNG'};im.src=u};
 let rs=0;$('reset').onclick=e=>{if(!rs){rs=1;e.target.textContent='再按一次就會清空';return setTimeout(()=>{rs=0;e.target.textContent='清空，重新開始'},4000)}rs=0;S={...DEF,ov:{}};photo=null;$('phL').textContent='選一張照片';keep();render();e.target.textContent='清空，重新開始'};
+
+/* ---------- 貼上文字 ---------- */
+$('imp').onclick=()=>{$('pmsg').textContent='';$('pgo').textContent='排進月曆';$('pdlg').showModal();$('ptx').focus()};$('pX').onclick=()=>$('pdlg').close();
+$('pgo').onclick=()=>{const x=$('ptx').value,D=parse(x),K=Object.keys(D).sort(),M=$('pmsg'),cross=$('pcross').checked;
+  if(!K.length){const t=pt(x,false);if(!t.length){M.textContent=x.trim()?'找不到日期和時間。日期請寫成 1/5，時間請寫成 10:00。':'請先貼上文字。';return}S.sl=t.slice(0,12);keep();render();$('pdlg').close();$('hint').textContent='沒有寫日期，已設成每天平常的時段。';return}
+  const use=K.filter(d=>d>=today);if(!use.length){M.textContent='這些日期都已經過了，請確認月份。';return}
+  use.forEach(d=>{const e=D[d];if(e.rest&&!e.t.length){S.ov[d]={rest:true};return}const t=e.t,b=cross||e.full&&!t.length?dflt(d):[],all=srt([...b,...t]);S.ov[d]={rest:false,only:all,off:all.filter(q=>!t.includes(q))}});
+  if($('pfull').checked)[...new Set(use.map(d=>d.slice(0,7)))].forEach(y=>{for(let d=y+'-01';d.slice(0,7)===y;d=addD(d,1))if(d>=today&&!D[d]){const b=cross?srt(dflt(d)):[];if(S.rest.includes(dow(d)))delete S.ov[d];else S.ov[d]={rest:false,only:b,off:[...b]}}});
+  ym=use[0].slice(0,7);keep();render();$('pdlg').close();const ms=[...new Set(use.map(d=>+d.slice(5,7)+' 月'))];$('hint').textContent='排好了，共 '+use.length+' 天（'+ms.join('、')+'）。點日期可以再改。'};
 
 /* ---------- 文字版 ---------- */
 function mk(){const L=month().filter(r=>!r.past&&!r.rest&&(S.tfull||!full(r))),o=[+ym.slice(5)+' 月'+(S.title||'預約時段')];let pw=null;L.forEach(r=>{const wk=addD(r.d,-((dow(r.d)+6)%7));if(S.tf==='week'&&wk!==pw){const a=wk<ym+'-01'?ym+'-01':wk;let b=addD(wk,6);if(b.slice(0,7)!==ym)b=addD(addM(ym,1)+'-01',-1);o.push('','【'+ +a.slice(5,7)+'/'+ +a.slice(8)+'–'+ +b.slice(5,7)+'/'+ +b.slice(8)+'】');pw=wk}else if(pw===null){o.push('');pw=wk}o.push(md(r.d)+' '+(r.slots.filter(s=>s.ok).map(s=>s.t).join('、')||'已約滿'))});if(!L.length)o.push('','這個月已經約滿');if(S.contact||S.shop)o.push('',...[S.contact,S.shop].filter(Boolean));return o.join('\n')}
