@@ -2,27 +2,588 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>雲端寄杯</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#1E5AA8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="雲端寄杯">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="stylesheet" crossorigin="anonymous" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/@chiron-fonts/zev-hei-tc-webfont@0.0.8/css/zevheitc_n.css">
 <style>
-  html, body { margin: 0; height: 100%; background: #F4F7FB; }
-  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; padding-top: env(safe-area-inset-top); box-sizing: border-box; background: #F4F7FB; }
+  :root {
+    --blue: #1E5AA8; --blue-dark: #123F7A; --blue-soft: #E8F0FB;
+    --yellow: #F6C343; --ink: #1A2433; --muted: #4A5668; --line: #E3E8F0;
+    --bg: #F4F7FB; --red: #C2410C; --green: #15803D; --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: 'ZevHeiTC-N Web', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; color: var(--ink); background: var(--bg); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  a { color: var(--blue); }
+  .wrap { max-width: 520px; margin: 0 auto; padding-bottom: 110px; }
+  .wrap.wide { max-width: 1200px; }
+  .top { background: var(--blue); color: #fff; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .top.dark { background: var(--ink); }
+  .top h1 { font-size: 18px; margin: 0; font-weight: 700; }
+  .top small { opacity: .85; font-size: 13px; }
+  .top button { background: rgba(255,255,255,.16); color: #fff; border: 0; border-radius: 10px; padding: 8px 12px; min-height: 40px; }
+  .pad { padding: 16px; }
+  .stack { display: flex; flex-direction: column; gap: 12px; }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .card { background: #fff; border-radius: var(--radius); padding: 16px; }
+  .card.hl { border: 2px solid var(--blue); }
+  .card.warn { border: 2px solid var(--yellow); }
+  .muted { color: var(--muted); font-size: 13px; }
+  .big { font-size: 44px; font-weight: 900; color: var(--blue); line-height: 1; }
+  .money { font-size: 28px; font-weight: 900; color: var(--blue); }
+  .red { color: var(--red); } .green { color: var(--green); }
+  h2 { font-size: 16px; margin: 4px 0; }
+  .btn { min-height: 50px; border: 0; border-radius: 12px; padding: 0 18px; font-size: 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
+  .btn.main { background: var(--yellow); color: var(--ink); }
+  .btn.blue { background: var(--blue); color: #fff; }
+  .btn.line { background: #fff; color: var(--blue); border: 2px solid var(--blue); }
+  .btn.ghost { background: var(--blue-soft); color: var(--blue); }
+  .btn.small { min-height: 40px; font-size: 14px; padding: 0 12px; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .full { width: 100%; }
+  label.f { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+  input.i, select.i, textarea.i { height: 48px; border: 1px solid #C9D2E0; border-radius: 10px; padding: 0 12px; font-size: 16px; background: #fff; color: var(--ink); width: 100%; }
+  textarea.i { height: 180px; padding: 10px 12px; font-size: 13px; font-family: ui-monospace, Menlo, monospace; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 13px; font-size: 14px; cursor: pointer; min-height: 38px; }
+  .chip.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .chip.sq { border-radius: 9px; }
+  .item { background: #fff; border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; border: 0; width: 100%; text-align: left; }
+  .item b { font-size: 15px; }
+  .step { display: flex; align-items: center; gap: 4px; }
+  .step button { width: 44px; height: 44px; border: 0; border-radius: 10px; background: var(--bg); font-size: 20px; cursor: pointer; }
+  .step span { min-width: 28px; text-align: center; font-weight: 700; font-size: 17px; }
+  .hr { height: 1px; background: var(--line); }
+  .tag { display: inline-block; padding: 3px 9px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+  .tag.y { background: #FDF1D3; color: #8A5A00; } .tag.b { background: var(--blue-soft); color: var(--blue); } .tag.g { background: #DCFCE7; color: var(--green); } .tag.r { background: #FFEDD5; color: var(--red); }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--line); padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); z-index: 20; }
+  .bar .in { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+  .sheet-bg { position: fixed; inset: 0; background: rgba(26,36,51,.45); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+  .sheet { background: #fff; width: 100%; max-width: 520px; max-height: 88vh; overflow: auto; border-radius: 18px 18px 0 0; padding: 18px 16px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .toast { position: fixed; left: 50%; top: 16px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 12px; z-index: 99; font-size: 14px; max-width: 90vw; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+  .toast.err { background: var(--red); }
+  .qr { display: flex; justify-content: center; padding: 8px; background: #fff; }
+  .qr img, .qr canvas { width: 220px !important; height: 220px !important; }
+  .code { font-size: 30px; font-weight: 900; letter-spacing: 6px; }
+  .note { background: #FFF7E6; color: #7A4A00; border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 700; }
+  .loading { text-align: center; padding: 60px 0; color: var(--muted); }
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .log { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); gap: 10px; padding: 4px 0; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
+  table.t th { text-align: left; font-weight: 500; color: var(--muted); font-size: 13px; padding: 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  table.t td { padding: 10px; border-bottom: 1px solid #EEF2F7; vertical-align: top; }
+  table.t tr.click { cursor: pointer; } table.t tr.click:hover { background: var(--blue-soft); }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tabs button { background: transparent; border: 0; color: #fff; opacity: .8; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  .tabs button.on { opacity: 1; background: rgba(255,255,255,.18); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; align-items: start; }
+  .foot { text-align: center; color: var(--muted); font-size: 12px; padding: 20px; }
+  .hide { display: none !important; }
 </style>
+<style>.top{padding-top:calc(18px + env(safe-area-inset-top))}#net{font-size:12px;font-weight:700;color:#FFE08A}</style>
 </head>
 <body>
-<iframe id="app" title="雲端寄杯" allow="camera; clipboard-write"></iframe>
+<div class="top"><div class="row"><span id="logo"></span><div><h1 id="store">寄杯</h1><small>雲端寄杯</small><div id="net"></div></div></div><button id="logout" class="hide">登出</button></div>
+<div class="wrap" id="app"><div class="loading">載入中…</div></div>
+<div class="bar hide" id="bar"><div class="in" id="barIn"></div></div>
+<div class="foot">雲端寄杯 © Annmi</div>
+
+<script>var SWURL = 'sw.js';</script>
+<script src="qrcode.min.js"></script>
 <script>
-  var EXEC = "https://script.google.com/macros/s/AKfycbwq5W6F31pwGTxB1gZF-gENN_iX3oHHQyBdpo8lyWhzix1MMVvSO4mhIXkh4_k42Nqf/exec";
-  document.getElementById('app').src = EXEC;
+/* ====== 共用工具 ====== */
+/* 連線：直接跟店家的 Google 試算表溝通 */
+var EXEC = "https://script.google.com/macros/s/AKfycbwq5W6F31pwGTxB1gZF-gENN_iX3oHHQyBdpo8lyWhzix1MMVvSO4mhIXkh4_k42Nqf/exec";
+var WRITES = { api_createDeposit: 1, api_createPickup: 1, api_staffConfirm: 1, api_staffDeposit: 1, api_staffPickup: 1, api_staffRegister: 1, api_register: 1 }, RID = {}, OFF = false;
+function api(fn) {
+  var args = Array.prototype.slice.call(arguments, 1), b = { fn: fn, args: args }, k = '';
+  if (WRITES[fn]) { // 同一個動作重按會用同一個編號，不會重複扣杯
+    k = fn + JSON.stringify(args);
+    b.rid = RID[k] = RID[k] || Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+  }
+  var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 45000);
+  return fetch(EXEC, { method: 'POST', body: JSON.stringify(b), signal: ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) { return r.text(); }).then(function (s) {
+    clearTimeout(t); setOff(false); return JSON.parse(s);
+  }).catch(function (e) {
+    clearTimeout(t); var net = !(e instanceof SyntaxError); if (net) setOff(true);
+    var x = new Error(navigator.onLine === false ? '目前沒有網路，連上後再試' : k ? '網路不穩，不確定有沒有成功。請再按一次，不會重複計算' : net ? '目前沒有網路，連上後再試' : '系統忙線中，請再試一次'); x.net = true; throw x;
+  }).then(function (j) {
+    if (j.ok) { if (k) delete RID[k]; return j.r; }
+    if (k && !/正在處理/.test(j.error)) delete RID[k];
+    throw new Error(j.error);
+  });
+}
+function setOff(v) { OFF = v; var el = document.getElementById('net'); if (el) { el.textContent = v ? '離線中' + (CACHE_AT ? '・資料到 ' + CACHE_AT : '') : ''; } }
+var CACHE_AT = '';
+function saveCache(k, o) { var d = new Date(); o.at = (d.getMonth() + 1) + '/' + d.getDate() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); CACHE_AT = o.at; store(k, JSON.stringify(o)); }
+function readCache(k) { try { var o = JSON.parse(store(k) || 'null'); if (o) CACHE_AT = o.at; return o; } catch (e) { return null; } }
+window.addEventListener('offline', function () { setOff(true); });
+if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register(SWURL).catch(function () { }); });
+function $(s, el) { return (el || document).querySelector(s); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function errMsg(e) { var m = (e && e.message) || String(e); return m.replace(/^Error:\s*/, '').replace(/^Exception:\s*/, ''); }
+function toast(msg, isErr) {
+  var t = document.createElement('div');
+  t.className = 'toast' + (isErr ? ' err' : '');
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(function () { t.remove(); }, isErr ? 4500 : 2600);
+}
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+function sugarText(s) { s = String(s); return /^\d+$/.test(s) ? '甜度' + s : s; }
+function itemLabel(it) {
+  var x = [sugarText(it.sugar), it.ice];
+  if (it.topping) x.push('+' + it.topping);
+  if (it.flavor) x.push(it.flavor);
+  if (it.eco) x.push('環保杯');
+  return it.name + ' ' + it.size + '・' + x.join('・');
+}
+function showQR(el, text) {
+  el.innerHTML = '';
+  if (window.QRCode) new QRCode(el, { text: text, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+  else el.innerHTML = '<div class="muted">QR 載入失敗，請用下方數字碼</div>';
+}
+
+/* ====== Logo 與「加到主畫面」圖解 ====== */
+function logoSvg(size) {
+  return '<svg aria-hidden="true" width="' + size + '" height="' + size + '" viewBox="0 0 120 120" style="flex:none"><rect width="120" height="120" rx="28" fill="#1E5AA8"/>' +
+    '<path d="M22 40 H58 L54 92 Q53.5 97 48.5 97 H31.5 Q26.5 97 26 92 Z" fill="#F6C343" opacity="0.5"/><path d="M62 40 H98 L94 92 Q93.5 97 88.5 97 H71.5 Q66.5 97 66 92 Z" fill="#F6C343" opacity="0.5"/>' +
+    '<path d="M64 33 L71 10" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><rect x="36" y="31" width="48" height="5" rx="2.5" fill="#fff"/>' +
+    '<path d="M39 38 H81 L76.5 100 Q76 106 70 106 H50 Q44 106 43.5 100 Z" fill="#F6C343"/>' +
+    '<path d="M50 81 Q45 81 45 76 Q45 71 50.5 71 Q51.8 64.5 59 64.5 Q65.3 64.5 67.5 70 Q69.5 68.8 71.7 70 Q75.5 71.8 75.1 76 Q74.7 81 69.5 81 Z" fill="#fff" stroke="#123F7A" stroke-width="1.4"/>' +
+    '<circle cx="95" cy="25" r="16" fill="#E5484D" stroke="#fff" stroke-width="4"/><text x="95" y="31.5" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" font-family="sans-serif">6</text></svg>';
+}
+function showHomeGuide(staff) {
+  staff = staff === true;
+  var ua = navigator.userAgent || '';
+  var os = /iPhone|iPad|iPod/.test(ua) ? 'ios' : 'android';
+  var inLine = /Line\//i.test(ua);
+  var shareIc = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E5AA8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M6 12H5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1"/></svg>';
+  var steps = {
+    ios: [['用 <b>Safari</b> 打開這個網址', (staff ? '看到店員端畫面，就是打開了' : '看到自己的寄杯杯數，就是打開了')],
+          ['點畫面下方的「分享」' + shareIc, '方框加一個向上的箭頭'],
+          ['往下滑，點「加入主畫面」', '再按右上角「新增」']],
+    android: [['用 <b>Chrome</b> 打開這個網址', (staff ? '看到店員端畫面，就是打開了' : '看到自己的寄杯杯數，就是打開了')],
+              ['點右上角的「⋮」', '三個點的選單'],
+              ['點「加到主畫面」', '再按「新增」']]
+  };
+  var bg = document.createElement('div');
+  bg.className = 'sheet-bg';
+  function draw() {
+    bg.innerHTML = '<div class="sheet" role="dialog" aria-label="加到主畫面">' +
+      '<div class="between"><div class="row">' + logoSvg(44) + '<h2 style="font-size:18px">' + (staff ? '把店員端加到主畫面' : '把寄杯加到主畫面') + '</h2></div><button class="btn small ghost" data-x>關閉</button></div>' +
+      '<div class="chips"><button class="chip' + (os === 'ios' ? ' on' : '') + '" data-os="ios">iPhone</button><button class="chip' + (os === 'android' ? ' on' : '') + '" data-os="android">Android</button></div>' +
+      (inLine ? '<div class="note">你現在是在 LINE 裡打開的：先按右上角「⋯」→「用預設瀏覽器開啟」，再照下面做。</div>' : '') +
+      steps[os].map(function (s, i) {
+        return '<div class="card row" style="background:var(--bg);align-items:flex-start"><span style="flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center">' + (i + 1) + '</span><div><b>' + s[0] + '</b><div class="muted">' + s[1] + '</div></div></div>';
+      }).join('') +
+      '<div class="card row" style="background:var(--blue);color:#fff">' + logoSvg(40) + '<b>' + (staff ? '完成！以後點這個圖示，直接打開店員端' : '完成！以後點這個圖示，直接看自己還有幾杯') + '</b></div></div>';
+    $('[data-x]', bg).onclick = function () { bg.remove(); };
+    bg.querySelectorAll('[data-os]').forEach(function (b) { b.onclick = function () { os = b.getAttribute('data-os'); draw(); }; });
+  }
+  bg.onclick = function (e) { if (e.target === bg) bg.remove(); };
+  document.body.appendChild(bg);
+  draw();
+}
+
+/* ====== 買 N 送 1 計算（和伺服器同一套，伺服器會再算一次） ====== */
+function calcDeposit(units, S) {
+  var n = units.length, total = 0;
+  units.forEach(function (u) { total += u; });
+  if (!n) return { cups: 0, total: 0, avg: 0, freeEach: 0, freeCups: 0, discount: 0, pay: 0, ok: false };
+  var ok = n % S.groupSize === 0;
+  var avg = Math.floor(total / n);
+  var freeEach = Math.floor(avg / 10) * 10 + S.digitMap[avg % 10];
+  var freeCups = ok ? (n / S.groupSize) * S.freePerGroup : 0;
+  var discount = freeEach * freeCups;
+  return { cups: n, total: total, avg: Math.round(total / n * 10) / 10, freeEach: freeEach, freeCups: freeCups, discount: discount, pay: total - discount, ok: ok };
+}
+function unitPrice(m, it, S) {
+  var p = (it.size === S.sizes[1] && m.priceM) ? m.priceM : m.priceL;
+  if (it.topping) p += m.toppingPrice;
+  if (it.eco) p -= S.eco;
+  return p;
+}
+function priceBox(c, S) {
+  if (!c.cups) return '';
+  var need = S.groupSize - (c.cups % S.groupSize);
+  var h = '<div class="between muted"><span>' + c.cups + ' 杯原價合計</span><span>$' + c.total + '</span></div>';
+  if (c.ok) {
+    h += '<div class="between muted"><span>買' + (S.groupSize - S.freePerGroup) + '送' + S.freePerGroup + '：平均 ' + c.avg + ' 元 → 每杯送 ' + c.freeEach + ' × ' + c.freeCups + '</span><span class="red"><b>−$' + c.discount + '</b></span></div>';
+    h += '<div class="between"><b>到櫃台 POS 結帳</b><span class="money">$' + c.pay + '</span></div>';
+  } else {
+    h += '<div class="note">寄杯要 ' + S.groupSize + ' 杯一組，再選 ' + need + ' 杯就可以了</div>';
+  }
+  return h;
+}
+
+/* ====== 選飲料（客人寄杯、店員代客寄杯共用） ====== */
+function CupPicker(root, menu, S, onChange) {
+  var self = this;
+  self.cart = [];
+  var cat = '', q = '';
+  var cats = [];
+  menu.forEach(function (m) { if (cats.indexOf(m.cat) < 0) cats.push(m.cat); });
+  cat = cats[0] || '';
+  function find(name) { return menu.filter(function (m) { return m.name === name; })[0]; }
+  self.total = function () { return self.cart.reduce(function (a, it) { return a + it.qty; }, 0); };
+  self.units = function () {
+    var u = [];
+    self.cart.forEach(function (it) { var m = find(it.name); if (!m) return; for (var i = 0; i < it.qty; i++) u.push(unitPrice(m, it, S)); });
+    return u;
+  };
+  self.add = function (it) {
+    var key = JSON.stringify([it.name, it.size, it.sugar, it.ice, it.topping, it.flavor, it.eco]);
+    var same = self.cart.filter(function (x) { return JSON.stringify([x.name, x.size, x.sugar, x.ice, x.topping, x.flavor, x.eco]) === key; })[0];
+    if (same) same.qty += it.qty; else self.cart.push(it);
+    renderCart(); onChange && onChange();
+  };
+  self.addMany = function (items) {
+    var miss = [];
+    items.forEach(function (it) { if (find(it.name)) self.add({ name: it.name, size: it.size, sugar: String(it.sugar), ice: it.ice, topping: it.topping || '', flavor: it.flavor || '', eco: !!it.eco, qty: it.qty || 1 }); else miss.push(it.name); });
+    if (miss.length) toast('菜單上已經沒有：' + miss.join('、'), true);
+  };
+  self.clear = function () { self.cart = []; renderCart(); onChange && onChange(); };
+
+  root.innerHTML =
+    '<div class="stack">' +
+    '<input class="i" placeholder="搜尋飲料" data-q>' +
+    '<div class="chips" data-cats></div>' +
+    '<div class="list" data-list></div>' +
+    '<h2 data-carth></h2><div class="list" data-cart></div>' +
+    '</div>';
+  var $q = $('[data-q]', root), $cats = $('[data-cats]', root), $list = $('[data-list]', root), $cart = $('[data-cart]', root), $ch = $('[data-carth]', root);
+  $q.addEventListener('input', function () { q = $q.value.trim(); renderList(); });
+
+  function renderCats() {
+    $cats.innerHTML = cats.map(function (c) { return '<button class="chip' + (c === cat && !q ? ' on' : '') + '" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
+    $cats.querySelectorAll('[data-c]').forEach(function (b) { b.onclick = function () { cat = b.getAttribute('data-c'); q = ''; $q.value = ''; renderCats(); renderList(); }; });
+  }
+  function renderList() {
+    renderCats();
+    var ms = menu.filter(function (m) { return q ? m.name.indexOf(q) >= 0 : m.cat === cat; });
+    $list.innerHTML = ms.length ? ms.map(function (m) {
+      return '<button class="item" data-n="' + esc(m.name) + '"><b>' + esc(m.name) + '</b><span class="muted">' +
+        S.sizes[0] + ' $' + m.priceL + (m.priceM ? '／' + S.sizes[1] + ' $' + m.priceM : '') + (!m.hot ? '・只能冰' : '') + '</span></button>';
+    }).join('') : '<div class="muted">找不到飲料</div>';
+    $list.querySelectorAll('[data-n]').forEach(function (b) { b.onclick = function () { openItem(find(b.getAttribute('data-n'))); }; });
+  }
+  function renderCart() {
+    var n = self.total();
+    $ch.textContent = n ? '這次寄杯（' + n + ' 杯）' : '';
+    $cart.innerHTML = self.cart.map(function (it, i) {
+      var m = find(it.name);
+      return '<div class="item" style="cursor:default"><div><b>' + esc(itemLabel(it)) + '</b><div class="muted">$' + (m ? unitPrice(m, it, S) : '?') + ' / 杯</div></div>' +
+        '<div class="step"><button data-m="' + i + '" aria-label="減少">−</button><span>' + it.qty + '</span><button data-p="' + i + '" aria-label="增加">+</button></div></div>';
+    }).join('');
+    $cart.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { var i = +b.getAttribute('data-m'); self.cart[i].qty--; if (self.cart[i].qty <= 0) self.cart.splice(i, 1); renderCart(); onChange && onChange(); }; });
+    $cart.querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { self.cart[+b.getAttribute('data-p')].qty++; renderCart(); onChange && onChange(); }; });
+  }
+  function chipRow(name, opts, val) {
+    return '<div class="chips" data-g="' + name + '">' + opts.map(function (o) {
+      var v = o.v !== undefined ? o.v : o, t = o.t !== undefined ? o.t : o;
+      return '<button class="chip sq' + (String(v) === String(val) ? ' on' : '') + '" data-v="' + esc(v) + '">' + esc(t) + '</button>';
+    }).join('') + '</div>';
+  }
+  function openItem(m) {
+    var it = { name: m.name, size: S.sizes[0], sugar: S.sugars[S.sugars.length - 1], ice: S.ices[1] || S.ices[0], topping: '', flavor: '', eco: false, qty: 1 };
+    var bg = document.createElement('div');
+    bg.className = 'sheet-bg';
+    function sizes() { return S.sizes.filter(function (s, i) { return i === 0 || m.priceM; }).map(function (s, i) { return { v: s, t: s + ' $' + (i === 0 ? m.priceL : m.priceM) }; }); }
+    function ices() { return S.ices.filter(function (x) { return m.hot || S.hotIces.indexOf(x) < 0; }); }
+    function draw() {
+      var tops = (m.topping && m.toppings.length) ? [{ v: '', t: '不加' }].concat(m.toppings.map(function (t) { return { v: t, t: t + (m.toppingPrice ? ' +' + m.toppingPrice : '') }; })) : null;
+      var flav = m.flavors.length ? [{ v: '', t: '不用' }].concat(m.flavors) : null;
+      bg.innerHTML = '<div class="sheet" role="dialog" aria-label="' + esc(m.name) + '">' +
+        '<div class="between"><h2>' + esc(m.name) + '</h2><button class="btn small ghost" data-x>關閉</button></div>' +
+        '<div class="muted">杯型</div>' + chipRow('size', sizes(), it.size) +
+        '<div class="muted">甜度</div>' + chipRow('sugar', S.sugars.map(function (s) { return { v: s, t: s }; }), it.sugar) +
+        '<div class="muted">冰塊</div>' + chipRow('ice', ices(), it.ice) +
+        (tops ? '<div class="muted">配料</div>' + chipRow('topping', tops, it.topping) : '') +
+        (flav ? '<div class="muted">加料／調味</div>' + chipRow('flavor', flav, it.flavor) : '') +
+        '<label class="row" style="font-size:15px"><input type="checkbox" data-eco style="width:22px;height:22px"' + (it.eco ? ' checked' : '') + '>自備環保杯（每杯 −' + S.eco + ' 元）</label>' +
+        '<div class="between"><span>杯數</span><div class="step"><button data-qm aria-label="減少">−</button><span>' + it.qty + '</span><button data-qp aria-label="增加">+</button></div></div>' +
+        '<button class="btn main full" data-add>加入　$' + unitPrice(m, it, S) + ' × ' + it.qty + '</button></div>';
+      bg.querySelectorAll('[data-g]').forEach(function (g) {
+        g.querySelectorAll('[data-v]').forEach(function (b) { b.onclick = function () { it[g.getAttribute('data-g')] = b.getAttribute('data-v'); draw(); }; });
+      });
+      $('[data-eco]', bg).onchange = function (e) { it.eco = e.target.checked; draw(); };
+      $('[data-qm]', bg).onclick = function () { if (it.qty > 1) { it.qty--; draw(); } };
+      $('[data-qp]', bg).onclick = function () { it.qty++; draw(); };
+      $('[data-x]', bg).onclick = function () { bg.remove(); };
+      $('[data-add]', bg).onclick = function () { self.add(JSON.parse(JSON.stringify(it))); bg.remove(); toast('已加入 ' + it.qty + ' 杯'); };
+    }
+    bg.onclick = function (e) { if (e.target === bg) bg.remove(); };
+    document.body.appendChild(bg);
+    draw();
+  }
+  renderList();
+  renderCart();
+}
+</script>
+
+<script>
+var TK = 'cup_ct';
+var S = null, MENU = [], ME = null, picker = null, timer = null, lastReq = null;
+var app = $('#app'), bar = $('#bar'), barIn = $('#barIn');
+$('#logo').innerHTML = logoSvg(40);
+
+function setBar(html) { if (html) { barIn.innerHTML = html; bar.classList.remove('hide'); } else bar.classList.add('hide'); }
+function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+function fail(e) {
+  var m = errMsg(e);
+  if (m === 'LOGIN') { store(TK, null); ME = null; keep(); return viewLogin(); }
+  toast(m, true);
+}
+
+/* 先顯示手機裡上次的內容，同時在背後更新 */
+var VIEW = '', LAST = 0;
+function keep() { saveCache('cup_cache', { S: S, M: MENU, me: store(TK) ? ME : null }); }
+function title() { $('#store').textContent = S.storeName; document.title = S.storeName + '｜寄杯'; }
+function boot() {
+  var c = readCache('cup_cache'), tk = store(TK) || '';
+  if (c && c.S) { S = c.S; MENU = c.M; ME = tk ? c.me : null; title(); if (ME) viewHome(); else if (!tk) viewLogin(); }
+  sync();
+}
+function sync() {
+  var tk = store(TK) || ''; LAST = Date.now();
+  return api('api_boot', tk).then(function (r) {
+    if ((store(TK) || '') !== tk) return; // 等待時已經登入或登出
+    S = r.settings; MENU = r.menu; title();
+    if (tk && !r.me) { store(TK, null); ME = null; keep(); return viewLogin(); }
+    ME = r.me || null; keep();
+    if (ME && (VIEW === 'home' && !($('#nm') && $('#nm').value) || !VIEW)) viewHome(); else if (!ME && !VIEW) viewLogin();
+  }).catch(function (e) {
+    if (S && VIEW) return; // 已經有畫面，標題會顯示離線
+    app.innerHTML = '<div class="pad stack"><div class="card stack"><b>' + esc(errMsg(e)) + '</b><button class="btn main full" id="again0">再試一次</button></div></div>';
+    $('#again0').onclick = function () { app.innerHTML = '<div class="loading">載入中…</div>'; sync(); };
+  });
+}
+document.addEventListener('visibilitychange', function () { if (!document.hidden && VIEW === 'home' && Date.now() - LAST > 15000) sync(); });
+window.addEventListener('online', function () { setOff(false); if (VIEW === 'home' || !VIEW) sync(); });
+
+/* ---------- 登入／註冊 ---------- */
+function viewLogin(mode) {
+  stopTimer(); VIEW = 'login'; setBar(''); $('#logout').classList.add('hide');
+  mode = mode || 'login';
+  var h = '<div class="pad stack">';
+  if (mode === 'login') {
+    h += '<div class="card stack"><h2>登入寄杯</h2>' +
+      '<label class="f">手機<input class="i" id="ph" inputmode="numeric" autocomplete="tel" placeholder="0912345678"></label>' +
+      '<label class="f">密碼（4～6 位數字）<input class="i" id="pin" type="password" inputmode="numeric" autocomplete="current-password"></label>' +
+      '<button class="btn main full" id="go">登入</button></div>' +
+      '<div class="card stack"><div class="muted">第一次用？</div><button class="btn line full" id="toReg">我是新客人，建立寄杯</button>' +
+      '<div class="muted">以前就有寄杯（貼紙簿）的客人：直接輸入手機和想設的密碼按登入，系統會請你輸入寄杯編號。</div></div>' +
+      '<button class="btn ghost full" id="toHome">' + logoSvg(26) + '把寄杯加到手機主畫面</button>';
+  } else if (mode === 'claim') {
+    h += '<div class="card stack"><h2>第一次登入</h2><div class="muted">請輸入店員給你的寄杯編號，並設定密碼。</div>' +
+      '<label class="f">手機<input class="i" id="ph" inputmode="numeric" value="' + esc(viewLogin.phone || '') + '"></label>' +
+      '<label class="f">寄杯編號<input class="i" id="num" inputmode="numeric" placeholder="例如 28"></label>' +
+      '<label class="f">設定密碼（4～6 位數字）<input class="i" id="pin" type="password" inputmode="numeric" autocomplete="new-password"></label>' +
+      '<button class="btn main full" id="go">完成</button><button class="btn ghost full" id="back">返回</button></div>';
+  } else {
+    h += '<div class="card stack"><h2>建立寄杯</h2>' +
+      '<label class="f">稱呼（店員叫你的名字）<input class="i" id="nm" maxlength="20" placeholder="例如 王小姐"></label>' +
+      '<label class="f">手機<input class="i" id="ph" inputmode="numeric" autocomplete="tel" placeholder="0912345678"></label>' +
+      '<label class="f">設定密碼（4～6 位數字）<input class="i" id="pin" type="password" inputmode="numeric" autocomplete="new-password"></label>' +
+      '<div class="muted">只會用到你的稱呼和手機，用來查寄杯杯數。</div>' +
+      '<button class="btn main full" id="go">建立</button><button class="btn ghost full" id="back">返回</button></div>';
+  }
+  app.innerHTML = h + '</div>';
+  if ($('#back')) $('#back').onclick = function () { viewLogin('login'); };
+  if ($('#toReg')) $('#toReg').onclick = function () { viewLogin('reg'); };
+  if ($('#toHome')) $('#toHome').onclick = showHomeGuide;
+  $('#go').onclick = function () {
+    var b = this; b.disabled = true;
+    var ph = $('#ph').value, pin = $('#pin').value;
+    var p = mode === 'login' ? api('api_login', ph, pin)
+      : mode === 'claim' ? api('api_claim', ph, $('#num').value, pin)
+      : api('api_register', $('#nm').value, ph, pin);
+    p.then(function (r) {
+      if (r.needClaim) { viewLogin.phone = ph; return viewLogin('claim'); }
+      store(TK, r.token); ME = r.me; keep(); viewHome(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () { });
+    }).catch(fail).then(function () { b.disabled = false; });
+  };
+}
+
+$('#logout').onclick = function () { api('api_logout', store(TK)).catch(function () { }); store(TK, null); ME = null; keep(); viewLogin(); };
+
+/* ---------- 首頁 ---------- */
+function refresh() { return api('api_me', store(TK)).then(function (me) { ME = me; keep(); }); }
+function keepAt() { setOff(OFF); }
+
+function viewHome() {
+  stopTimer(); VIEW = 'home'; keepAt(); setBar(''); $('#logout').classList.remove('hide');
+  var h = '<div class="pad stack">';
+  if (!ME.name) h += '<div class="card stack warn"><b>請留一個稱呼</b><div class="muted">店員叫號、找你的寄杯時會用到，例如 王小姐。</div>' +
+    '<input class="i" id="nm" maxlength="20" placeholder="例如 王小姐"><button class="btn main full" id="saveNm">儲存</button></div>';
+  h += '<div class="card stack"><div class="between"><div><h2 style="font-size:20px">' + esc(ME.name || '（還沒有稱呼）') + '</h2><div class="muted">' + esc(ME.phone) + '</div></div><span class="tag b">寄杯編號 No.' + esc(ME.number) + '</span></div>' +
+    '<div class="row" style="align-items:baseline"><span class="muted">目前還有</span><span class="big">' + ME.total + '</span><b>杯</b></div>' +
+    '<div class="row"><button class="btn main" style="flex:1" id="toPick"' + (ME.total ? '' : ' disabled') + '>我要領杯</button><button class="btn line" style="flex:1" id="toBuy">再寄幾杯</button></div></div>';
+  h += '<h2>寄放中的飲料</h2><div class="list">' + (ME.holdings.length ? ME.holdings.map(function (x) {
+    return '<div class="item" style="cursor:default"><div><b>' + esc(x.name + ' ' + x.size) + '</b><div class="muted">' + esc(x.label.split('・').slice(1).join('・')) + '</div></div><b style="font-size:20px;color:var(--blue)">× ' + x.left + '</b></div>';
+  }).join('') : '<div class="muted">目前沒有寄放的飲料</div>') + '</div>';
+  if (S.depositNote) h += '<div class="muted">' + esc(S.depositNote) + '</div>';
+  if (!window.matchMedia('(display-mode: standalone)').matches) h += '<button class="btn ghost full" id="toHome">' + logoSvg(26) + '把寄杯加到手機主畫面</button>';
+  h += '<h2>最近紀錄</h2><div>' + (ME.logs.length ? ME.logs.slice(0, 12).map(function (l) {
+    return '<div class="log"><span>' + esc(l.time.slice(5)) + '　' + esc(l.type) + '　' + esc(l.text) + '</span><b class="' + (l.cups < 0 ? 'red' : '') + '" style="' + (l.cups > 0 ? 'color:var(--blue)' : '') + '">' + (l.cups > 0 ? '+' : '') + (l.cups || '') + '</b></div>';
+  }).join('') : '<div class="muted">還沒有紀錄</div>') + '</div>' +
+    '<button class="btn ghost full" id="toSet">修改稱呼／密碼</button></div>';
+  app.innerHTML = h;
+  $('#toSet').onclick = viewSettings;
+  if ($('#saveNm')) $('#saveNm').onclick = function () {
+    var b = this; b.disabled = true;
+    api('api_setName', store(TK), $('#nm').value).then(function (me) { ME = me; keep(); toast('已儲存'); viewHome(); }).catch(fail).then(function () { b.disabled = false; });
+  };
+  $('#toPick').onclick = viewPickup;
+  $('#toBuy').onclick = viewBuy;
+  if ($('#toHome')) $('#toHome').onclick = showHomeGuide;
+}
+
+/* ---------- 修改稱呼／密碼 ---------- */
+function viewSettings() {
+  stopTimer(); VIEW = 'x'; setBar('');
+  app.innerHTML = '<div class="pad stack">' +
+    '<div class="card stack"><h2>稱呼</h2><input class="i" id="nm" maxlength="20" value="' + esc(ME.name || '') + '" placeholder="例如 王小姐">' +
+    '<button class="btn main full" id="saveNm">儲存稱呼</button></div>' +
+    '<div class="card stack"><h2>修改密碼</h2>' +
+    '<label class="f">目前的密碼<input class="i" id="op" type="password" inputmode="numeric" autocomplete="current-password"></label>' +
+    '<label class="f">新密碼（4～6 位數字）<input class="i" id="np" type="password" inputmode="numeric" autocomplete="new-password"></label>' +
+    '<label class="f">再輸入一次新密碼<input class="i" id="np2" type="password" inputmode="numeric" autocomplete="new-password"></label>' +
+    '<button class="btn main full" id="savePin">修改密碼</button>' +
+    '<div class="muted">忘記目前的密碼，請到店裡請店員幫你重設。</div></div>' +
+    '<div class="muted">手機號碼不能自己改，要換手機請到店裡找店員。</div>' +
+    '<button class="btn ghost full" id="back">返回</button></div>';
+  $('#back').onclick = viewHome;
+  $('#saveNm').onclick = function () {
+    var b = this; b.disabled = true;
+    api('api_setName', store(TK), $('#nm').value).then(function (me) { ME = me; keep(); toast('稱呼已儲存'); }).catch(fail).then(function () { b.disabled = false; });
+  };
+  $('#savePin').onclick = function () {
+    if ($('#np').value !== $('#np2').value) return toast('兩次輸入的新密碼不一樣', true);
+    var b = this; b.disabled = true;
+    api('api_changePin', store(TK), $('#op').value, $('#np').value).then(function () {
+      toast('密碼已修改'); $('#op').value = $('#np').value = $('#np2').value = '';
+    }).catch(fail).then(function () { b.disabled = false; });
+  };
+}
+
+/* ---------- 寄杯 ---------- */
+function viewBuy() {
+  stopTimer(); VIEW = 'x';
+  var h = '<div class="pad stack"><div class="between"><h2>選飲料寄杯</h2><button class="btn small ghost" id="home">返回</button></div>';
+  if (ME.lastOrder || ME.favorites.length) {
+    h += '<div class="card stack">';
+    if (ME.lastOrder) h += '<div class="between"><div><div class="muted">上次寄杯</div><b>' + esc(ME.lastOrder.map(function (i) { return i.name + '×' + i.qty; }).join('、')) + '</b></div><button class="btn small ghost" id="again">再買一次</button></div>';
+    ME.favorites.forEach(function (f, i) {
+      h += '<div class="between"><div><div class="muted">我的常喝</div><b>' + esc(f.label) + '</b></div><button class="btn small ghost" data-fav="' + i + '">＋1</button></div>';
+    });
+    h += '</div>';
+  }
+  h += '<div id="pk"></div></div>';
+  app.innerHTML = h;
+  $('#home').onclick = viewHome;
+  picker = new CupPicker($('#pk'), MENU, S, updateBuyBar);
+  if ($('#again')) $('#again').onclick = function () { picker.addMany(ME.lastOrder); toast('已加入上次的飲料'); };
+  app.querySelectorAll('[data-fav]').forEach(function (b) { b.onclick = function () { var f = ME.favorites[+b.getAttribute('data-fav')]; picker.addMany([Object.assign({}, f, { qty: 1 })]); }; });
+  updateBuyBar();
+}
+function updateBuyBar() {
+  var c = calcDeposit(picker.units(), S);
+  if (!c.cups) return setBar('<div class="muted" style="text-align:center">選好飲料後，在這裡產生 QR 給店員掃（' + S.groupSize + ' 杯一組）</div>');
+  setBar(priceBox(c, S) + (c.ok ? '<div class="note">' + esc(S.qrNote) + '</div>' : '') +
+    '<button class="btn main full" id="mk"' + (c.ok ? '' : ' disabled') + '>產生 QR code 給店員掃</button>');
+  if ($('#mk')) $('#mk').onclick = function () {
+    var b = this; b.disabled = true;
+    var items = JSON.parse(JSON.stringify(picker.cart));
+    lastReq = { kind: 'deposit', items: items };
+    api('api_createDeposit', store(TK), items).then(function (r) { viewQR('deposit', r); }).catch(fail).then(function () { b.disabled = false; });
+  };
+}
+
+/* ---------- 領杯 ---------- */
+function viewPickup() {
+  stopTimer(); VIEW = 'x';
+  var sel = {};
+  var h = '<div class="pad stack"><div class="between"><h2>我要領杯</h2><button class="btn small ghost" id="home">返回</button></div>' +
+    '<div class="muted">選這次要領的杯數，甜度冰塊照寄杯時的設定。</div><div class="list" id="hl"></div></div>';
+  app.innerHTML = h;
+  $('#home').onclick = viewHome;
+  function draw() {
+    $('#hl').innerHTML = ME.holdings.map(function (x) {
+      var n = sel[x.id] || 0;
+      return '<div class="item card' + (n ? ' hl' : '') + '" style="cursor:default"><div><b>' + esc(x.name + ' ' + x.size) + '</b><div class="muted">' + esc(x.label.split('・').slice(1).join('・')) + '・寄放 ' + x.left + ' 杯</div></div>' +
+        '<div class="step"><button data-m="' + x.id + '" aria-label="減少">−</button><span style="color:' + (n ? 'var(--blue)' : '#8A94A6') + '">' + n + '</span><button data-p="' + x.id + '" aria-label="增加">+</button></div></div>';
+    }).join('');
+    $('#hl').querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-m'); if (sel[id]) sel[id]--; draw(); }; });
+    $('#hl').querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-p'); var x = ME.holdings.filter(function (h) { return h.id === id; })[0]; if ((sel[id] || 0) < x.left) sel[id] = (sel[id] || 0) + 1; draw(); }; });
+    var n = Object.keys(sel).reduce(function (a, k) { return a + sel[k]; }, 0);
+    setBar('<button class="btn main full" id="mk"' + (n ? '' : ' disabled') + '>' + (n ? '領 ' + n + ' 杯・產生 QR code' : '先選要領的杯') + '</button>');
+    $('#mk').onclick = function () {
+      var b = this; b.disabled = true;
+      var picks = Object.keys(sel).filter(function (k) { return sel[k] > 0; }).map(function (k) { return { id: k, qty: sel[k] }; });
+      lastReq = { kind: 'pickup', picks: picks };
+      api('api_createPickup', store(TK), picks).then(function (r) { viewQR('pickup', r); }).catch(fail).then(function () { b.disabled = false; });
+    };
+  }
+  draw();
+}
+
+/* ---------- QR ---------- */
+function viewQR(kind, r) {
+  stopTimer(); VIEW = 'x';
+  var left = S.qrMinutes * 60;
+  var h = '<div class="pad stack"><div class="card stack" style="align-items:center;text-align:center">' +
+    '<h2>' + (kind === 'deposit' ? '寄 ' + r.cups + ' 杯・請給店員掃描' : '領 ' + r.cups + ' 杯・請給店員掃描') + '</h2>' +
+    (kind === 'deposit' ? '<div>到櫃台 POS 結帳 <span class="money">$' + r.amount + '</span></div>' : '') +
+    '<div class="qr" id="qr"></div>' +
+    '<div class="muted">掃不到？跟店員說這組數字</div><div class="code">' + esc(r.short) + '</div>' +
+    '<div class="muted" id="cd"></div>' +
+    (kind === 'deposit' ? '<div class="note">' + esc(S.qrNote) + '</div>' : '<div class="muted">店員確認後才會扣杯</div>') +
+    '</div><button class="btn ghost full" id="cancel">取消，回首頁</button></div>';
+  app.innerHTML = h; setBar('');
+  showQR($('#qr'), r.url);
+  $('#cancel').onclick = function () { api('api_cancelPending', store(TK), r.code).catch(function () { }); viewHome(); sync(); };
+  var tick = 0;
+  timer = setInterval(function () {
+    left--; tick++;
+    if (left <= 0) {
+      stopTimer();
+      $('#qr').innerHTML = '<div class="muted" style="padding:80px 0">QR 已過期</div>';
+      $('#cd').innerHTML = '<button class="btn blue" id="re">重新產生</button>';
+      $('#re').onclick = function () {
+        var p = lastReq.kind === 'deposit' ? api('api_createDeposit', store(TK), lastReq.items) : api('api_createPickup', store(TK), lastReq.picks);
+        p.then(function (x) { viewQR(kind, x); }).catch(fail);
+      };
+      return;
+    }
+    $('#cd').textContent = Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2) + ' 內有效';
+    if (tick % 4 === 0) api('api_pendingStatus', store(TK), r.code).then(function (s) {
+      if (s.status === '已完成') {
+        stopTimer();
+        refresh().then(function () {
+          toast(kind === 'deposit' ? '寄杯完成，目前有 ' + ME.total + ' 杯' : '領杯完成，還剩 ' + ME.total + ' 杯');
+          viewHome();
+        });
+      }
+    }).catch(function () {});
+  }, 1000);
+}
+
+boot();
 </script>
 </body>
 </html>
