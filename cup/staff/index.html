@@ -444,8 +444,14 @@ function askLast3(number) {
   setBar('');
   app.innerHTML = '<div class="pad stack"><div class="card stack"><h2>No.' + esc(number) + '</h2>' +
     '<label class="f">請客人說手機末 3 碼（防止領到別人的杯）<input class="i" id="l3" inputmode="numeric" maxlength="3"></label>' +
-    '<button class="btn blue full" id="go">確認</button><button class="btn ghost full" id="back">返回</button></div></div>';
+    '<button class="btn blue full" id="go">確認</button>' +
+    '<button class="btn line full" id="skip">不核對，直接開啟</button>' +
+    '<div class="muted">幫熟客寄杯可以不用核對；領杯如果不核對，紀錄會註明「未核對手機」和經手人。</div>' +
+    '<button class="btn ghost full" id="back">返回</button></div></div>';
   $('#back').onclick = function () { viewHome(); };
+  $('#skip').onclick = function () {
+    api('api_staffCustomer', store(DK), number, 'skip').then(function (v) { viewWalkin(v, 'skip'); }).catch(fail);
+  };
   $('#go').onclick = function () {
     var l3 = $('#l3').value.trim();
     api('api_staffCustomer', store(DK), number, l3).then(function (v) { viewWalkin(v, l3); }).catch(fail);
@@ -455,6 +461,7 @@ function viewWalkin(v, l3) {
   setBar('');
   var h = '<div class="pad stack"><div class="card between"><div><h2 style="font-size:18px">No.' + esc(v.number) + '　' + esc(v.name) + '</h2><div class="muted">' + esc(v.phone) + (v.noPhone ? '（沒留手機，請自行確認身分）' : '') + '</div></div><span class="big" style="font-size:30px">' + v.total + ' 杯</span></div>' +
     (v.note ? '<div class="note">備註：' + esc(v.note) + '</div>' : '') +
+    (l3 === 'skip' && !v.noPhone ? '<div class="card warn muted">沒有核對手機末 3 碼。幫他領杯前請確認是本人，紀錄會註明經手人。</div>' : '') +
     '<div class="row"><button class="btn blue" style="flex:1" id="pick"' + (v.total ? '' : ' disabled') + '>幫他領杯</button><button class="btn line" style="flex:1" id="dep">幫他寄杯</button></div>' +
     '<button class="btn ghost full" id="back">回店員首頁</button></div>';
   app.innerHTML = h;

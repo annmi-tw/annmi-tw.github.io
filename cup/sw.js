@@ -1,5 +1,5 @@
 // 雲端寄杯：把畫面存在手機，打開更快。不會存任何客人資料。
-const V = 'cup-2026-12-22-1';
+const V = 'cup-2026-12-22-2';
 const SHELL = ['./', 'staff/', 'qrcode.min.js', 'manifest.webmanifest', 'staff/manifest.webmanifest', 'apple-touch-icon.png', 'favicon-32.png', 'icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('cup-2') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
