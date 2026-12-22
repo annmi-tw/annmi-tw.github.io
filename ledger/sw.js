@@ -1,5 +1,5 @@
 // Annmi 記帳本：把畫面存在手機，沒網路也打得開。不會碰到帳務資料。
-const V = 'ledger-2026-12-22-4';
+const V = 'ledger-2026-12-23-1';
 const SHELL = ['./', 'chart.umd.min.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('ledger-2') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));

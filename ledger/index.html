@@ -183,6 +183,15 @@ body.busy main{opacity:.55;transition:opacity .2s}
 header{padding-top:calc(14px + env(safe-area-inset-top))}
 #connect{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;padding:calc(56px + env(safe-area-inset-top)) 24px 24px;overflow:auto}#connect.on{display:block}
 #connect .in{max-width:420px;margin:0 auto}#connect h2{font-size:22px;margin:0 0 10px}#connect p,#connect li{line-height:1.8;color:var(--sub);font-size:15px}#connect textarea{width:100%;height:90px;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:16px;margin:10px 0}
+body{--budl:color-mix(in srgb,var(--jade) 28%,var(--card2))}
+.budh{display:flex;justify-content:space-between;align-items:center;min-height:30px}.budh .amt{font-size:18px;font-variant-numeric:tabular-nums}
+.budt{position:relative;height:40px;margin:0 -2px}.budbg{position:absolute;left:14px;right:14px;top:15px;height:10px;border-radius:99px;pointer-events:none}
+.budt input{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:40px;margin:0;background:none;pointer-events:none;touch-action:pan-y}
+.budt input::-webkit-slider-runnable-track{height:40px;background:none}
+.budt input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;touch-action:none;width:28px;height:28px;margin-top:6px;border-radius:50%;background:#fff;border:3px solid var(--jade);box-shadow:0 2px 6px rgba(30,20,60,.22);cursor:grab}
+.budt input::-moz-range-thumb{pointer-events:auto;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--jade)}
+.budt input:active::-webkit-slider-thumb{transform:scale(1.12)}.budt input:focus-visible{outline:2px solid var(--jade3);border-radius:12px}
+.budf{display:flex;justify-content:space-between;align-items:center;text-align:left;min-height:28px}
 </style>
 </head>
 <body>
@@ -1028,23 +1037,75 @@ function openBudget(b) {
     }, b ? function () { api('apiSaveRow', '預算', {}, b.row, true).then(done); } : null);
   });
 }
-function renderBudget(el) {
-  el.innerHTML = '<div class="lbl">載入中…</div>';
-  capi('apiBudget', S.month, S.book).then(function (r) {
-    S.budget = r;
-    var pct = r.budget ? r.spent / r.budget : 0;
-    var bar = function (p, warn) { return '<div class="bar" style="height:8px"><i style="width:' + Math.min(p * 100, 100) + '%;background:' + (p > 1 ? 'var(--red)' : warn ? '#D9A23A' : 'var(--jade)') + '"></i></div>'; };
-    el.innerHTML = '<div class="card hero"><div class="lbl">' + r.month.replace('-', '年') + '月預算（' + (S.book === '全部' ? '全部帳本' : S.book) + '）</div>' +
-      '<div class="big" style="font-size:26px">' + money(r.budget - r.spent) + '</div><div class="lbl">還可以花</div>' +
-      '<div class="trio"><div><b>' + money(r.budget) + '</b><span class="lbl">預算</span></div><div><b>' + money(r.spent) + '</b><span class="lbl">已花</span></div><div><b>' + Math.round(r.dayPct * 100) + '%</b><span class="lbl">本月已過</span></div></div></div>' +
-      '<div class="sec"><span>各類別（點一下可修改）</span><button class="mini" onclick="openBudget()">＋ 新增預算</button></div><div class="card">' +
-      (r.list.length ? r.list.map(function (b, i) {
-        var warn = b.pct > r.dayPct + 0.1 && b.pct <= 1;
-        return '<div class="row tap" style="display:block" onclick="openBudget(S.budget.list[' + i + '])"><div style="display:flex;justify-content:space-between"><span>' + esc(b.cat) + (b.book !== '全部' ? '<span class="tag">' + esc(b.book) + '</span>' : '') + '</span><span>' + money(b.spent) + ' / ' + money(b.budget) + '</span></div>' + bar(b.pct, warn) +
-          '<div class="lbl" style="text-align:left;margin-top:4px">' + (b.left >= 0 ? '還剩 ' + money(b.left) + (warn ? '・花得比較快，注意一下' : '') : '<span class="neg">超支 ' + money(-b.left) + '</span>') + '</div></div>';
-      }).join('') : '<div class="lbl">還沒有設預算。點「＋ 新增預算」，例如：飲食每月 8,000</div>') + '</div>' +
-      '<div class="lbl">沒編預算的支出：' + money(r.other) + '　本月總支出：' + money(r.totalSpent) + '</div>';
+/* 預算滑桿：拉圓點就能改。放手後自動存；沒存成功會退回原本的數字 */
+var BUD = { key: '', drag: false, t: {}, chain: Promise.resolve(), n: 0 };
+function budStep(v) { return v < 20000 ? 100 : v < 100000 ? 500 : 1000; }
+function budMax(b) { var x = Math.max(b.budget ? b.budget * 3 : b.spent, 3000), u = x <= 10000 ? 1000 : x <= 100000 ? 5000 : 50000; return Math.ceil(x / u) * u; } // 刻度跟著預算走，花超過的部分不撐大刻度，才拉得準
+function budRow(b, i) {
+  return '<div class="row bud" id="bud' + i + '" style="display:block"><div class="tap budh" onclick="openBudget(S.budget.list[' + i + '])"><span>' + esc(b.cat) + (b.book !== '全部' ? '<span class="tag">' + esc(b.book) + '</span>' : '') + '</span><b class="amt"></b></div>' +
+    '<div class="budt"><div class="budbg"></div><input type="range" min="0" max="' + budMax(b) + '" step="1" value="' + b.budget + '" aria-label="' + esc(b.cat) + '每月預算" oninput="budMove(' + i + ',this)" onchange="budDrop(' + i + ')"></div>' +
+    '<div class="lbl budf"><span class="st"></span><span class="mx"></span></div></div>';
+}
+function budDraw(i) {
+  var b = S.budget.list[i], el = $('bud' + i); if (!el) return;
+  var r = el.querySelector('input'), mx = Number(r.max), sp = Math.min(b.spent / mx, 1) * 100, bp = Math.min(b.budget / mx, 1) * 100, over = b.spent > b.budget;
+  var warn = !over && b.budget && b.spent / b.budget > S.budget.dayPct + 0.1, c = over ? 'var(--red)' : warn ? '#D9A23A' : 'var(--jade)';
+  el.querySelector('.budbg').style.background = 'linear-gradient(90deg,' + c + ' ' + sp + '%,' + (bp > sp ? 'var(--budl) ' + sp + '%,var(--budl) ' + bp + '%,' : '') + 'var(--card2) ' + Math.max(sp, bp) + '%)';
+  el.querySelector('.amt').textContent = money(b.budget);
+  r.setAttribute('aria-valuetext', '預算 ' + money(b.budget) + '，已花 ' + money(b.spent));
+  el.querySelector('.st').innerHTML = '已花 ' + money(b.spent) + '・' + (over ? '<span class="neg">超支 ' + money(b.spent - b.budget) + '</span>' : '還剩 ' + money(b.budget - b.spent) + (warn ? '・花得比較快' : ''));
+  el.querySelector('.mx').innerHTML = b.saved != null && b.saved !== b.budget ? '儲存中…' : b.old != null && b.old !== b.budget ? '<button class="mini" onclick="budUndo(' + i + ')">改回 ' + money(b.old) + '</button>' : '';
+}
+function budSum() {
+  var r = S.budget; r.budget = r.list.reduce(function (s, x) { return s + x.budget; }, 0);
+  if ($('budLeft')) { $('budLeft').textContent = money(r.budget - r.spent); $('budAll').textContent = money(r.budget); }
+}
+function budSet(i, v) { var b = S.budget.list[i]; if (b.saved == null) b.saved = b.budget; if (b.old == null) b.old = b.budget; b.budget = v; b.left = v - b.spent; b.pct = v ? b.spent / v : 0; }
+function budMove(i, r) {
+  var v = Number(r.value), st = budStep(v); clearTimeout(BUD.t[i]); BUD.t[i] = null; BUD.drag = true;
+  budSet(i, Math.min(Math.round(v / st) * st, Number(r.max))); budDraw(i); budSum();
+}
+function budDrop(i) {
+  var b = S.budget.list[i], r = $('bud' + i).querySelector('input'); BUD.drag = false;
+  if (b.budget >= Number(r.max)) r.max = budMax(b); // 拉到底：放手後範圍自動變大，可以再往上拉
+  r.value = b.budget; budDraw(i); clearTimeout(BUD.t[i]); BUD.t[i] = setTimeout(function () { budSave(i); }, 700);
+}
+function budUndo(i) { var b = S.budget.list[i]; budSet(i, b.old); b.old = null; var r = $('bud' + i).querySelector('input'); r.max = Math.max(Number(r.max), b.budget); r.value = b.budget; budSum(); budDraw(i); budSave(i); }
+function budSave(i) {
+  clearTimeout(BUD.t[i]); BUD.t[i] = null;
+  var R = S.budget, b = R.list[i], v = b.budget, key = VK, k = ck('apiBudget', [R.month, BUD.book]); if (b.saved == null || b.saved === v) { budDraw(i); return; }
+  BUD.n++;
+  var send = function () { return rpc('apiSaveRow', ['預算', { '帳本': b.book, '類別': b.cat, '每月預算': v }, b.row, false]); };
+  BUD.chain = BUD.chain.then(function () {
+    return send().catch(function (e) { if (!e.net || navigator.onLine === false) throw e; return new Promise(function (ok) { setTimeout(ok, 1500); }).then(send); })
+      .then(function (r) { if (r && r.ok === false) throw new Error(r.msg); b.saved = v; cacheClear(); if (key === VK && VK) { if (VAULT.cache[k]) VAULT.cache[k].r = JSON.parse(JSON.stringify(R)); saveVault(); } })
+      .catch(function (e) {
+        if (key !== VK) return;
+        if (b.budget === v) { b.budget = b.saved; b.old = null; b.left = b.budget - b.spent; b.pct = b.budget ? b.spent / b.budget : 0; }
+        toast(e.net ? '沒有連上網路，「' + b.cat + '」的預算沒有改到，請連上後再試' : '沒有存成功：' + e.message);
+      });
+  }).then(function () {
+    BUD.n--; if (key !== VK || S.budget !== R) return;
+    if (!BUD.drag) { var el = $('bud' + i); if (el) el.querySelector('input').value = b.budget; budSum(); } budDraw(i);
   });
+}
+function budFlush() { Object.keys(BUD.t).forEach(function (i) { if (BUD.t[i]) budSave(i); }); }
+document.addEventListener('visibilitychange', function () { if (document.hidden && VK) { BUD.drag = false; budFlush(); } });
+function renderBudget(el) {
+  var key = S.month + '|' + S.book;
+  if (BUD.key === key && $('bud0') && (BUD.drag || BUD.n || Object.keys(BUD.t).some(function (i) { return BUD.t[i]; }))) return; // 正在拉或正在存：先不要重畫
+  budFlush(); BUD.key = key; el.innerHTML = '<div class="lbl">載入中…</div>';
+  capi('apiBudget', S.month, S.book).then(function (r) {
+    if (BUD.key !== key || S.more !== 'budget') return;
+    r = JSON.parse(JSON.stringify(r)); r.list.forEach(function (b) { b.saved = b.old = null; }); S.budget = r; BUD.book = S.book;
+    el.innerHTML = '<div class="card hero"><div class="lbl">' + r.month.replace('-', '年') + '月預算（' + (S.book === '全部' ? '全部帳本' : S.book) + '）</div>' +
+      '<div class="big" style="font-size:26px" id="budLeft">' + money(r.budget - r.spent) + '</div><div class="lbl">還可以花</div>' +
+      '<div class="trio"><div><b id="budAll">' + money(r.budget) + '</b><span class="lbl">預算</span></div><div><b>' + money(r.spent) + '</b><span class="lbl">已花</span></div><div><b>' + Math.round(r.dayPct * 100) + '%</b><span class="lbl">本月已過</span></div></div></div>' +
+      '<div class="sec"><span>左右拉圓點調整</span><button class="mini" onclick="openBudget()">＋ 新增預算</button></div><div class="card">' +
+      (r.list.length ? r.list.map(budRow).join('') : '<div class="lbl">還沒有設預算。點「＋ 新增預算」，例如：飲食每月 8,000</div>') + '</div>' +
+      '<div class="lbl">' + (r.list.length ? '點類別名稱可以輸入精確金額、改備註或刪除<br>' : '') + '沒編預算的支出：' + money(r.other) + '　本月總支出：' + money(r.totalSpent) + '</div>';
+    r.list.forEach(function (b, i) { budDraw(i); });
+  }, function (e) { if (BUD.key === key) el.innerHTML = '<div class="lbl">' + esc(e.message) + '</div>'; });
 }
 
 function renderCalendar(list) {
