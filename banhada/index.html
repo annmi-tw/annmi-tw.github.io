@@ -202,7 +202,7 @@ const MIR=pf=>s=>{const p=pf(s);let m=-1e9;for(const q of p)if(q[0]>m)m=q[0];ret
 const PN=120,GC=(function(){const pk=0.45,arr=[];for(let i=0;i<=PN;i++){const u=i/PN,v=u<pk?(pk-u)/pk:(u-pk)/(1-pk);arr.push(Math.pow(Math.max(0,1-v*v),0.38));}return arr;})();
 function rrect(x0,z0,x1,z1,r){const s=new THREE.Shape();s.moveTo(x0+r,z0);s.lineTo(x1-r,z0);s.quadraticCurveTo(x1,z0,x1,z0+r);s.lineTo(x1,z1-r);s.quadraticCurveTo(x1,z1,x1-r,z1);s.lineTo(x0+r,z1);s.quadraticCurveTo(x0,z1,x0,z1-r);s.lineTo(x0,z0+r);s.quadraticCurveTo(x0,z0,x0+r,z0);return s;}
 function makeRod(k){const [fw,fh,fl]=SIZES[k],L=46*fl,A=0.3*fl,g=new THREE.Group();
- const W=s=>lerp(7.1,10.1,T(s))*fw,WMAX=W(1),HH=5.0*fh,Y=s=>A*(1-s*s);
+ const W=s=>lerp(5.7,8.1,T(s))*fw,WMAX=W(1),HH=4.0*fh,Y=s=>A*(1-s*s);
  const prof=s=>{const w=W(s),ub=0.02*w,pts=[];for(let i=0;i<=PN;i++){pts.push([i/PN*w,GC[i]*HH]);}for(let i=PN-1;i>=1;i--){const u=i/PN;pts.push([u*w,ub*Math.sin(Math.PI*u)]);}return pts;};
  const ef=s=>{const a=Math.abs(s),r0=s<0?0.95:0.985;return a>r0?Math.sqrt(Math.max(0,1-Math.pow((a-r0)/(1-r0),2))):1;};
  g.add(new THREE.Mesh(sweep(140,MIR(prof),(s,x,y,f)=>{const w=W(s),cx=w*0.45,cy=HH*0.35;return [s*L/2,cy+(y-cy)*f+Y(s),WMAX-w+cx+(x-cx)*f];},ef),mat));
