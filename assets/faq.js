@@ -35,8 +35,8 @@
     { name: 'AI 工作流、美業預約、選物店', qs: [
       { q: 'AI 工作流教學怎麼買、怎麼看？', a: 'NT$590，買一次一直看得到，之後新增的篇章也看得到。用綠界付款，結帳時填你登入 Notion 的 email，付款後我會分享給你，你會收到 Notion 的邀請信。',
         links: [['AI 工作流介紹', '/ai-workflow/']] },
-      { q: '睫毛、皮膚管理怎麼預約？', a: '加 LINE 官方帳號 @514hroag，裡面可以進預約系統選時段。',
-        links: [['加 LINE 預約', LINE]] },
+      { q: '睫毛、皮膚管理怎麼預約？', a: '直接到線上預約系統選時段，一次可以約好幾個。有問題再加 LINE 官方帳號 @514hroag 問我。',
+        links: [['線上預約', '/book/'], ['加 LINE 問我', LINE]] },
       { q: '線上選物店賣什麼？', a: 'BANHADA 睫毛產品、19naaaail 穿戴甲、美甲材料用品和 3D 列印小物。',
         links: [['去逛逛', 'https://banhada-tw.gogoshopapp.com']] }
     ]}

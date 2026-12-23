@@ -24,7 +24,8 @@
 
 ## 美業預約
 
-- [IMMII aesthetic 美業預約（LINE 官方帳號 @514hroag）](https://lin.ee/LNFG0MX)：睫毛管理、皮膚管理的預約，加 LINE 官方帳號後可進預約系統選時段。系統、課程和合作的問題也從這個帳號詢問。
+- [IMMII STUDIO 線上預約](https://annmi-tw.github.io/book/)：睫毛、美甲、皮膚管理和淨毛，線上直接選時段，一次可以約好幾個。
+- [LINE 官方帳號 @514hroag](https://lin.ee/LNFG0MX)：預約相關問題可以在這裡問。系統、課程和合作的問題也從這個帳號詢問。
 
 ## BANHADA 台灣
 
