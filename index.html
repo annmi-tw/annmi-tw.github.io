@@ -103,20 +103,23 @@ img{display:block;max-width:100%}
 /* 首頁頂部：一打開先看到宇宙；電腦滑過才出現選單，手機收成三條線 */
 .top{position:fixed;top:0;left:0;right:0;z-index:40;height:60px}
 .top .hd{position:static}
-.top .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Instrument Sans','ZevHeiTC-N Web',system-ui,sans-serif;font-size:20px;font-weight:600;letter-spacing:-.03em;color:#fff;mix-blend-mode:difference;pointer-events:none;transition:opacity .25s}
+.top .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Instrument Sans','ZevHeiTC-N Web',system-ui,sans-serif;font-size:20px;font-weight:600;letter-spacing:-.03em;color:#fff;pointer-events:none;transition:opacity .25s,color .25s}
 .top .hint i{position:absolute;right:max(20px,calc((100vw - 1240px)/2 + 20px));display:flex;flex-direction:column;gap:5px;width:22px}
 .top .hint i::before,.top .hint i::after,.top .hint i span{content:"";display:block;height:1.5px;background:currentColor}
 .top .bar{position:absolute;top:0;left:0;right:0;transform:translateY(-100%);opacity:0;transition:transform .3s ease,opacity .25s;box-shadow:0 6px 24px rgba(0,0,0,.08)}
 .top:hover .bar,.top:focus-within .bar{transform:none;opacity:1}
 .top:hover .hint,.top:focus-within .hint{opacity:0}
 .mb{display:none}
+.top{transition:background .25s}
+.top.lt{background:rgba(255,255,255,.94);border-bottom:1px solid var(--kl)}
+.top.lt .hint,.top.lt .mb{color:var(--k)}
 .sky .w{padding-top:72px}
 @media (max-width:899px),(hover:none){
  .top{height:56px}
  .top .bar{display:none}
  .top .hint{justify-content:flex-start;padding-left:20px;font-size:19px}
  .top .hint i{display:none}
- .mb{display:flex;position:absolute;top:0;right:6px;width:48px;height:56px;align-items:center;justify-content:center;background:none;border:0;padding:0;color:#fff;mix-blend-mode:difference;cursor:pointer}
+ .mb{display:flex;position:absolute;top:0;right:6px;width:48px;height:56px;align-items:center;justify-content:center;background:none;border:0;padding:0;color:#fff;cursor:pointer}
  .mb span{display:flex;flex-direction:column;gap:5px;width:22px}
  .mb span::before,.mb span::after,.mb span i{content:"";display:block;height:1.5px;background:currentColor}
  .sky .w{padding-top:56px}
@@ -341,7 +344,8 @@ function op(){m.hidden=false;b.setAttribute('aria-expanded','true');document.bod
 function cl(){m.hidden=true;b.setAttribute('aria-expanded','false');document.body.style.overflow='';b.focus()}
 b.addEventListener('click',op);x.addEventListener('click',cl);
 m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.hidden=true;b.setAttribute('aria-expanded','false');document.body.style.overflow=''})});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)cl()});})();
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)cl()});
+var t=document.getElementById('top'),sk=document.getElementById('sky');if(sk&&'IntersectionObserver' in window){new IntersectionObserver(function(es){t.classList.toggle('lt',!es[0].isIntersecting)},{rootMargin:'-60px 0px 0px 0px'}).observe(sk)}})();
 </script>
 </body>
 </html>
