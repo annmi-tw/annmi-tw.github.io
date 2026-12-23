@@ -438,7 +438,7 @@ function viewHome() {
   }).join('') : '<div class="muted">目前沒有寄放的飲料</div>') + '</div>';
   if (S.depositNote) h += '<div class="muted">' + esc(S.depositNote) + '</div>';
   if (!window.matchMedia('(display-mode: standalone)').matches) h += '<button class="btn ghost full" id="toHome">' + logoSvg(26) + '把寄杯加到手機主畫面</button>';
-  h += '<h2>最近紀錄</h2><div>' + (ME.logs.length ? ME.logs.slice(0, 12).map(function (l) {
+  h += '<h2>最近紀錄' + (ME.updated ? '<span class="muted" style="font-size:13px;font-weight:400;margin-left:8px">最近更新 ' + esc(ME.updated) + '</span>' : '') + '</h2><div>' + (ME.logs.length ? ME.logs.slice(0, 12).map(function (l) {
     return '<div class="log"><span>' + esc(l.time.slice(5)) + '　' + esc(l.type) + '　' + esc(l.text) + '</span><b class="' + (l.cups < 0 ? 'red' : '') + '" style="' + (l.cups > 0 ? 'color:var(--blue)' : '') + '">' + (l.cups > 0 ? '+' : '') + (l.cups || '') + '</b></div>';
   }).join('') : '<div class="muted">還沒有紀錄</div>') + '</div>' +
     '<button class="btn ghost full" id="toSet">修改稱呼／密碼</button></div>';

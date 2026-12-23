@@ -410,7 +410,7 @@ function viewPending(p) {
   var c = p.customer || {};
   var isDep = p.type === '寄杯';
   var h = '<div class="pad stack">' +
-    '<div class="card between"><div><h2 style="font-size:18px">No.' + esc(c.number) + '　' + esc(c.name) + '</h2><div class="muted">' + esc(c.phone) + '・目前寄放 ' + c.total + ' 杯</div></div>' +
+    '<div class="card between"><div><h2 style="font-size:18px">No.' + esc(c.number) + '　' + esc(c.name) + '</h2><div class="muted">' + esc(c.phone) + '・目前寄放 ' + c.total + ' 杯' + (c.updated ? '<br>最近更新：' + esc(c.updated) : '') + '</div></div>' +
     '<span class="tag ' + (p.status === '待確認' ? 'y' : p.status === '已完成' ? 'g' : 'r') + '">' + esc(p.type) + '・' + esc(p.status) + '</span></div>';
   if (isDep) {
     h += '<div class="card stack">' + p.items.map(function (it) { return '<div class="between"><span>' + esc(it.label) + '</span><b>× ' + it.qty + '</b></div>'; }).join('') +
@@ -459,7 +459,7 @@ function askLast3(number) {
 }
 function viewWalkin(v, l3) {
   setBar('');
-  var h = '<div class="pad stack"><div class="card between"><div><h2 style="font-size:18px">No.' + esc(v.number) + '　' + esc(v.name) + '</h2><div class="muted">' + esc(v.phone) + (v.noPhone ? '（沒留手機，請自行確認身分）' : '') + '</div></div><span class="big" style="font-size:30px">' + v.total + ' 杯</span></div>' +
+  var h = '<div class="pad stack"><div class="card between"><div><h2 style="font-size:18px">No.' + esc(v.number) + '　' + esc(v.name) + '</h2><div class="muted">' + esc(v.phone) + (v.noPhone ? '（沒留手機，請自行確認身分）' : '') + (v.updated ? '<br>最近更新：' + esc(v.updated) : '') + '</div></div><span class="big" style="font-size:30px">' + v.total + ' 杯</span></div>' +
     (v.note ? '<div class="note">備註：' + esc(v.note) + '</div>' : '') +
     (l3 === 'skip' && !v.noPhone ? '<div class="card warn muted">沒有核對手機末 3 碼。幫他領杯前請確認是本人，紀錄會註明經手人。</div>' : '') +
     '<div class="row"><button class="btn blue" style="flex:1" id="pick"' + (v.total ? '' : ' disabled') + '>幫他領杯</button><button class="btn line" style="flex:1" id="dep">幫他寄杯</button></div>' +
