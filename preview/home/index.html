@@ -221,8 +221,8 @@ img{display:block;max-width:100%}
     var b=sky.getBoundingClientRect(),p=pole.getBoundingClientRect(),W=b.width,H=b.height,cx=p.left+p.width/2-b.left,cy=p.top+p.height/2-b.top;
     cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);seed=11;
     /* 塵帶 */
-    var R=Math.max(W,H)*.62,n=Math.round(W*H/90);
-    for(var i=0;i<n;i++){var t=-2.5+rnd()*2.9,o=(rnd()+rnd()+rnd()-1.5)*R*.16,rr=R+o,x=cx+Math.cos(t)*rr,y=cy+Math.sin(t)*rr;if(x<0||y<0||x>W||y>H)continue;var al=(.06+rnd()*.22)*(1-Math.abs(o)/(R*.3));if(al<=0)continue;ctx.fillStyle='rgba(225,228,236,'+al.toFixed(3)+')';var z=.4+rnd()*.9;ctx.fillRect(x,y,z,z)}
+    var R=document.getElementById('orb').getBoundingClientRect().width*.44,n=Math.round(R*R*1.1);
+    for(var i=0;i<n;i++){var t=-1.35+rnd()*3.3,o=(rnd()+rnd()+rnd()-1.5)*R*.2*(0.6+0.8*Math.sin((t+1.35)/3.3*Math.PI)),rr=R+o,x=cx+Math.cos(t)*rr,y=cy+Math.sin(t)*rr;if(x<0||y<0||x>W||y>H)continue;var al=(.05+rnd()*.2)*(1-Math.abs(o)/(R*.32))*Math.sin((t+1.35)/3.3*Math.PI);if(al<=0)continue;ctx.fillStyle='rgba(225,228,236,'+al.toFixed(3)+')';var z=.4+rnd()*.9;ctx.fillRect(x,y,z,z)}
     /* 星星 */
     var m=Math.round(W*H/950);
     for(i=0;i<m;i++){var x2=rnd()*W,y2=rnd()*H,k=rnd(),c=k<.68?'255,255,255':k<.84?'170,200,255':'255,190,130',sz=Math.pow(rnd(),4.5)*2.1+.45,a2=.3+rnd()*.65;
