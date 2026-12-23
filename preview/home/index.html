@@ -65,7 +65,7 @@ img{display:block;max-width:100%}
 /* 圖文並排 */
 .split{display:grid;grid-template-columns:minmax(0,1fr);background:var(--ks);margin-top:clamp(56px,7vw,96px)}
 @media(min-width:800px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.split .ph{position:relative;aspect-ratio:16/10;overflow:hidden}.split .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split .ph{position:relative;aspect-ratio:16/10;overflow:hidden}.split .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 50%}
 @media(min-width:800px){.split .ph{aspect-ratio:auto;min-height:460px}}
 .split .bx{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:36px 16px 40px}
 @media(min-width:800px){.split .bx{padding:48px clamp(36px,5vw,80px)}}
