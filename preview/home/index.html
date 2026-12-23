@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annmi｜店務系統、美容與品牌</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Annmi 老師：飲料店負責人、IMMII aesthetic 美容工作室負責人、BANHADA 台灣總代理，也自己開發雲端店長、雲端會計和雲端記帳本。線上選物店有 BANHADA 睫毛產品、19naaaail 穿戴甲、美甲材料用品和 3D 列印小物。">
+<link rel="icon" href="../../assets/site-icon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chiron-fonts/zev-hei-tc-webfont@0.0.8/css/zevheitc_n.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5.3.1/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5.3.1/latin-500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5.3.1/latin-600.css">
+<link rel="stylesheet" href="../new.css">
+<style>
+h1,h2,h3,p,ul{margin:0;font-weight:400}
+img{display:block;max-width:100%}
+/* 星軌主視覺 */
+.sky{position:relative;overflow:hidden;background:#07080b;color:#fff}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sky .w{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:center;padding-block:28px 52px}
+@media(min-width:900px){.sky .w{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:40px;min-height:min(84svh,760px);padding-block:56px}.sky .tx{order:-1}}
+.sky .ey{font-size:14px;color:#a8a8a8;font-weight:500}
+.sky .big{display:block;font-size:clamp(52px,9vw,112px);line-height:.94;margin-top:12px}
+.sky h1{font-size:clamp(20px,2.4vw,26px);line-height:1.45;font-weight:500;margin-top:22px;letter-spacing:.01em}
+.sky .ld{color:#bdbdbd;margin-top:12px;max-width:34em;font-size:15px}
+.sky .ct{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.net{width:100%;height:auto;max-width:600px;justify-self:center;overflow:visible}
+.net line{stroke:rgba(255,255,255,.22);stroke-width:1}
+.net .hot{stroke:rgba(255,255,255,.9);stroke-width:1.3}
+.net .nd{fill:#0c0d11;stroke:rgba(255,255,255,.6);stroke-width:1}
+.net text{font-family:'Instrument Sans','ZevHeiTC-N Web',sans-serif;font-weight:500;fill:#fff;font-size:15px}
+.net .s{font-weight:400;fill:#9b9b9b;font-size:12px}
+.net .c{fill:#111;font-weight:600;font-size:20px;letter-spacing:-.02em}
+/* 區塊標題 */
+.sec{padding-block:clamp(48px,7vw,88px) 0}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.sh .en{display:block;font-size:clamp(38px,6vw,64px);line-height:1}
+.sh h2{font-size:15px;color:var(--km);margin-top:8px;font-weight:400}
+/* 圖卡 */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 2px;margin-inline:-16px}
+@media(min-width:800px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 10px;margin-inline:0}}
+.it>a{display:block;color:inherit;text-decoration:none}
+.tl{position:relative;display:block;aspect-ratio:3/4.1;overflow:hidden;background:var(--ks)}
+.tl>img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.it>a:hover .tl>img{transform:scale(1.03)}
+@media(prefers-reduced-motion:reduce){.tl>img{transition:none}.it>a:hover .tl>img{transform:none}}
+.mk>img{position:absolute;width:62%;height:auto;aspect-ratio:1;object-fit:contain;left:19%;top:44%;transform:translateY(-50%)}
+.mk.a{background:#111}.mk.a>img{width:96%;left:30%;top:58%}
+.mk.b{background:#d8d8d8}.mk.b>img{width:80%;left:-24%;top:40%}
+.mk.c{background:#f4f4f4}.mk.c>img{width:52%;left:24%}
+.mk.d{background:#07080b}
+.tl .t{position:absolute;inset:auto 0 0;padding:70px 16px 16px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.62))}
+.tl .t .en{display:block;font-size:clamp(23px,3.2vw,32px);line-height:1.05}
+.tl .t b{display:block;font-weight:400;font-size:14px;margin-top:6px}
+.tg{position:absolute;top:10px;left:10px;background:#fff;color:var(--k);font-size:12px;line-height:1.6;padding:2px 9px}
+.tg.r{background:var(--k);color:#fff}
+.ds{font-size:14px;color:var(--km);margin-top:12px;padding-inline:16px;line-height:1.65}
+.mo{display:block;font-size:14px;font-weight:500;color:var(--k);margin-top:6px;padding-inline:16px;text-decoration:underline;text-underline-offset:5px}
+@media(min-width:800px){.ds,.mo{padding-inline:0}}
+/* 圖文並排 */
+.split{display:grid;grid-template-columns:minmax(0,1fr);background:var(--ks);margin-top:clamp(56px,7vw,96px)}
+@media(min-width:800px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.split .ph{aspect-ratio:16/10;overflow:hidden}.split .ph img{width:100%;height:100%;object-fit:cover}
+@media(min-width:800px){.split .ph{aspect-ratio:auto;min-height:460px}}
+.split .bx{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:36px 16px 40px}
+@media(min-width:800px){.split .bx{padding:48px clamp(36px,5vw,80px)}}
+.split .en{font-size:clamp(38px,5vw,60px);line-height:1}
+.split p{color:var(--k);max-width:30em}.split .k{align-self:flex-start;margin-top:8px;min-width:220px}
+/* 問答 */
+.ql{list-style:none;padding:0;border-top:1px solid var(--k)}
+.ql a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--kl);color:var(--k);text-decoration:none;font-weight:500}
+.ql a:hover span{text-decoration:underline;text-underline-offset:5px}.ql a::after{content:"→";flex:none;color:var(--km)}
+.al{display:inline-block;margin-top:14px;font-weight:500;color:var(--k);text-underline-offset:5px}
+/* 關於 */
+.ab{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+@media(min-width:900px){.ab{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:60px}}
+.ab h2.en{font-size:clamp(38px,6vw,64px);line-height:1}
+.ab .h{font-size:clamp(20px,2.4vw,26px);line-height:1.45;font-weight:500;margin-top:16px}
+.ab .lead{font-size:16px}
+.rl{border-top:1px solid var(--k);margin-top:22px}
+.rl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:1px solid var(--kl)}
+.rl b{font-weight:500}.rl span{color:var(--km)}
+/* 聯絡 */
+.cta{background:var(--k);color:#fff;margin-top:clamp(56px,7vw,96px)}
+.cta .w{padding-block:clamp(48px,6vw,80px);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.cta .en{font-size:clamp(44px,7vw,84px);line-height:1}
+.cta p{color:#cfcfcf}.cta .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.cta small{color:#9b9b9b;font-size:13px}
+</style>
+</head>
+<body class="ns">
+<a class="an" href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">美業預約、系統和課程的問題，都可以加 LINE 官方帳號 @514hroag</a>
+<header class="hd"><div class="w"><a class="lg" href="../../">Annmi</a><a class="rt" href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">預約</a></div></header>
+<nav class="nv" aria-label="主選單"><div class="w"><a href="../../cloud-manager/">雲端店長</a><a href="../../cloud-accounting/">雲端會計</a><a href="../../cloud-books/">雲端記帳本</a><a href="../../ai-workflow/">AI 工作流</a><a href="../../immii-courses/">IMMII 課程</a><a href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">美業預約</a><a href="../../about/">Annmi 經歷</a><a href="https://banhada-tw.gogoshopapp.com" target="_blank" rel="noopener">線上選物店</a></div></nav>
+
+<section class="sky" id="sky">
+  <canvas id="trail" aria-hidden="true"></canvas>
+  <div class="w">
+    <svg class="net" id="net" viewBox="0 0 560 420" role="img" aria-label="Annmi 在中間，連到飲料店、IMMII 美容工作室、19naaaail 美甲、BANHADA 睫毛品牌、雲端店長和雲端記帳本，各項之間也互相連線">
+      <defs><radialGradient id="gl"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="280" cy="210" r="120" fill="url(#gl)"/>
+      <g>
+        <line x1="280" y1="210" x2="110" y2="80"/><line x1="280" y1="210" x2="450" y2="80"/><line x1="280" y1="210" x2="70" y2="230"/><line x1="280" y1="210" x2="490" y2="230"/><line x1="280" y1="210" x2="150" y2="360"/><line x1="280" y1="210" x2="410" y2="360"/>
+        <line class="hot" x1="110" y1="80" x2="150" y2="360"/><line class="hot" x1="450" y1="80" x2="490" y2="230"/><line x1="70" y1="230" x2="410" y2="360"/><line x1="110" y1="80" x2="450" y2="80"/><line class="hot" x1="150" y1="360" x2="410" y2="360"/>
+      </g>
+      <circle id="pole" cx="280" cy="210" r="54" fill="#fff"/><text class="c" x="280" y="217" text-anchor="middle">Annmi</text>
+      <circle class="nd" cx="110" cy="80" r="34"/><text x="110" y="85" text-anchor="middle">飲料店</text><text class="s" x="110" y="132" text-anchor="middle">開店近 16 年</text>
+      <circle class="nd" cx="450" cy="80" r="34"/><text x="450" y="85" text-anchor="middle">BANHADA</text><text class="s" x="450" y="132" text-anchor="middle">睫毛品牌代理</text>
+      <circle class="nd" cx="70" cy="230" r="34"/><text x="70" y="235" text-anchor="middle">IMMII</text><text class="s" x="70" y="282" text-anchor="middle">美容工作室</text>
+      <circle class="nd" cx="490" cy="230" r="34"/><text x="490" y="235" text-anchor="middle">美甲</text><text class="s" x="490" y="282" text-anchor="middle">19naaaail</text>
+      <circle class="nd" cx="150" cy="360" r="34"/><text x="150" y="365" text-anchor="middle">雲端店長</text>
+      <circle class="nd" cx="410" cy="360" r="34"/><text x="410" y="365" text-anchor="middle">記帳本</text>
+    </svg>
+    <div class="tx">
+      <p class="ey">Annmi 老師</p>
+      <span class="big en" aria-hidden="true">All connected.</span>
+      <h1>從一個點出發，<br>把相關的事連成一套。</h1>
+      <p class="ld">開飲料店、做美容工作室、代理韓國睫毛品牌，再把店裡每天真的在用的流程，做成店家自己就能裝的雲端系統。這裡整理了我做的工具、課程和品牌。</p>
+      <div class="ct"><a class="k wh" href="#menu">看全部項目</a><a class="k wo" href="../../about/">認識 Annmi</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="menu"><div class="w">
+  <div class="sh"><div><span class="en">Beauty</span><h2>美業預約、選物和課程</h2></div></div>
+  <div class="tiles">
+    <div class="it"><a href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener"><span class="tl"><img src="../../book/img/lemon1.jpg" alt="" loading="lazy"><span class="tg r">LINE</span><span class="t"><span class="en">Book</span><b>美業預約</b></span></span><p class="ds">睫毛管理、皮膚管理想預約，加 LINE 官方帳號就能直接進預約系統選時段。會開新分頁。</p></a></div>
+    <div class="it"><a href="https://banhada-tw.gogoshopapp.com" target="_blank" rel="noopener"><span class="tl"><img src="../../book/img/press.jpg" alt="" loading="lazy"><span class="t"><span class="en">Shop</span><b>線上選物店</b></span></span><p class="ds">BANHADA 睫毛產品、19naaaail 穿戴甲、美甲材料用品和 3D 列印小物，都在這裡買。會開新分頁。</p></a></div>
+    <div class="it"><a href="../../banhada/" target="_blank" rel="noopener"><span class="tl mk a"><img src="../../book/img/heart.png" alt=""><span class="t"><span class="en">BANHADA</span><b>韓國睫毛品牌台灣總代理</b></span></span><p class="ds">專業墊片 3D 圖鑑：每款墊片都能旋轉、切換尺寸比較，還有 3D 眼睛模擬器。中英雙語。會開新分頁。</p></a></div>
+    <div class="it"><a href="../../immii-courses/"><span class="tl"><img src="../../book/img/henna1.jpg" alt="" loading="lazy"><span class="tg">準備中</span><span class="t"><span class="en">Courses</span><b>IMMII 課程</b></span></span><p class="ds">IMMII aesthetic 的課程線上介紹，內容整理中。</p></a></div>
+  </div>
+
+  <div class="sh" style="margin-top:clamp(56px,7vw,96px)"><div><span class="en">Systems</span><h2>給小店和接案者的雲端系統，買斷不收月費</h2></div></div>
+  <div class="tiles">
+    <div class="it"><a href="../../cloud-manager/"><span class="tl mk b"><img src="../../book/img/cube.png" alt=""><span class="tg r">7 天免費試用</span><span class="t"><span class="en">Cloud Manager</span><b>雲端店長</b></span></span><p class="ds">員工排休排班系統。手機畫假、抽籤排順序、一鍵排班，特休和出勤自動算。</p></a></div>
+    <div class="it"><a href="../../cloud-accounting/"><span class="tl mk a"><img src="../../book/img/ball.png" alt=""><span class="t"><span class="en">Accounting</span><b>雲端會計</b></span></span><p class="ds">給雲端店長老闆的會計分頁：損益、資產負債、營業稅試算、報稅日曆和庫存盤點。</p></a></div>
+    <div class="it"><a href="../../cloud-books/"><span class="tl mk c"><img src="../../book/img/star.png" alt=""><span class="t"><span class="en">Books</span><b>雲端記帳本</b></span></span><p class="ds">給接案者、工作室和一人公司。私人帳、工作帳分開記，稅幫你先算好。</p></a></div>
+    <div class="it"><a href="../../calendar/"><span class="tl mk d"><img src="../img/calendar-tile.jpg" alt="" loading="lazy"><span class="tg">免費</span><span class="t"><span class="en">Calendar</span><b>空檔月曆產生器</b></span></span><p class="ds">做預約制的都能用。點一點日期，限動、貼文的預約時段圖就排好了，也能複製成文字。</p></a></div>
+  </div>
+</div></section>
+
+<section class="split">
+  <div class="ph"><img src="../../ai-workflow/cover.jpg" alt="手把手打造 AI 工作流的封面" loading="lazy"></div>
+  <div class="bx"><span class="en">Build your own system</span><p>手把手 AI 工作流：我如何用 AI 打造自己需要的工作系統。16 篇圖文教學，從複製指令開始，一步步做出你自己的系統。各行各業都適用。</p><a class="k" href="../../ai-workflow/">看教學介紹</a></div>
+</section>
+
+<section class="sec" id="qa"><div class="w">
+  <div class="sh"><div><span class="en">Q&amp;A</span><h2>店家、接案者和美業常問的問題</h2></div></div>
+  <ul class="ql">
+    <li><a href="../../qa/first-lash-lift-tips/"><span>第一次做睫毛管理要注意什麼？</span></a></li>
+    <li><a href="../../qa/lash-lift-vs-lash-extensions/"><span>睫毛管理和嫁接睫毛有什麼不同？</span></a></li>
+    <li><a href="../../qa/fair-drink-shop-scheduling/"><span>飲料店怎麼排班比較公平？</span></a></li>
+    <li><a href="../../qa/labor-law-day-off-rules/"><span>員工排休要符合勞基法哪些規定？</span></a></li>
+    <li><a href="../../qa/choose-day-off-system/"><span>手機畫假系統怎麼選？</span></a></li>
+    <li><a href="../../qa/freelancer-bookkeeping-tax/"><span>接案者怎麼記帳報稅？</span></a></li>
+    <li><a href="../../qa/small-business-vat/"><span>小規模營業人營業稅怎麼算？</span></a></li>
+  </ul>
+  <a class="al" href="../../qa/">看全部問答</a>
+</div></section>
+
+<section class="sec"><div class="w ab">
+  <div><h2 class="en">About</h2><p class="h">看到一個問題，就會想把相關的事一起解決</p></div>
+  <div>
+    <p class="lead">我的強項是「連結」：從一個點出發，延伸到所有相關的事，就算跨了產業也能串在一起。排休牽動特休、出勤和薪水，所以雲端店長不只是畫假表；記帳連到報稅，所以記帳本會先幫你把稅算好。</p>
+    <div class="rl">
+      <div><b>飲料店</b><span>負責人，開店近 16 年</span></div>
+      <div><b>IMMII aesthetic</b><span>美容工作室負責人：睫毛管理、皮膚管理</span></div>
+      <div><b>BANHADA</b><span>韓國睫毛管理品牌台灣總代理</span></div>
+      <div><b>雲端系統</b><span>自己開發雲端店長、雲端會計、雲端記帳本</span></div>
+    </div>
+    <a class="al" href="../../about/">看完整經歷</a>
+  </div>
+</div></section>
+
+<section class="cta" id="contact"><div class="w">
+  <span class="en">Say hello</span>
+  <p>想問系統、課程或合作，LINE 官方帳號或 IG 私訊我都可以，美業服務也是從 LINE 官方帳號預約。</p>
+  <div class="row"><a class="k l" href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">LINE 官方帳號</a><a class="k wo" href="https://www.instagram.com/an_n.mi919/" target="_blank" rel="noopener">IG 私訊</a></div>
+  <small>LINE 官方帳號：@514hroag　｜　IG：@an_n.mi919</small>
+</div></section>
+
+<footer class="ft"><div class="w">
+  <div class="ob" aria-hidden="true"><img src="../../book/img/star.png" alt=""><img src="../../book/img/heart.png" alt=""><img src="../../book/img/ball.png" alt=""><img src="../../book/img/cube.png" alt=""></div>
+  <div class="ln"><a href="../../qa/">問答</a><a href="../../cloud-manager/">雲端店長</a><a href="../../cloud-accounting/">雲端會計</a><a href="../../cloud-books/">雲端記帳本</a><a href="../../immii-courses/">IMMII 課程</a><a href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">美業預約</a><a href="../../about/">Annmi 經歷</a><a href="../../calendar/">空檔月曆產生器</a></div>
+  <p class="cp">© 2026 Annmi 著作權所有</p>
+</div></footer>
+
+<script>
+/* 星軌：以 Annmi 為天極，一圈圈慢慢轉 */
+(function(){
+  var sky=document.getElementById('sky'),cv=document.getElementById('trail'),pole=document.getElementById('pole');
+  if(!cv.getContext)return;
+  var ctx=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),R=0,px=0,py=0,art=null,ang=0,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function build(){
+    var s=Math.ceil(R*2*dpr),o=document.createElement('canvas');o.width=o.height=s;var g=o.getContext('2d');g.translate(s/2,s/2);g.scale(dpr,dpr);
+    var n=Math.round(Math.min(900,R*1.4)),len=0.85;
+    for(var i=0;i<n;i++){
+      var r=Math.pow(Math.random(),.62)*R;if(r<70)continue;
+      var a0=Math.random()*Math.PI*2,L=len*rnd(.85,1.15),seg=7,w=rnd(.45,1.5),al=rnd(.18,.85);
+      var c=Math.random()<.18?'200,220,255':Math.random()<.12?'255,226,196':'255,255,255';
+      g.lineWidth=w;g.lineCap='round';
+      for(var j=0;j<seg;j++){g.strokeStyle='rgba('+c+','+(al*(j+1)/seg).toFixed(3)+')';g.beginPath();g.arc(0,0,r,a0+L*j/seg,a0+L*(j+1)/seg);g.stroke()}
+    }
+    art=o;
+  }
+  function size(){
+    var b=sky.getBoundingClientRect(),p=pole.getBoundingClientRect();
+    cv.width=Math.round(b.width*dpr);cv.height=Math.round(b.height*dpr);
+    px=p.left+p.width/2-b.left;py=p.top+p.height/2-b.top;
+    var need=Math.ceil(Math.hypot(Math.max(px,b.width-px),Math.max(py,b.height-py)))+20;
+    if(!art||need>R){R=need;build()}
+    draw();
+  }
+  function draw(){
+    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.translate(px,py);ctx.rotate(ang);
+    ctx.drawImage(art,-R,-R,R*2,R*2);
+  }
+  var last=0,on=true;
+  function tick(t){if(on&&!still){if(last)ang+=(t-last)*0.000012;last=t;draw()}requestAnimationFrame(tick)}
+  size();addEventListener('resize',size);
+  if('IntersectionObserver'in window)new IntersectionObserver(function(e){on=e[0].isIntersecting;last=0}).observe(sky);
+  if(!still)requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

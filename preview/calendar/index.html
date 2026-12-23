@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>空檔月曆產生器｜免費做預約時段圖</title>
+<meta name="description" content="打開就能用的空檔月曆產生器：填好時段、點一下日期，自動排成 IG 限時動態、貼文或橫式的預約時段圖，也能一鍵複製空檔文字。免費、不用註冊，資料和照片只留在你的手機或電腦。">
+<meta name="claude:search" content="免費的空檔月曆產生器。美甲、美睫、美髮、按摩、家教等預約制工作者，填好每天的時段、點日期標記已約滿，就能排成限時動態、貼文或橫式的月曆圖，可用透明底或放自己的照片，也能複製成文字貼到 LINE 或 IG。">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:site_name" content="Annmi"><meta property="og:title" content="空檔月曆產生器｜免費做預約時段圖"><meta property="og:description" content="點一點日期，預約空檔圖就排好了。免費、不用註冊。"><meta property="og:url" content="https://annmi-tw.github.io/calendar/"><meta property="og:image" content="https://annmi-tw.github.io/calendar/og.jpg">
+<link rel="icon" href="../../assets/site-icon.png"><link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chiron-fonts/zev-hei-tc-webfont@0.0.8/css/zevheitc_n.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5.3.1/300.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5.3.1/400-italic.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/windsong@5.3.1/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5.3.1/400.css">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+body{padding-bottom:84px}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--vio2);outline-offset:2px}
+.intro{padding:26px 0 18px}.intro h1{font-size:clamp(28px,6vw,42px);font-weight:900}.intro p{color:var(--sub);margin-top:8px}
+.warn{background:#fff3d6;border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;padding-bottom:40px}
+@media(min-width:860px){.lay{grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:48px}.pv{position:sticky;top:14px;align-self:start}}
+.pv>*+*{margin-top:10px}.nav{display:flex;align-items:center;justify-content:space-between}.nav b{font-size:20px;font-weight:850}
+.b{min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:6px 14px}.b:disabled{opacity:.4}
+.seg{display:flex;background:var(--soft);border-radius:11px;padding:3px}.seg[hidden]{display:none}.seg button{flex:1;border:0;background:none;border-radius:9px;min-height:42px;padding:3px 5px;font-size:15px}.seg button[aria-pressed=true]{background:#fff;font-weight:800;box-shadow:0 1px 3px #0002}
+#stage{position:relative;margin-inline:auto;max-width:400px;border-radius:8px;overflow:hidden;background:repeating-conic-gradient(#77767e 0 25%,#8b8a92 0 50%) 0 0/24px 24px}#stage.lt{background:repeating-conic-gradient(#d9d8de 0 25%,#f3f2f5 0 50%) 0 0/24px 24px}#stage.wide{max-width:none}
+#cv{display:block;width:100%;height:auto}#hot button{position:absolute;border:0;background:none;border-radius:6px;padding:0;-webkit-tap-highlight-color:#b026ff55}#hot button:hover{background:#b026ff2e}
+.hint{font-size:14px;color:var(--sub);text-align:center}
+.side fieldset{border:0;margin:0 0 30px;padding:0}.side legend{font-size:21px;font-weight:900;padding:0;margin-bottom:12px}
+.f{display:grid;gap:14px}.f label,.lb{font-size:15px;font-weight:700}.f input[type=text],.f textarea{display:block;width:100%;margin-top:5px;min-height:46px;font-size:16px;font-weight:400;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px}.f textarea{resize:vertical}.f small{display:block;color:var(--sub);font-weight:400;font-size:14px}
+[hidden]{display:none!important}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:center}.chip{min-height:44px;border:1.5px solid var(--vio);color:var(--vio);background:#fff;border-radius:10px;padding:4px 13px;font-weight:700;font-variant-numeric:tabular-nums}.chip.x{border-color:var(--line);color:#77717f;text-decoration:line-through;font-weight:400}.chip.on{background:var(--vio);color:#fff}
+.add{display:flex;gap:6px}.add input{height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:0 8px}
+.chk{display:flex;align-items:center;gap:9px;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--vio)}
+input[type=range]{width:100%;height:36px;accent-color:var(--vio)}input[type=color]{width:56px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:4px}
+.bar{position:fixed;inset:auto 0 0;background:#fffffff2;border-top:1.5px solid var(--line);padding:10px max(16px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));z-index:5}.bar div{max-width:620px;margin:auto;display:flex;gap:8px}.bar button{flex:1;min-height:48px;border-radius:12px;font-weight:800;border:2px solid var(--vio);color:var(--vio);background:#fff;padding:4px 6px}.bar .p{background:var(--vio);color:#fff}
+dialog{border:0;border-radius:18px;padding:20px;width:min(440px,calc(100vw - 24px));max-height:88dvh;overflow:auto;color:var(--ink)}dialog::backdrop{background:#17141c99}dialog h2{font-size:23px;font-weight:900}.dh{display:flex;justify-content:space-between;align-items:center;gap:8px}dialog>*+*{margin-top:14px}
+#ptx{display:block;width:100%;min-height:150px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:12px;line-height:1.6}.err{flex-basis:100%;font-size:14px;color:#b3261e;font-weight:700}.add .b{white-space:nowrap;flex:none}.add input[type=text],.f .add input[type=text]{width:min(190px,48vw);margin:0;min-height:44px}#txt{width:100%;min-height:260px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:12px;line-height:1.65}
+.free{background:var(--soft);padding:34px 0}.free h2{font-size:24px;font-weight:900}.free p{margin:8px 0 14px;max-width:38em}
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5.3.1/latin-400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5.3.1/latin-500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5.3.1/latin-600.css"><link rel="stylesheet" href="../new.css"><style>
+/* 新版：和線上選物店、預約系統同一套 */
+:root{--vio:#111;--vio2:#111;--ink:#111;--sub:#666;--line:#e4e4e4;--soft:#f4f4f4;--bg:#fff}
+.ns *{border-radius:0!important}
+.ns :focus-visible{outline:2px solid #111;outline-offset:2px}
+.ns .intro{padding:34px 0 22px}.ns .intro .ey{display:block;font-size:15px;color:var(--km);letter-spacing:-.01em;font-weight:500}
+.ns .intro h1{font-size:clamp(38px,7vw,64px);font-weight:600;letter-spacing:-.035em;line-height:1.08;margin-top:4px}.ns .intro p{color:var(--km)}
+.ns main.in{max-width:1440px;padding-inline:16px}@media(min-width:800px){.ns main.in{padding-inline:36px}}
+.ns .nav b{font-size:21px;font-weight:600;letter-spacing:-.02em}
+.ns .b{border:0;box-shadow:inset 0 0 0 1px var(--kb);background:#fff;font-weight:500}
+.ns .btn{border-radius:0;font-weight:500;min-height:52px;border:1px solid #111}.ns .btn.pri{background:#111;border-color:#111;color:#fff}
+.ns .seg{background:none;padding:0;gap:7px}.ns .seg button{box-shadow:inset 0 0 0 1px var(--kb);background:#fff;min-height:46px;font-weight:400}.ns .seg button[aria-pressed=true]{background:#111;color:#fff;font-weight:500;box-shadow:none}
+.ns .chip{border:0;box-shadow:inset 0 0 0 1px var(--kb);color:#111;font-weight:500;background:#fff}.ns .chip.on{background:#111;color:#fff;box-shadow:none}.ns .chip.x{box-shadow:inset 0 0 0 1px var(--kl);color:#8a8a8a}
+.ns .f label,.ns .lb{font-weight:500}.ns .side legend{font-weight:600;letter-spacing:-.02em;padding-top:18px;border-top:1px solid #111;width:100%}
+.ns .f input[type=text],.ns .f textarea,.ns .add input,.ns input[type=color],.ns dialog input[type=text],.ns dialog textarea{border:1px solid var(--kb)!important;background:#fff}
+.ns .chk input,.ns input[type=range]{accent-color:#111}
+.ns #hot button{-webkit-tap-highlight-color:#0002}.ns #hot button:hover{background:#0000001a}
+.ns .warn{background:var(--ks)}
+.ns .bar{background:#fff;border-top:1px solid var(--kl)}.ns .bar button{border:1px solid #111;color:#111;background:#fff;font-weight:500;min-height:52px}.ns .bar .p{background:#111;color:#fff}
+.ns dialog{color:#111}.ns dialog::backdrop{background:#0009}.ns dialog h2{font-weight:600;letter-spacing:-.02em}
+.ns .free{background:var(--ks);margin-top:20px}.ns .free h2{font-weight:600;letter-spacing:-.02em}.ns .free .in{max-width:1440px;padding-inline:16px}@media(min-width:800px){.ns .free .in{padding-inline:36px}}
+.ns .ft{padding-bottom:110px}
+</style></head><body class="ns">
+<a class="an" href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">免費小工具，不用註冊。有問題可以問 LINE 官方帳號 @514hroag</a>
+<header class="hd"><div class="w"><a class="lg" href="../../">Annmi</a><a class="rt" href="../../">回首頁</a></div></header>
+<nav class="nv" aria-label="主選單"><div class="w"><a href="../../cloud-manager/">雲端店長</a><a href="../../cloud-accounting/">雲端會計</a><a href="../../cloud-books/">雲端記帳本</a><a href="../../ai-workflow/">AI 工作流</a><a href="../../calendar/" aria-current="page">空檔月曆</a><a href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">美業預約</a><a href="../../about/">Annmi 經歷</a></div></nav>
+<main class="in"><div class="intro"><span class="en ey">Calendar</span><h1>空檔月曆產生器</h1><p>貼上空檔文字，或點一點日期，預約時段圖就排好了。免費、不用註冊。</p></div>
+<p class="warn" id="inapp" hidden>你正在 App 內建的瀏覽器裡，可能沒辦法存圖。請點右上角選單，改用 Safari 或 Chrome 開啟。</p>
+<div class="lay"><section class="pv" style="padding:0" aria-label="預覽">
+<div class="nav"><button class="b" id="prev" aria-label="上個月">←</button><b id="mon"></b><button class="b" id="next" aria-label="下個月">→</button></div>
+<button class="btn pri" id="imp" style="width:100%">貼上空檔文字，自動排好</button>
+<div class="seg" id="brush"></div>
+<div id="stage"><canvas id="cv" role="img" aria-label="空檔月曆預覽"></canvas><div id="hot"></div></div>
+<p class="hint" id="hint"></p>
+<div class="seg" id="size"></div><div class="seg" id="look"></div></section>
+<div class="side">
+<fieldset><legend>每天的時段</legend><div class="f">
+<div><span class="lb">平常的時段</span><div class="chips" id="sl"></div></div>
+<label class="chk"><input type="checkbox" id="wk">六日的時段不一樣</label>
+<div id="wkB"><span class="lb">六日的時段</span><div class="chips" id="sw"></div></div>
+<div><span class="lb">固定公休</span><div class="chips" id="rest"></div></div>
+</div></fieldset>
+<fieldset><legend>圖上的文字</legend><div class="f">
+<label>標題<input type="text" id="title" maxlength="24" placeholder="例如：美睫預約時段"></label>
+<label>店名<input type="text" id="shop" maxlength="40" placeholder="可以不填"></label>
+<label>預約方式<input type="text" id="contact" maxlength="50" placeholder="例如：預約請私訊 @你的帳號"></label>
+<label>備註<small>一行一點，最多 4 點</small><textarea id="notes" rows="3" maxlength="200"></textarea></label>
+<div class="two" id="qrF"><label>QR code 1 的連結<input type="text" id="q1" inputmode="url" placeholder="IG 或 LINE 連結"></label><label>QR code 2 的連結<input type="text" id="q2" inputmode="url" placeholder="可以不填"></label></div>
+</div></fieldset>
+<fieldset><legend>底圖和顏色</legend><div class="f">
+<div class="seg" id="bg"></div>
+<div id="phB"><label class="b" for="ph" style="display:block;text-align:center;cursor:pointer;font-size:16px;padding-top:9px" id="phL">選一張照片</label><input type="file" id="ph" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"><label id="posL">照片位置<input type="range" id="pos" min="0" max="100"></label><label>照片調暗<input type="range" id="dark" min="0" max="70"></label></div>
+<label id="soL">底色<br><input type="color" id="solid"></label>
+<label id="opL">白框濃度<input type="range" id="op" min="0" max="95" step="5"></label>
+<div class="seg" id="ink"></div>
+<label id="coL">色塊顏色<br><input type="color" id="color"></label>
+<div class="seg" id="miss"></div>
+</div></fieldset>
+<button class="b" id="reset">清空，重新開始</button>
+<p class="hint" style="text-align:left;margin-top:12px">你填的內容和照片都留在這台裝置，不會上傳。</p>
+</div></div></main>
+<section class="free"><div class="in"><h2>這是 Annmi 自己在用的小工具</h2><p>我開飲料店也做美容工作室，排空檔圖排到很煩，就自己做了一個，順便分享給你。有店員要排班、或想把帳記清楚的，也可以看看我做的系統。</p><a class="btn pri" href="../../cloud-manager/">看雲端店長</a></div></section>
+<footer class="ft"><div class="w">
+  <div class="ob" aria-hidden="true"><img src="../../book/img/star.png" alt=""><img src="../../book/img/heart.png" alt=""><img src="../../book/img/ball.png" alt=""><img src="../../book/img/cube.png" alt=""></div>
+  <div class="ln"><a href="../../">回首頁</a><a href="../../cloud-manager/">雲端店長</a><a href="../../cloud-books/">雲端記帳本</a><a href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">聯絡 Annmi</a></div>
+  <p class="cp">© 2026 Annmi 著作權所有</p>
+</div></footer>
+<div class="bar"><div><button id="text">文字版</button><button id="save">下載圖片</button><button class="p" id="share">分享</button></div></div>
+<dialog id="dlg" aria-labelledby="dT"><div class="dh"><button class="b" id="dP" aria-label="前一天">←</button><h2 id="dT"></h2><button class="b" id="dN" aria-label="後一天">→</button></div><p class="hint" style="text-align:left">點時段切換可約或劃線。</p><div class="chips" id="dS"></div><div class="chips" id="dA"></div><div class="chips"><button class="b" data-a="full">整天滿</button><button class="b" data-a="rest">公休</button><button class="b" data-a="open">全部可約</button><button class="b" data-a="reset">恢復預設</button></div><button class="btn pri" id="dX" style="width:100%">完成</button></dialog>
+<dialog id="pdlg" aria-labelledby="pT"><h2 id="pT">貼上空檔文字</h2><p style="font-size:15px;color:var(--sub)">從預約系統或 LINE 複製空檔，整段貼上就好，日期和時間會自動辨識。</p><textarea id="ptx" aria-label="空檔文字" placeholder="1/5（二）10:00、13:00、16:30&#10;1/6（三）已約滿&#10;1/7（四）14:00、19:00"></textarea>
+<div><span style="font-size:15px;font-weight:700">時段怎麼排</span><div class="seg" id="pm" style="margin-top:6px"></div><p id="pmH" style="font-size:14px;color:var(--sub);margin-top:6px"></p></div><label id="pbL" style="font-size:15px;font-weight:700">你的固定時段<input type="text" id="pb" style="display:block;width:100%;min-height:46px;font-size:16px;font-weight:400;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;margin-top:5px"></label><label class="chk"><input type="checkbox" id="pfull" checked>中間沒寫到的日子標成滿</label><p id="pmsg" role="status" style="font-weight:700"></p><button class="btn pri" id="pgo" style="width:100%">排進月曆</button><button class="b" id="pX" style="width:100%">關閉</button></dialog>
+<dialog id="tdlg" aria-labelledby="tT"><h2 id="tT">空檔文字</h2><div class="seg" id="tf"></div><label class="chk"><input type="checkbox" id="tfull">約滿的日子也寫出來</label><textarea id="txt" aria-label="空檔文字"></textarea><button class="btn pri" id="tC" style="width:100%">複製</button><button class="b" id="tX" style="width:100%">關閉</button></dialog>
+<dialog id="idlg" aria-labelledby="iT"><h2 id="iT">長按圖片儲存</h2><img id="im" alt="做好的空檔月曆圖"><button class="b" id="iX" style="width:100%">關閉</button></dialog>
+<script src="../../calendar/qrcode.min.js"></script>
+<script>
+{
+/LINE\//i.test(navigator.userAgent)&&!/openExternalBrowser/.test(location.search)&&location.replace(location.pathname+'?openExternalBrowser=1');
+const $=i=>document.getElementById(i),W='日一二三四五六',p2=n=>String(n).padStart(2,'0'),KEY='annmi-calendar-v1';
+const T0=new Date(),today=T0.getFullYear()+'-'+p2(T0.getMonth()+1)+'-'+p2(T0.getDate());
+const addD=(d,n)=>new Date(Date.parse(d+'T00:00Z')+n*864e5).toISOString().slice(0,10),dow=d=>new Date(d+'T00:00Z').getUTCDay(),addM=(y,n)=>{const t=new Date(y+'-01T00:00Z');t.setUTCMonth(t.getUTCMonth()+n);return t.toISOString().slice(0,7)};
+const md=d=>+d.slice(5,7)+'/'+ +d.slice(8)+'（'+W[dow(d)]+'）',mins=t=>{const a=t.split(':');return a[0]*60+parseInt(a[1],10)},srt=a=>[...new Set(a)].sort((x,y)=>mins(x)-mins(y));
+const DEF={sl:['10:00','13:00','16:00','19:00'],sw:null,rest:[1],ov:{},title:'預約時段',shop:'',contact:'預約請私訊',notes:'時段可以前後微調，歡迎詢問\n劃線的時段已無法預約',q1:'',q2:'',size:'story',look:'kr',bg:'solid',solid:'#c9ced8',pos:50,dark:15,op:65,ink:'white',color:'#dcff45',miss:'strike',tf:'list',tfull:false};
+let S={...DEF,ov:{}};try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')S={...S,...v,ov:{...v.ov}}}catch(e){}
+const okT=a=>Array.isArray(a)?a.filter(t=>/^\d{1,2}:\d{2}(–\d{1,2}:\d{2})?$/.test(t)):[];S.sl=okT(S.sl);if(S.sw)S.sw=okT(S.sw);
+let ym=T0.getDate()>20?addM(today.slice(0,7),1):today.slice(0,7),brush='edit',photo=null,cur='',blob=null,drawNo=0,tm;
+const keep=()=>{Object.keys(S.ov).forEach(d=>{if(d<addM(today.slice(0,7),-1))delete S.ov[d]});try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- 看懂時間和日期 ---------- */
+const half=x=>String(x||'').replace(/[０-９：／．－～]/g,c=>'0123456789:/.-~'['０１２３４５６７８９：／．－～'.indexOf(c)]);
+function pt(x,loose=true){ // 文字 → 時段；認得 10:30、1030、10點半、下午2點、10:00-12:00
+  x=half(x);const o=[],P='(上午|早上|凌晨|中午|下午|傍晚|晚上|am|pm)?\\s*',T='(?:(\\d{1,2})\\s*:\\s*(\\d{2})(?::\\d{2})?|(\\d{1,2})\\s*[點点時](?!\\s*段)\\s*(半|\\d{1,2}(?=\\s*分))?分?'+(loose?'|(\\d{3,4})(?!\\d)|(\\d{1,2})(?!\\d)':'')+')\\s*(am|pm)?';
+  const one=(m,k,ap0)=>{let h,n=0;if(m[k+1]!=null){h=+m[k+1];n=+m[k+2]}else if(m[k+3]!=null){h=+m[k+3];n=m[k+4]==='半'?30:+(m[k+4]||0)}else if(loose&&m[k+5]!=null){h=+m[k+5].slice(0,-2);n=+m[k+5].slice(-2)}else if(loose&&m[k+6]!=null)h=+m[k+6];const w=loose?7:5,ap=(m[k]||m[k+w]||ap0||'').toLowerCase();if(/下午|傍晚|晚上|pm/.test(ap)&&h<12)h+=12;if(/中午/.test(ap)&&h<3)h+=12;if(/凌晨|am/.test(ap)&&h===12)h=0;return h<24&&n<60?{t:h+':'+p2(n),ap}:null};
+  const re=new RegExp(P+T+'(?:\\s*(?:-|–|—|~|至|到)\\s*'+P+T+')?','gi'),g=loose?8:6;let m;while(m=re.exec(x)){const a=one(m,1);if(!a)continue;const b=[1,3,5,6].some(i=>m[g+i]!=null&&(loose||i<4))?one(m,1+g,a.ap):null;o.push(b&&mins(b.t)>mins(a.t)?a.t+'–'+b.t:a.t)}return srt(o)}
+function parse(x){ // 整段文字 → 每天的空檔
+  x=half(x);const days={},Y=+today.slice(0,4);let cur=null,mon=null;const put=(m,d,y)=>{if(m<1||m>12||d<1||d>31)return null;if(!y){y=Y;if(Date.parse(y+'-'+p2(m)+'-'+p2(d)+'T00:00Z')<Date.parse(today+'T00:00Z')-60*864e5)y++}const k=y+'-'+p2(m)+'-'+p2(d);return new Date(k+'T00:00Z').getUTCDate()===d?k:null};
+  const D=/(?:^|[^\d:])(?:(20\d{2})\s*[\/.\-年]\s*)?(\d{1,2})\s*(?:[\/.\-]|月)\s*(\d{1,2})(?![\d:])\s*[日號号]?(?:\s*[(（]?\s*(?:星期|週|周|禮拜)?\s*[一二三四五六日天]\s*[)）])?/g,D2=/^\s*(\d{1,2})\s*(?:[日號号]|[(（]\s*(?:星期|週|周)?[一二三四五六日天]\s*[)）])/;
+  const eat=t=>{if(!cur)return;const e=days[cur]=days[cur]||{t:[],full:false,rest:false};if(/公休|店休|休假|(^|[\s:：)）])休(\s|$)/.test(t))e.rest=true;if(/約滿|滿/.test(t))e.full=true;e.t=srt([...e.t,...pt(t,false)])};
+  x.split(/\r?\n/).forEach(l=>{const h=l.match(/(?:(20\d{2})\s*年\s*)?(\d{1,2})\s*月(?!\s*\d)/);if(h)mon=[+h[2],h[1]?+h[1]:0];
+    let i=0,m,hit=false;D.lastIndex=0;const seg=[];while(m=D.exec(l)){const a=l.slice(m.index+m[0].length).match(/^\s*(?:-|–|~|至|到)\s*\d{1,2}\s*[\/月]/),k=put(+m[2],+m[3],+m[1]||0);if(!k)continue;if(a){hit=true;D.lastIndex=l.length;cur=null;break}seg.push([k,m.index,m.index+m[0].length]);hit=true}
+    if(seg.length){seg.forEach(([k,,b],q)=>{cur=k;eat(l.slice(b,q+1<seg.length?seg[q+1][1]:l.length))});return}
+    if(hit)return;if(mon&&(m=l.match(D2))){const k=put(mon[0],+m[1],mon[1]);if(k){cur=k;return eat(l.slice(m[0].length))}}eat(l)});
+  return days}
+
+/* ---------- 每天的狀態 ---------- */
+const dflt=d=>(S.sw&&[0,6].includes(dow(d))?S.sw:S.sl),base=d=>(S.ov[d]&&S.ov[d].only)||dflt(d);
+function day(d){const o=S.ov[d]||{},rest='rest' in o?o.rest:S.rest.includes(dow(d)),off=o.off||[],past=d<today,none=!!o.none;
+  return{d,past,rest,none,slots:rest||none?[]:srt([...base(d),...(o.add||[])]).map(t=>({t,ok:!off.includes(t)}))}}
+const month=()=>{const a=[];for(let d=ym+'-01';d.slice(0,7)===ym;d=addD(d,1))a.push(day(d));return a};
+function act(d,a){const all=()=>srt([...base(d),...((S.ov[d]||{}).add||[])]),o={...(S.ov[d]||{})};delete o.none;
+  if(a==='reset'){delete S.ov[d];return}if(a==='rest')o.rest=!day(d).rest;else{o.rest=false;o.off=a==='full'?all():[]}S.ov[d]=o}
+
+/* ---------- 畫圖 ---------- */
+const DIM={story:[1080,1920],post:[1080,1350],wide:[1920,1080]},EN=['January','February','March','April','May','June','July','August','September','October','November','December'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const ZF="'ZevHeiTC-N Web','PingFang TC','Noto Sans TC',sans-serif",CF="'Cormorant Garamond','Times New Roman',serif",SF="'WindSong','Snell Roundhand',cursive",BF="'Bodoni Moda','Didot',serif";
+const lum=c=>{const n=parseInt(c.slice(1),16);return((n>>16)*299+(n>>8&255)*587+(n&255)*114)/1000},lines=()=>S.notes.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4);
+const inkC=()=>S.bg==='solid'?(lum(S.solid)>150?'black':'white'):S.ink;
+function qrM(u){u=u.trim();if(!u)return null;if(!/^[a-z]+:/i.test(u))u=/^@/.test(u)?'https://instagram.com/'+u.slice(1):'https://'+u;try{const e=document.createElement('div'),q=new QRCode(e,{text:u,width:64,height:64,correctLevel:QRCode.CorrectLevel.M})._oQRCode,n=q.getModuleCount(),lb=/lin\.ee|line\.me/i.test(u)?'LINE':/instagram\.com/i.test(u)?'IG':/threads\./i.test(u)?'Threads':'掃碼預約';return{n,on:(r,c)=>q.isDark(r,c),lb}}catch(e){return null}}
+let ready='';
+async function draw(){
+  const no=++drawNo,L=month(),[w,h]=DIM[S.size],hot=[],all=S.title+S.shop+S.contact+S.notes;
+  const paint=()=>{const cv=$('cv');cv.width=w;cv.height=h;const g=cv.getContext('2d'),ls='letterSpacing' in g;hot.length=0;
+    if(S.bg==='solid'){g.fillStyle=S.solid;g.fillRect(0,0,w,h)}
+    if(S.bg==='photo'){g.fillStyle='#8b8a92';g.fillRect(0,0,w,h);if(photo){const k=Math.max(w/photo.width,h/photo.height),a=photo.width*k,b=photo.height*k;g.drawImage(photo,(w-a)*S.pos/100,(h-b)*S.pos/100,a,b)}g.fillStyle='rgba(0,0,0,'+S.dark/100+')';g.fillRect(0,0,w,h)}
+    const put=(t,x,y,z,b,c,o={})=>{if(!t)return 0;const sp=o.sp||0,f=o.f||ZF,al=o.al||'center';if(ls)g.letterSpacing=sp+'px';g.font=b+' '+z+'px '+f;let m=g.measureText(t).width;if(o.max&&m>o.max){z*=o.max/m;g.font=b+' '+z+'px '+f;m=o.max}g.fillStyle=c;g.textAlign=al;g.fillText(t,x+(al==='center'?sp/2:0),y,o.max?o.max+4:undefined);if(ls)g.letterSpacing='0px';return m};
+    const weeks=s=>{const f=(dow(ym+'-01')-s+7)%7,o=[];for(let i=0;i<f+L.length;i+=7){const a=[];for(let j=0;j<7;j++)a.push(L[i+j-f]||null);if(a.some(x=>x&&!x.past)||L.every(x=>x.past))o.push(a)}return o};
+    const times=(a,x,y,cw,ch,o)=>{const n=a.length;g.font='400 100px '+ZF;const q=Math.max(...a.map(s=>g.measureText(s.t).width))/100;let c=1,z=0;for(let k=1;k<4;k++){const v=Math.min(o.max,ch/Math.ceil(n/k)*.8,(cw-10)/k/(q+.22));if(v>z*1.12){z=v;c=k}}
+      const R=Math.ceil(n/c),lh=Math.min(ch/R,z*1.42),y0=y+(ch-lh*R)*.3,u=Math.min(cw/c,z*(q+.5));a.forEach((s,i)=>{const r=Math.floor(i/c),m=r===R-1?n-r*c:c,X=x+((i%c)-(m-1)/2)*u,Y=y0+lh*(r+.78),l=put(s.t,X,Y,z,s.ok?(o.b||(z<27?400:300)):(o.b?400:300),s.ok?o.ink:o.off);if(!s.ok){g.fillStyle=o.bar||o.off;const b=o.barH?z*o.barH:Math.max(2,z*.07);g.fillRect(X-l/2-4,Y-z*.36-b/2,l+8,b)}})};
+    const slot=r=>r.past?[]:S.miss==='strike'?r.slots:r.slots.filter(s=>s.ok),cell=(r,x,y,a,b)=>hot.push([r.d,x/w,y/h,a/w,b/h]);
+    ({kr:artK,script:artS,block:artB})[S.look]({g,w,h,put,weeks,times,slot,cell,wide:S.size==='wide',st:S.size==='story'})};
+  paint();hots(hot);
+  if(ready!==all){const F=(b,f,t)=>document.fonts.load(b+' 40px '+f,t);try{await Promise.all([...[300,400,600,800,900].map(b=>F(b,ZF,all+'0123456789:月空檔滿休日一二三四五六MONTUEWDHFRISA')),F(300,CF,'January2027'),F('italic 400',CF,'Sun'),F(400,SF,'December'),F(400,BF,'0123')]);ready=all}catch(e){}if(no!==drawNo)return;paint();hots(hot)}
+  $('cv').toBlob(b=>{if(no===drawNo)blob=b},'image/png')}
+function hots(a){const st=$('stage');st.className=(S.size==='wide'?'wide ':'')+(S.bg==='clear'&&S.look!=='kr'&&S.ink==='black'?'lt':'');const pc=n=>(n*100).toFixed(2)+'%';
+  $('hot').innerHTML=a.map(([d,x,y,w,h])=>`<button data-d="${d}" aria-label="${md(d)}" style="left:${pc(x)};top:${pc(y)};width:${pc(w)};height:${pc(h)}"></button>`).join('')}
+const full=r=>!r.slots.some(s=>s.ok);
+function artK({g,w,h,put,weeks,times,slot,cell,wide,st}){
+  const ink='#2f2d33',sub='#2f2d33b8',pale='#2f2d3380',line='#2f2d332e',wk=weeks(0),n=Math.max(wk.length,1),F=[[S.contact,st||wide?27:25,ink],...lines().map(t=>[t,st||wide?22:21,sub]),[S.shop,st||wide?24:22,ink]].filter(x=>x[0]),fl=st||wide?36:32,k=st||wide?1:.78,wh=54;
+  const mx=wide?48:st?64:44;let px=mx,pw=w-mx*2,py,ph,X,GW,y0,ch,hx=w/2,hy,fy;
+  if(wide){py=48;ph=h-96;X=px+560;GW=pw-600;ch=Math.min((ph-76-wh)/n,270);y0=py+(ph-wh-ch*n)/2+wh;hx=px+275;const H=330+F.length*fl;hy=py+(ph-H)/2-20;fy=hy+330}
+  else{const pt=st?190:32,pb=st?h-210:h-32,hd=st?330:246,ft=F.length*fl+(st?56:40);ch=Math.min((pb-pt-hd-ft-wh)/n,290);ph=hd+wh+ft+ch*n;py=pt+(pb-pt-ph)/2;X=px+30;GW=pw-60;y0=py+hd+wh;hy=py;fy=y0+ch*n+(st?22:14)}
+  g.fillStyle='rgba(255,255,255,'+S.op/100+')';g.beginPath();g.roundRect?g.roundRect(px,py,pw,ph,28):g.rect(px,py,pw,ph);g.fill();const mw=wide?460:pw-80;
+  put(ym.slice(0,4),hx,hy+84*k,30*k,300,sub,{f:CF,sp:10});put(EN[+ym.slice(5)-1],hx,hy+190*k,128*k,300,ink,{f:CF,sp:1,max:mw});put(S.title,hx,hy+(st||wide?264:274)*k,st||wide?31:28,300,ink,{sp:4,max:mw});
+  const gw=GW/7;WD.forEach((c,j)=>put(c,X+gw*(j+.5),y0-34,27,'italic 400',sub,{f:CF,sp:1}));
+  wk.forEach((a,i)=>{const y=y0+ch*i,sm=ch<175;g.fillStyle=line;g.fillRect(X,y,GW,1.5);a.forEach((r,j)=>{if(!r)return;const x=X+gw*(j+.5),s=slot(r),op=!r.past&&!r.rest&&!full(r);cell(r,X+gw*j,y,gw,ch);put(String(+r.d.slice(8)),x,y+(sm?34:44),sm?26:30,op?400:300,op?ink:pale);if(r.past||r.none)return;if(r.rest)return put('休',x,y+ch*.62+8,25,300,pale);if(!s.length)return put('滿',x,y+ch*.62+8,27,300,sub);times(s,x,y+(sm?42:56),gw,ch-(sm?48:64),{max:31,ink,off:'#2f2d3385'})})});
+  g.fillStyle=line;g.fillRect(X,y0+ch*wk.length,GW,1.5);F.forEach(([t,z,c],i)=>put(t,hx,fy+fl*(i+.75),z,300,c,{sp:1,max:mw}))}
+function artS({g,w,h,put,weeks,times,slot,cell,wide,st}){
+  const wt=inkC()==='white',a=wt?'#ffffff':'#2b282c',sub=a+'d9',pale=a+'8c',wk=weeks(1),n=Math.max(wk.length,1),N=[S.contact,...lines(),S.shop].filter(Boolean),Q=[S.q1,S.q2].map(qrM).filter(Boolean),qs=Q.length?(st?120:wide?120:90):0,ns=st?27:22,nl=ns*1.7,wh=st?86:62,k=st?1:wide?.86:.66;let X,GW,y0,ch,hx=w/2,hy,ny;
+  if(wide){X=650;GW=w-X-60;ch=Math.min((h-130-wh)/n,250);y0=(h-wh-ch*n)/2+wh;hx=330;const H=360+N.length*nl+(qs?qs+70:0);hy=(h-H)/2+10;ny=hy+365}
+  else{X=st?50:40;GW=w-X*2;const ft=N.length*nl+(qs?qs+(st?96:60):20)+(st?50:26),top=st?120:18,bot=st?h-90:h-18,hd=st?360:226;ch=Math.min((bot-top-hd-ft-wh)/n,250);const H=hd+wh+ch*n+ft;hy=top+(bot-top-H)/2;y0=hy+hd+wh;ny=y0+ch*n+(st?56:30)}
+  put(String(+ym.slice(5)),hx+20*k,hy+250*k,250*k,400,a+'47',{f:BF});put(EN[+ym.slice(5)-1],hx,hy+215*k,118*k,400,a,{f:SF,max:wide?540:760*k+80});put(ym.slice(0,4),hx+190*k,hy+72*k,40*k,400,sub,{f:BF,sp:2});put(S.title,hx,hy+322*k,st?31:27,300,sub,{sp:4,max:wide?540:w-120});
+  const gw=GW/7;for(let j=0;j<7;j++)put(WD[(j+1)%7].toUpperCase(),X+gw*(j+.5),y0-wh*.42,st?25:22,300,a,{sp:3});
+  wk.forEach((q,i)=>q.forEach((r,j)=>{if(!r)return;const x=X+gw*(j+.5),y=y0+ch*i,sm=ch<175,s=slot(r);cell(r,X+gw*j,y,gw,ch);put(String(+r.d.slice(8)),x,y+(sm?26:32),sm?24:27,300,r.past||r.none?pale:a,{sp:1});if(r.past||r.none)return;if(r.rest){const R=sm?21:25,Y=y+(sm?36:48)+R+4;g.fillStyle=a+'e0';g.beginPath();g.arc(x,Y,R,0,7);g.fill();return put('休',x,Y+R*.38,R*1.05,400,wt?'#5c5458':'#fff')}if(!s.length)return put('滿',x,y+ch*.6,27,300,sub);times(s,x,y+(sm?33:42),gw,ch-(sm?42:56),{max:28,ink:a,off:a+'a6',bar:a+'a6',barH:.34})}));
+  N.forEach((t,i)=>put(t,hx,ny+nl*(i+.6),ns,300,a,{sp:2,max:wide?540:w-100}));
+  Q.forEach((q,i)=>{const gap=st?140:120,x=hx+(i-(Q.length-1)/2)*(qs+gap)-qs/2,Y=ny+nl*N.length+(st?26:12),u=Math.floor((qs-10)/(q.n+4)*4)/4,o=(qs-u*q.n)/2;g.fillStyle='#fff';g.beginPath();g.roundRect?g.roundRect(x,Y,qs,qs,8):g.rect(x,Y,qs,qs);g.fill();g.fillStyle='#1d1b1e';for(let r=0;r<q.n;r++)for(let c=0;c<q.n;c++)if(q.on(r,c))g.fillRect(x+o+c*u,Y+o+r*u,u+.3,u+.3);put(q.lb,x+qs/2,Y+qs+(st?32:24),st?21:18,300,a)})}
+function artB({g,w,h,put,weeks,times,slot,cell,wide,st}){
+  const tx=inkC()==='white'?'#ffffff':'#111111',bk=S.color,bi=lum(bk)>140?'#17141c':'#ffffff',dim=tx+'99',wk=weeks(0),n=Math.max(wk.length,1),L0={al:'left'},HX=wide?64:56,top=st?200:wide?230:44,k=st?1:wide?.9:.72,mw=put(String(+ym.slice(5)),HX-10*k,top+240*k,300*k,900,bk,L0);
+  put('月空檔',HX+mw+8,top+132*k,wide?96:112*k,900,tx,{al:'left',max:wide?560-mw:900});put(S.title,HX+mw+14,top+206*k,46*k,600,tx,{al:'left',max:wide?540-mw:w-HX*2-mw-20});
+  const N=[S.contact,...lines(),S.shop].filter(Boolean),nl=st?40:wide?36:33,X=wide?680:56,GW=w-X-56,gw=GW/7,gy=wide?84:top+(st?318:236),y0=gy+24,fb=st?h-210:h-(wide?64:30),end=wide?h-50:fb-N.length*nl-24,ch=Math.min((end-y0)/n,wide?270:330),pad=5;
+  [...W].forEach((c,j)=>put(c,X+gw*(j+.5),gy,30,600,tx));
+  wk.forEach((q,i)=>q.forEach((r,j)=>{if(!r)return;const x=X+gw*j,y=y0+ch*i,s=slot(r),op=!r.past&&!r.rest&&!full(r),cx=x+gw/2,sm=ch<175;cell(r,x,y,gw,ch);if(op){g.fillStyle=bk;g.fillRect(x+pad,y+pad,gw-pad*2,ch-pad*2)}else if(!r.past&&!r.rest&&!r.none){g.strokeStyle=dim;g.lineWidth=2;g.strokeRect(x+pad+1,y+pad+1,gw-pad*2-2,ch-pad*2-2)}
+    put(String(+r.d.slice(8)),x+pad+12,y+pad+(sm?36:42),sm?32:36,op?800:600,op?bi:dim,L0);if(r.past||r.none)return;if(r.rest)return put('休',cx,y+ch/2+26,34,600,dim);if(!s.length)return put('滿',cx,y+ch/2+36,54,800,tx);times(s,cx,y+pad+(sm?44:56),gw-pad*2,ch-pad*2-(sm?50:64),{max:40,ink:op?bi:tx,off:op?bi+'80':tx+'a6',b:600})}));
+  N.forEach((t,i)=>put(t,HX,fb-nl*(N.length-1-i),i?st?27:23:st?31:27,i?400:600,tx,{al:'left',max:wide?540:w-HX*2}))}
+
+/* ---------- 操作 ---------- */
+const O={brush:{edit:'改時段',full:'整天滿',rest:'公休'},size:{story:'限動',post:'貼文',wide:'橫式'},look:{kr:'韓系細字',script:'手寫月份',block:'色塊'},bg:{solid:'純色',photo:'照片',clear:'透明'},ink:{white:'白字',black:'黑字'},miss:{strike:'不能約劃線',hide:'不能約隱藏'},tf:{list:'一天一行',week:'分週'}};
+const seg=(id,v)=>$(id).innerHTML=Object.entries(O[id]).map(([k,t])=>`<button data-v="${k}" aria-pressed="${k===v}">${t}</button>`).join('');
+Object.keys(O).forEach(id=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;if(id==='brush')brush=b.dataset.v;else S[id]=b.dataset.v;keep();id==='tf'?text():render();$(id).querySelector('[aria-pressed=true]').focus()});
+const chips=(id,a,rm)=>$(id).innerHTML=a.map(t=>`<button class="chip" data-t="${t}" aria-label="移除 ${t}">${t} ×</button>`).join('')+`<span class="add"><input type="text" id="${id}T" aria-label="新增時段" placeholder="打時間，例 10:30" enterkeyhint="done"><button class="b" data-add="1">加入</button></span><span class="err" id="${id}E" role="status"></span>`;
+['sl','sw'].forEach(id=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.add){const v=pt($(id+'T').value);if(!v.length){$(id+'E').textContent='請先打上時間，例如 10:30，一次打好幾個也可以';return $(id+'T').focus()}S[id]=srt([...S[id],...v]).slice(0,12)}else S[id]=S[id].filter(t=>t!==b.dataset.t);keep();render()});
+['sl','sw','dA'].forEach(id=>$(id).onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&!e.isComposing){e.preventDefault();$(id).querySelector('[data-add]').click()}});
+$('wk').onchange=e=>{S.sw=e.target.checked?[...S.sl]:null;keep();render()};
+$('rest').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;S.rest=S.rest.includes(i)?S.rest.filter(x=>x!==i):[...S.rest,i];keep();render()};
+const TX=['title','shop','contact','notes','q1','q2'],RG=['pos','dark','op','solid','color'];[...TX,...RG].forEach(i=>$(i).oninput=e=>{S[i]=e.target.type==='range'?+e.target.value:e.target.value;clearTimeout(tm);tm=setTimeout(()=>{keep();draw()},RG.includes(i)?20:180)});
+function render(){Object.keys(O).forEach(i=>seg(i,i==='brush'?brush:S[i]));$('mon').textContent=ym.slice(0,4)+' 年 '+ +ym.slice(5)+' 月';$('prev').disabled=ym<=today.slice(0,7);
+  $('hint').textContent={edit:'點日期，改那天的時段',full:'點日期，直接標成整天滿；再點一次恢復',rest:'點日期，直接標成公休；再點一次恢復'}[brush];
+  chips('sl',S.sl);$('wk').checked=!!S.sw;$('wkB').hidden=!S.sw;if(S.sw)chips('sw',S.sw);$('rest').innerHTML=[1,2,3,4,5,6,0].map(i=>`<button class="chip ${S.rest.includes(i)?'on':''}" data-i="${i}" aria-pressed="${S.rest.includes(i)}">${W[i]}</button>`).join('');
+  [...TX,...RG].forEach(i=>{if(document.activeElement!==$(i))$(i).value=S[i]});const kr=S.look==='kr';$('qrF').hidden=S.look!=='script';$('opL').hidden=!kr;$('ink').hidden=kr||S.bg==='solid';$('coL').hidden=S.look!=='block';$('soL').hidden=S.bg!=='solid';$('phB').hidden=S.bg!=='photo';draw()}
+$('prev').onclick=()=>{ym=addM(ym,-1);render()};$('next').onclick=()=>{ym=addM(ym,1);render()};
+$('hot').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;if(d<today)return;if(brush==='edit')return open_(d);const r=day(d);if(brush==='full')act(d,!r.rest&&r.slots.length&&full(r)?'open':'full');else act(d,'rest');keep();render();$('hot').querySelector(`[data-d="${d}"]`)?.focus({preventScroll:true})};
+function open_(d){cur=d;paintD();if(!$('dlg').open)$('dlg').showModal()}
+function paintD(){const r=day(cur);$('dT').textContent=md(cur);$('dP').disabled=cur<=today||cur.slice(8)==='01';$('dN').disabled=addD(cur,1).slice(0,7)!==ym;$('dS').innerHTML=r.rest?'<span class="hint">這天公休</span>':r.none?'<span class="hint">這天還沒有資料，加上時段或按「全部可約」</span>':r.slots.map(s=>`<button class="chip ${s.ok?'':'x'}" data-t="${s.t}" aria-pressed="${s.ok}">${s.t}</button>`).join('')||'<span class="hint">還沒有時段</span>';
+  $('dA').innerHTML='<span class="add"><input type="text" id="dTi" aria-label="這天多加的時段" placeholder="打時間，例 10:30" enterkeyhint="done"><button class="b" data-add="1">這天多加</button></span><span class="err" id="dE" role="status"></span>'}
+$('dS').onclick=e=>{const t=e.target.dataset.t;if(!t)return;const o={...(S.ov[cur]||{})},f=o.off||[];o.off=f.includes(t)?f.filter(x=>x!==t):[...f,t];S.ov[cur]=o;keep();paintD();draw()};
+$('dA').onclick=e=>{if(!e.target.dataset.add)return;const v=pt($('dTi').value);if(!v.length){$('dE').textContent='請先打上時間，例如 10:30';return $('dTi').focus()}const o={...(S.ov[cur]||{})};delete o.none;o.rest=false;o.add=srt([...(o.add||[]),...v]);o.off=(o.off||[]).filter(x=>!v.includes(x));S.ov[cur]=o;keep();paintD();draw()};
+$('dlg').addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(a){act(cur,a);keep();paintD();draw()}else if(e.target===$('dlg'))$('dlg').close()});
+$('dP').onclick=()=>{cur=addD(cur,-1);paintD()};$('dN').onclick=()=>{cur=addD(cur,1);paintD()};$('dX').onclick=()=>$('dlg').close();
+$('ph').onchange=async e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,2400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);photo=c;URL.revokeObjectURL(u);$('phL').textContent='換一張照片';draw()};im.onerror=()=>{$('phL').textContent='這張照片讀不到，換一張 JPG 或 PNG'};im.src=u};
+let rs=0;$('reset').onclick=e=>{if(!rs){rs=1;e.target.textContent='再按一次就會清空';return setTimeout(()=>{rs=0;e.target.textContent='清空，重新開始'},4000)}rs=0;S={...DEF,ov:{}};photo=null;$('phL').textContent='選一張照片';keep();render();e.target.textContent='清空，重新開始'};
+
+/* ---------- 貼上文字 ---------- */
+const PM={fixed:'固定時段',range:'合併區間',all:'全部列出'},PH={fixed:'只放你的固定時段，被約走的會劃線；固定時段都不行、但還有空的，會自動補上。',range:'連續的時間合成一段，例如 9:00–12:00。',all:'貼上什麼就列什麼，時段多的話字會變小。'};
+let pmode='all',picked=false;const fix=()=>S.sl.join('、');
+function paintP(){const D=Object.values(parse($('ptx').value));if(!picked)pmode=D.some(e=>e.t.length>6)?'fixed':'all';$('pm').innerHTML=Object.entries(PM).map(([k,t])=>`<button data-v="${k}" aria-pressed="${k===pmode}">${t}</button>`).join('');$('pmH').textContent=PH[pmode];$('pbL').hidden=pmode!=='fixed'}
+$('pm').onclick=e=>{const v=e.target.dataset.v;if(v){picked=true;pmode=v;paintP();$('pm').querySelector('[aria-pressed=true]').focus()}};$('ptx').oninput=()=>{$('pmsg').textContent='';paintP()};
+$('imp').onclick=()=>{$('pmsg').textContent='';picked=false;$('pb').value=fix();paintP();$('pdlg').showModal();$('ptx').focus()};$('pX').onclick=()=>$('pdlg').close();
+const merge=t=>{const o=[];let a=null,b=null;const out=()=>{if(a)o.push(a===b?a:a+'–'+b)};srt(t).forEach(x=>{if(/–/.test(x)){out();a=b=null;o.push(x)}else if(a&&mins(x)-mins(b)<=30)b=x;else{out();a=b=x}});out();return o};
+function arrange(t,d){ // 貼上的時間 → 圖上要放的時段
+  if(pmode==='range')return{only:merge(t),off:[]};if(pmode==='all')return{only:t,off:[]};
+  const B=srt(dflt(d)),gap=Math.max(60,Math.min(...B.slice(1).map((x,i)=>mins(x)-mins(B[i])),180)),ok=B.filter(x=>t.includes(x)),far=x=>ok.every(y=>Math.abs(mins(x)-mins(y))>=gap);
+  t.forEach(x=>{if(far(x))ok.push(x)});return{only:srt([...ok,...B.filter(x=>!ok.includes(x)&&ok.every(y=>B.includes(y)||Math.abs(mins(x)-mins(y))>=gap))]),ok}}
+$('pgo').onclick=()=>{const x=$('ptx').value,D=parse(x),K=Object.keys(D).sort(),M=$('pmsg');if(pmode==='fixed'){const f=pt($('pb').value);if(!f.length){M.textContent='請先填你的固定時段，例如 10:00、13:00。';return}S.sl=f.slice(0,12)}
+  if(!K.length){const t=pt(x,false);if(!t.length){M.textContent=x.trim()?'找不到日期和時間。日期請寫成 1/5，時間請寫成 10:00。':'請先貼上文字。';return}S.sl=t.slice(0,12);keep();render();$('pdlg').close();$('hint').textContent='沒有寫日期，已設成每天平常的時段。';return}
+  const use=K.filter(d=>d>=today);if(!use.length){M.textContent='這些日期都已經過了，請確認月份。';return}
+  use.forEach(d=>{const e=D[d];if(e.rest&&!e.t.length){S.ov[d]={rest:true};return}const A=arrange(e.t,d);S.ov[d]={rest:false,only:A.only,off:A.ok?A.only.filter(q=>!A.ok.includes(q)):A.off}});
+  const last=use[use.length-1],end=last.slice(0,7);for(let d=today;d.slice(0,7)<=end;d=addD(d,1)){if(D[d]||d.slice(0,7)<use[0].slice(0,7))continue;
+    if(S.rest.includes(dow(d)))delete S.ov[d];else if(d>last||!$('pfull').checked)S.ov[d]={rest:false,none:true};else{const B=pmode==='fixed'?srt(dflt(d)):[];S.ov[d]={rest:false,only:B,off:[...B]}}}
+  ym=use[0].slice(0,7);keep();render();$('pdlg').close();const ms=[...new Set(use.map(d=>+d.slice(5,7)+' 月'))];$('hint').textContent='排好了，共 '+use.length+' 天（'+ms.join('、')+'）。'+(ms.length>1?'按 → 看下個月。':'點日期可以再改。')+(addD(last,1).slice(0,7)===end?md(last)+'之後沒有資料，先留白。':'')};
+
+/* ---------- 文字版 ---------- */
+function mk(){const L=month().filter(r=>!r.past&&!r.rest&&!r.none&&(S.tfull||!full(r))),o=[+ym.slice(5)+' 月'+(S.title||'預約時段')];let pw=null;L.forEach(r=>{const wk=addD(r.d,-((dow(r.d)+6)%7));if(S.tf==='week'&&wk!==pw){const a=wk<ym+'-01'?ym+'-01':wk;let b=addD(wk,6);if(b.slice(0,7)!==ym)b=addD(addM(ym,1)+'-01',-1);o.push('','【'+ +a.slice(5,7)+'/'+ +a.slice(8)+'–'+ +b.slice(5,7)+'/'+ +b.slice(8)+'】');pw=wk}else if(pw===null){o.push('');pw=wk}o.push(md(r.d)+' '+(r.slots.filter(s=>s.ok).map(s=>s.t).join('、')||'已約滿'))});if(!L.length)o.push('','這個月已經約滿');if(S.contact||S.shop)o.push('',...[S.contact,S.shop].filter(Boolean));return o.join('\n')}
+function text(){seg('tf',S.tf);$('tfull').checked=S.tfull;$('txt').value=mk();$('tC').textContent='複製'}
+$('text').onclick=()=>{text();$('tdlg').showModal()};$('tfull').onchange=e=>{S.tfull=e.target.checked;keep();text()};$('tX').onclick=()=>$('tdlg').close();
+$('tC').onclick=async()=>{try{await navigator.clipboard.writeText($('txt').value);$('tC').textContent='已複製'}catch(e){$('txt').select();document.execCommand&&document.execCommand('copy');$('tC').textContent='已選取，請按複製'}};
+
+/* ---------- 存圖、分享 ---------- */
+const IN=/Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);$('inapp').hidden=!IN;
+const name=()=>'空檔月曆_'+ym+(S.bg==='clear'?'_透明':'')+'.png',hold=()=>{const u=URL.createObjectURL(blob);$('im').src=u;$('idlg').showModal()};$('iX').onclick=()=>$('idlg').close();
+$('save').onclick=()=>{if(!blob)return;if(IN)return hold();const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)};
+$('share').onclick=async()=>{if(!blob)return;const f=new File([blob],name(),{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError')hold()}}else hold()};
+render();
+}
+</script></body></html>
