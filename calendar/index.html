@@ -34,9 +34,33 @@ input[type=range]{width:100%;height:36px;accent-color:var(--vio)}input[type=colo
 dialog{border:0;border-radius:18px;padding:20px;width:min(440px,calc(100vw - 24px));max-height:88dvh;overflow:auto;color:var(--ink)}dialog::backdrop{background:#17141c99}dialog h2{font-size:23px;font-weight:900}.dh{display:flex;justify-content:space-between;align-items:center;gap:8px}dialog>*+*{margin-top:14px}
 #ptx{display:block;width:100%;min-height:150px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:12px;line-height:1.6}.err{flex-basis:100%;font-size:14px;color:#b3261e;font-weight:700}.add .b{white-space:nowrap;flex:none}.add input[type=text],.f .add input[type=text]{width:min(190px,48vw);margin:0;min-height:44px}#txt{width:100%;min-height:260px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:12px;line-height:1.65}
 .free{background:var(--soft);padding:34px 0}.free h2{font-size:24px;font-weight:900}.free p{margin:8px 0 14px;max-width:38em}
-</style></head><body>
-<header class="top"><div class="in"><a class="logo" href="../">Ann<i>mi</i></a><nav aria-label="主選單"><a href="../cloud-manager/">雲端店長</a><a href="../cloud-books/">雲端記帳本</a><a href="../ai-workflow/">AI 工作流</a></nav></div></header>
-<main class="in"><div class="intro"><h1>空檔月曆產生器</h1><p>貼上空檔文字，或點一點日期，預約時段圖就排好了。免費、不用註冊。</p></div>
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5.3.1/latin-400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5.3.1/latin-500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5.3.1/latin-600.css"><link rel="stylesheet" href="../assets/new.css"><style>
+/* 新版：和線上選物店、預約系統同一套 */
+:root{--vio:#111;--vio2:#111;--ink:#111;--sub:#666;--line:#e4e4e4;--soft:#f4f4f4;--bg:#fff}
+.ns *{border-radius:0!important}
+.ns :focus-visible{outline:2px solid #111;outline-offset:2px}
+.ns .intro{padding:34px 0 22px}.ns .intro .ey{display:block;font-size:15px;color:var(--km);letter-spacing:-.01em;font-weight:500}
+.ns .intro h1{font-size:clamp(38px,7vw,64px);font-weight:600;letter-spacing:-.035em;line-height:1.08;margin-top:4px}.ns .intro p{color:var(--km)}
+.ns main.in{max-width:1440px;padding-inline:16px}@media(min-width:800px){.ns main.in{padding-inline:36px}}
+.ns .nav b{font-size:21px;font-weight:600;letter-spacing:-.02em}
+.ns .b{border:0;box-shadow:inset 0 0 0 1px var(--kb);background:#fff;font-weight:500}
+.ns .btn{border-radius:0;font-weight:500;min-height:52px;border:1px solid #111}.ns .btn.pri{background:#111;border-color:#111;color:#fff}
+.ns .seg{background:none;padding:0;gap:7px}.ns .seg button{box-shadow:inset 0 0 0 1px var(--kb);background:#fff;min-height:46px;font-weight:400}.ns .seg button[aria-pressed=true]{background:#111;color:#fff;font-weight:500;box-shadow:none}
+.ns .chip{border:0;box-shadow:inset 0 0 0 1px var(--kb);color:#111;font-weight:500;background:#fff}.ns .chip.on{background:#111;color:#fff;box-shadow:none}.ns .chip.x{box-shadow:inset 0 0 0 1px var(--kl);color:#8a8a8a}
+.ns .f label,.ns .lb{font-weight:500}.ns .side legend{font-weight:600;letter-spacing:-.02em;padding-top:18px;border-top:1px solid #111;width:100%}
+.ns .f input[type=text],.ns .f textarea,.ns .add input,.ns input[type=color],.ns dialog input[type=text],.ns dialog textarea{border:1px solid var(--kb)!important;background:#fff}
+.ns .chk input,.ns input[type=range]{accent-color:#111}
+.ns #hot button{-webkit-tap-highlight-color:#0002}.ns #hot button:hover{background:#0000001a}
+.ns .warn{background:var(--ks)}
+.ns .bar{background:#fff;border-top:1px solid var(--kl)}.ns .bar button{border:1px solid #111;color:#111;background:#fff;font-weight:500;min-height:52px}.ns .bar .p{background:#111;color:#fff}
+.ns dialog{color:#111}.ns dialog::backdrop{background:#0009}.ns dialog h2{font-weight:600;letter-spacing:-.02em}
+.ns .free{background:var(--ks);margin-top:20px}.ns .free h2{font-weight:600;letter-spacing:-.02em}.ns .free .in{max-width:1440px;padding-inline:16px}@media(min-width:800px){.ns .free .in{padding-inline:36px}}
+.ns .ft{padding-bottom:110px}
+</style></head><body class="ns">
+<a class="an" href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">免費小工具，不用註冊。有問題可以問 LINE 官方帳號 @514hroag</a>
+<header class="hd"><div class="w"><a class="lg" href="../">Annmi</a><a class="rt" href="../">回首頁</a></div></header>
+<nav class="nv" aria-label="主選單"><div class="w"><a href="../cloud-manager/">雲端店長</a><a href="../cloud-accounting/">雲端會計</a><a href="../cloud-books/">雲端記帳本</a><a href="../ai-workflow/">AI 工作流</a><a href="../calendar/" aria-current="page">空檔月曆</a><a href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">美業預約</a><a href="../about/">Annmi 經歷</a></div></nav>
+<main class="in"><div class="intro"><span class="en ey">Calendar</span><h1>空檔月曆產生器</h1><p>貼上空檔文字，或點一點日期，預約時段圖就排好了。免費、不用註冊。</p></div>
 <p class="warn" id="inapp" hidden>你正在 App 內建的瀏覽器裡，可能沒辦法存圖。請點右上角選單，改用 Safari 或 Chrome 開啟。</p>
 <div class="lay"><section class="pv" style="padding:0" aria-label="預覽">
 <div class="nav"><button class="b" id="prev" aria-label="上個月">←</button><b id="mon"></b><button class="b" id="next" aria-label="下個月">→</button></div>
@@ -72,7 +96,11 @@ dialog{border:0;border-radius:18px;padding:20px;width:min(440px,calc(100vw - 24p
 <p class="hint" style="text-align:left;margin-top:12px">你填的內容和照片都留在這台裝置，不會上傳。</p>
 </div></div></main>
 <section class="free"><div class="in"><h2>這是 Annmi 自己在用的小工具</h2><p>我開飲料店也做美容工作室，排空檔圖排到很煩，就自己做了一個，順便分享給你。有店員要排班、或想把帳記清楚的，也可以看看我做的系統。</p><a class="btn pri" href="../cloud-manager/">看雲端店長</a></div></section>
-<footer class="site"><div class="in"><span>© 2026 Annmi 著作權所有</span><span class="links"><a href="../">回首頁</a><a href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">聯絡 Annmi</a></span></div></footer>
+<footer class="ft"><div class="w">
+  <div class="ob" aria-hidden="true"><img src="../book/img/star.png" alt=""><img src="../book/img/heart.png" alt=""><img src="../book/img/ball.png" alt=""><img src="../book/img/cube.png" alt=""></div>
+  <div class="ln"><a href="../">回首頁</a><a href="../cloud-manager/">雲端店長</a><a href="../cloud-books/">雲端記帳本</a><a href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">聯絡 Annmi</a></div>
+  <p class="cp">© 2026 Annmi 著作權所有</p>
+</div></footer>
 <div class="bar"><div><button id="text">文字版</button><button id="save">下載圖片</button><button class="p" id="share">分享</button></div></div>
 <dialog id="dlg" aria-labelledby="dT"><div class="dh"><button class="b" id="dP" aria-label="前一天">←</button><h2 id="dT"></h2><button class="b" id="dN" aria-label="後一天">→</button></div><p class="hint" style="text-align:left">點時段切換可約或劃線。</p><div class="chips" id="dS"></div><div class="chips" id="dA"></div><div class="chips"><button class="b" data-a="full">整天滿</button><button class="b" data-a="rest">公休</button><button class="b" data-a="open">全部可約</button><button class="b" data-a="reset">恢復預設</button></div><button class="btn pri" id="dX" style="width:100%">完成</button></dialog>
 <dialog id="pdlg" aria-labelledby="pT"><h2 id="pT">貼上空檔文字</h2><p style="font-size:15px;color:var(--sub)">從預約系統或 LINE 複製空檔，整段貼上就好，日期和時間會自動辨識。</p><textarea id="ptx" aria-label="空檔文字" placeholder="1/5（二）10:00、13:00、16:30&#10;1/6（三）已約滿&#10;1/7（四）14:00、19:00"></textarea>
