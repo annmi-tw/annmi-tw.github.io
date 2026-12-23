@@ -19,6 +19,9 @@ img{display:block;max-width:100%}
 /* 星軌主視覺 */
 .sky{position:relative;overflow:hidden;background:#07080b;color:#fff}
 .sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sky::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,8,11,0) 40%,rgba(7,8,11,.78) 72%)}
+@media(min-width:900px){.sky::after{background:linear-gradient(90deg,rgba(7,8,11,.82) 0,rgba(7,8,11,.55) 38%,rgba(7,8,11,0) 58%)}}
+.sky .w{z-index:1}
 .sky .w{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:center;padding-block:28px 52px}
 @media(min-width:900px){.sky .w{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:40px;min-height:min(84svh,760px);padding-block:56px}.sky .tx{order:-1}}
 .sky .ey{font-size:14px;color:#a8a8a8;font-weight:500}
@@ -62,7 +65,7 @@ img{display:block;max-width:100%}
 /* 圖文並排 */
 .split{display:grid;grid-template-columns:minmax(0,1fr);background:var(--ks);margin-top:clamp(56px,7vw,96px)}
 @media(min-width:800px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.split .ph{aspect-ratio:16/10;overflow:hidden}.split .ph img{width:100%;height:100%;object-fit:cover}
+.split .ph{position:relative;aspect-ratio:16/10;overflow:hidden}.split .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(min-width:800px){.split .ph{aspect-ratio:auto;min-height:460px}}
 .split .bx{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:36px 16px 40px}
 @media(min-width:800px){.split .bx{padding:48px clamp(36px,5vw,80px)}}
@@ -106,7 +109,7 @@ img{display:block;max-width:100%}
       </g>
       <circle id="pole" cx="280" cy="210" r="54" fill="#fff"/><text class="c" x="280" y="217" text-anchor="middle">Annmi</text>
       <circle class="nd" cx="110" cy="80" r="34"/><text x="110" y="85" text-anchor="middle">飲料店</text><text class="s" x="110" y="132" text-anchor="middle">開店近 16 年</text>
-      <circle class="nd" cx="450" cy="80" r="34"/><text x="450" y="85" text-anchor="middle">BANHADA</text><text class="s" x="450" y="132" text-anchor="middle">睫毛品牌代理</text>
+      <circle class="nd" cx="450" cy="80" r="34"/><text x="450" y="85" text-anchor="middle" style="font-size:13px">BANHADA</text><text class="s" x="450" y="132" text-anchor="middle">睫毛品牌代理</text>
       <circle class="nd" cx="70" cy="230" r="34"/><text x="70" y="235" text-anchor="middle">IMMII</text><text class="s" x="70" y="282" text-anchor="middle">美容工作室</text>
       <circle class="nd" cx="490" cy="230" r="34"/><text x="490" y="235" text-anchor="middle">美甲</text><text class="s" x="490" y="282" text-anchor="middle">19naaaail</text>
       <circle class="nd" cx="150" cy="360" r="34"/><text x="150" y="365" text-anchor="middle">雲端店長</text>
@@ -195,10 +198,10 @@ img{display:block;max-width:100%}
   function rnd(a,b){return a+Math.random()*(b-a)}
   function build(){
     var s=Math.ceil(R*2*dpr),o=document.createElement('canvas');o.width=o.height=s;var g=o.getContext('2d');g.translate(s/2,s/2);g.scale(dpr,dpr);
-    var n=Math.round(Math.min(900,R*1.4)),len=0.85;
+    var n=Math.round(Math.min(620,R*.95)),len=0.85;
     for(var i=0;i<n;i++){
-      var r=Math.pow(Math.random(),.62)*R;if(r<70)continue;
-      var a0=Math.random()*Math.PI*2,L=len*rnd(.85,1.15),seg=7,w=rnd(.45,1.5),al=rnd(.18,.85);
+      var r=Math.pow(Math.random(),.62)*R;if(r<80)continue;
+      var a0=Math.random()*Math.PI*2,L=len*rnd(.85,1.15),seg=7,w=rnd(.45,1.5),al=rnd(.14,.75);
       var c=Math.random()<.18?'200,220,255':Math.random()<.12?'255,226,196':'255,255,255';
       g.lineWidth=w;g.lineCap='round';
       for(var j=0;j<seg;j++){g.strokeStyle='rgba('+c+','+(al*(j+1)/seg).toFixed(3)+')';g.beginPath();g.arc(0,0,r,a0+L*j/seg,a0+L*(j+1)/seg);g.stroke()}
