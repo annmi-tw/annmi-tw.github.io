@@ -100,6 +100,39 @@ img{display:block;max-width:100%}
 .cta .w{padding-block:clamp(48px,6vw,80px);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .cta .en{font-size:clamp(44px,7vw,84px);line-height:1}
 .cta p{color:#cfcfcf}.cta .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.cta small{color:#9b9b9b;font-size:13px}
+/* 首頁頂部：一打開先看到宇宙；電腦滑過才出現選單，手機收成三條線 */
+.top{position:fixed;top:0;left:0;right:0;z-index:40;height:60px}
+.top .hd{position:static}
+.top .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Instrument Sans','ZevHeiTC-N Web',system-ui,sans-serif;font-size:20px;font-weight:600;letter-spacing:-.03em;color:#fff;mix-blend-mode:difference;pointer-events:none;transition:opacity .25s}
+.top .hint i{position:absolute;right:max(20px,calc((100vw - 1240px)/2 + 20px));display:flex;flex-direction:column;gap:5px;width:22px}
+.top .hint i::before,.top .hint i::after,.top .hint i span{content:"";display:block;height:1.5px;background:currentColor}
+.top .bar{position:absolute;top:0;left:0;right:0;transform:translateY(-100%);opacity:0;transition:transform .3s ease,opacity .25s;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.top:hover .bar,.top:focus-within .bar{transform:none;opacity:1}
+.top:hover .hint,.top:focus-within .hint{opacity:0}
+.mb{display:none}
+.sky .w{padding-top:72px}
+@media (max-width:899px),(hover:none){
+ .top{height:56px}
+ .top .bar{display:none}
+ .top .hint{justify-content:flex-start;padding-left:20px;font-size:19px}
+ .top .hint i{display:none}
+ .mb{display:flex;position:absolute;top:0;right:6px;width:48px;height:56px;align-items:center;justify-content:center;background:none;border:0;padding:0;color:#fff;mix-blend-mode:difference;cursor:pointer}
+ .mb span{display:flex;flex-direction:column;gap:5px;width:22px}
+ .mb span::before,.mb span::after,.mb span i{content:"";display:block;height:1.5px;background:currentColor}
+ .sky .w{padding-top:56px}
+}
+.mm{position:fixed;inset:0;z-index:60;background:#fff;color:var(--k);overflow-y:auto;display:flex;flex-direction:column}
+.mm[hidden]{display:none}
+.mm .mh{display:flex;align-items:center;justify-content:space-between;height:56px;padding-left:20px;border-bottom:1px solid var(--kl)}
+.mm .mh b{font-family:'Instrument Sans',system-ui,sans-serif;font-size:19px;font-weight:600;letter-spacing:-.03em}
+.mm .mx{width:56px;height:56px;border:0;background:none;font-size:26px;line-height:1;color:var(--k);cursor:pointer}
+.mm nav{display:flex;flex-direction:column;padding:8px 20px}
+.mm nav a{display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid var(--kl);font-size:18px;font-weight:500;color:var(--k);text-decoration:none}
+.mm nav a::after{content:"→";color:var(--km)}
+.mm .mf{padding:24px 20px 32px;margin-top:auto}
+.mm .mf .bt{display:flex;align-items:center;justify-content:center;min-height:50px;background:var(--k);color:#fff;text-decoration:none;font-weight:500}
+.mm .mf p{margin-top:12px;font-size:13px;color:var(--km);text-align:center}
+@media (prefers-reduced-motion:reduce){.top .bar,.top .hint{transition:none}}
 </style>
 <link rel="canonical" href="https://annmi-tw.github.io/">
 <meta property="og:type" content="website">
@@ -165,9 +198,10 @@ img{display:block;max-width:100%}
 <meta property="og:image" content="https://annmi-tw.github.io/assets/og-image.jpg">
 </head>
 <body class="ns">
-<a class="an" href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">美業預約、系統和課程的問題，都可以加 LINE 官方帳號 @514hroag</a>
+<div class="top" id="top"><span class="hint" aria-hidden="true">Annmi<i><span></span></i></span><button class="mb" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="mm"><span><i></i></span></button><div class="bar"><a class="an" href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">美業預約、系統和課程的問題，都可以加 LINE 官方帳號 @514hroag</a>
 <header class="hd"><div class="w"><a class="lg" href="./">Annmi</a><a class="rt" href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">預約</a></div></header>
-<nav class="nv" aria-label="主選單"><div class="w"><a href="cloud-manager/">雲端店長</a><a href="cloud-accounting/">雲端會計</a><a href="cloud-books/">雲端記帳本</a><a href="ai-workflow/">AI 工作流</a><a href="immii-courses/">IMMII 課程</a><a href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">美業預約</a><a href="about/">Annmi 經歷</a><a href="https://banhada-tw.gogoshopapp.com" target="_blank" rel="noopener">線上選物店</a></div></nav>
+<nav class="nv" aria-label="主選單"><div class="w"><a href="cloud-manager/">雲端店長</a><a href="cloud-accounting/">雲端會計</a><a href="cloud-books/">雲端記帳本</a><a href="ai-workflow/">AI 工作流</a><a href="immii-courses/">IMMII 課程</a><a href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">美業預約</a><a href="about/">Annmi 經歷</a><a href="https://banhada-tw.gogoshopapp.com" target="_blank" rel="noopener">線上選物店</a></div></nav></div></div>
+<div class="mm" id="mm" hidden role="dialog" aria-modal="true" aria-label="選單"><div class="mh"><b>Annmi</b><button class="mx" type="button" aria-label="關閉選單">×</button></div><nav aria-label="手機選單"><a href="cloud-manager/">雲端店長</a><a href="cloud-accounting/">雲端會計</a><a href="cloud-books/">雲端記帳本</a><a href="ai-workflow/">AI 工作流</a><a href="immii-courses/">IMMII 課程</a><a href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">美業預約</a><a href="about/">Annmi 經歷</a><a href="https://banhada-tw.gogoshopapp.com" target="_blank" rel="noopener">線上選物店</a><a href="calendar/">空檔月曆產生器</a><a href="qa/">問答</a></nav><div class="mf"><a class="bt" href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">預約／加 LINE 官方帳號</a><p>LINE 官方帳號：@514hroag</p></div></div>
 
 <section class="sky" id="sky">
   <canvas id="trail" aria-hidden="true"></canvas>
@@ -300,6 +334,14 @@ img{display:block;max-width:100%}
   function tick(ts){if(on&&!hold){if(last)T+=(ts-last)/1000;place()}last=ts;requestAnimationFrame(tick)}
   requestAnimationFrame(tick);
 })();
+</script>
+<script>
+(function(){var b=document.querySelector('.mb'),m=document.getElementById('mm'),x=m.querySelector('.mx');
+function op(){m.hidden=false;b.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';x.focus()}
+function cl(){m.hidden=true;b.setAttribute('aria-expanded','false');document.body.style.overflow='';b.focus()}
+b.addEventListener('click',op);x.addEventListener('click',cl);
+m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.hidden=true;b.setAttribute('aria-expanded','false');document.body.style.overflow=''})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)cl()});})();
 </script>
 </body>
 </html>
