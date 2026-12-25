@@ -311,11 +311,12 @@ img{display:block;max-width:100%}
   og.appendChild(el('circle',{r:300,'class':'ob'}));og.appendChild(el('circle',{r:309,'class':'ob'}));
   for(d=0;d<360;d+=30){t=(d-90)*Math.PI/180;var tx=el('text',{x:(Math.cos(t)*324).toFixed(1),y:(Math.sin(t)*324+3).toFixed(1),'text-anchor':'middle','class':'dg'});tx.textContent=d+'°';og.appendChild(tx)}
   /* 行星 */
-  var P=[].slice.call(document.querySelectorAll('.sys .pl')).map(function(a){var t=a.querySelectorAll('text');return{el:a,r:+a.dataset.r,a0:+a.dataset.a*Math.PI/180,t:t,dx:+t[0].getAttribute('x'),side:1}});
+  var P=[].slice.call(document.querySelectorAll('.sys .pl')).map(function(a){var t=a.querySelectorAll('text');return{el:a,r:+a.dataset.r,a0:+a.dataset.a*Math.PI/180,t:t,dx:+t[0].getAttribute('x'),side:1,off:0,x:0,y:0,size:+a.querySelectorAll('circle[fill^="url"]')[0].getAttribute('r')}});
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches,T=0,last=0,hold=false,on=true;
-  function place(){P.forEach(function(p){var w=2*Math.PI/420*Math.pow(105/p.r,1.5),a=p.a0+w*T,x=Math.cos(a)*p.r,side=x>140?-1:x<-60?1:p.side;p.el.setAttribute('transform','translate('+x.toFixed(2)+' '+(Math.sin(a)*p.r).toFixed(2)+')');if(side!==p.side){p.side=side;for(var i=0;i<p.t.length;i++){p.t[i].setAttribute('x',side*p.dx);p.t[i].setAttribute('text-anchor',side<0?'end':'start')}}})}
+  function place(){P.forEach(function(p){var w=2*Math.PI/420*Math.pow(105/p.r,1.5),a=p.a0+w*T+p.off,x=p.x=Math.cos(a)*p.r,side=x>140?-1:x<-60?1:p.side;p.el.setAttribute('transform','translate('+x.toFixed(2)+' '+(p.y=Math.sin(a)*p.r).toFixed(2)+')');if(side!==p.side){p.side=side;for(var i=0;i<p.t.length;i++){p.t[i].setAttribute('x',side*p.dx);p.t[i].setAttribute('text-anchor',side<0?'end':'start')}}})}
   P.forEach(function(p){p.el.addEventListener('pointerenter',function(){hold=true});p.el.addEventListener('pointerleave',function(){hold=false});p.el.addEventListener('focus',function(){hold=true});p.el.addEventListener('blur',function(){hold=false})});
   place();
+  window.SKY={P:P,place:place,still:still,on:function(){return on}};
   /* 星空：彩色星點、大星加光暈、一條銀河塵帶 */
   if(!cv.getContext)return;
   var ctx=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),seed=11;
@@ -340,6 +341,7 @@ img{display:block;max-width:100%}
   requestAnimationFrame(tick);
 })();
 </script>
+<script src="assets/egg/egg.js"></script>
 <script>
 (function(){var b=document.querySelector('.mb'),m=document.getElementById('mm'),x=m.querySelector('.mx');
 function op(){m.hidden=false;b.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';x.focus()}
