@@ -226,8 +226,8 @@ $('dA').onclick=e=>{if(!e.target.dataset.add)return;const v=pt($('dTi').value);i
 $('dlg').addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(a){act(cur,a);keep();paintD();draw()}else if(e.target===$('dlg'))$('dlg').close()});
 $('dWb').onclick=()=>{const t=$('dW').value.trim();if(!t){if(day(cur).why){act(cur,'reset');keep();paintD();draw()}return $('dW').focus()}setWhy(cur,t);keep();paintD();draw()};$('dW').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('dWb').click()}};
 $('dP').onclick=()=>{cur=addD(cur,-1);paintD()};$('dN').onclick=()=>{cur=addD(cur,1);paintD()};$('dX').onclick=()=>$('dlg').close();
-$('ph').onchange=async e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,2400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);photo=c;URL.revokeObjectURL(u);$('phL').textContent='換一張照片';draw()};im.onerror=()=>{$('phL').textContent='這張照片讀不到，換一張 JPG 或 PNG'};im.src=u};
-let rs=0;$('reset').onclick=e=>{if(!rs){rs=1;e.target.textContent='再按一次就會清空';return setTimeout(()=>{rs=0;e.target.textContent='清空，重新開始'},4000)}rs=0;S={...DEF,ov:{}};photo=null;$('phL').textContent='選一張照片';keep();render();e.target.textContent='清空，重新開始'};
+$('ph').onchange=async e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,2400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);photo=c;URL.revokeObjectURL(u);$('phL').textContent='換一張照片';draw();try{const z=Math.min(1,1400/Math.max(c.width,c.height)),s=document.createElement('canvas');s.width=c.width*z;s.height=c.height*z;const g=s.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,s.width,s.height);g.drawImage(c,0,0,s.width,s.height);localStorage.setItem(KEY+'-photo',s.toDataURL('image/jpeg',.8))}catch(e){}};im.onerror=()=>{$('phL').textContent='這張照片讀不到，換一張 JPG 或 PNG'};im.src=u};
+let rs=0;$('reset').onclick=e=>{if(!rs){rs=1;e.target.textContent='再按一次就會清空';return setTimeout(()=>{rs=0;e.target.textContent='清空，重新開始'},4000)}rs=0;S={...DEF,ov:{}};photo=null;try{localStorage.removeItem(KEY+'-photo')}catch(e){}$('phL').textContent='選一張照片';keep();render();e.target.textContent='清空，重新開始'};
 
 /* ---------- 貼上文字 ---------- */
 const PM={fixed:'固定時段',range:'合併區間',all:'全部列出'},PH={fixed:'只放你的固定時段，被約走的會劃線；固定時段都不行、但還有空的，會自動補上。',range:'連續的時間合成一段，例如 9:00–12:00。',all:'貼上什麼就列什麼，時段多的話字會變小。'};
@@ -257,6 +257,8 @@ $('tC').onclick=async()=>{try{await navigator.clipboard.writeText($('txt').value
 /* ---------- 存圖、分享 ---------- */
 const IN=/Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);$('inapp').hidden=!IN;
 const name=()=>'空檔月曆_'+ym+(S.bg==='clear'?'_透明':'')+'.png',hold=()=>{const u=URL.createObjectURL(blob);$('im').src=u;$('idlg').showModal()};$('iX').onclick=()=>$('idlg').close();
+/* 上次的照片，只存在這台裝置 */
+try{const p=localStorage.getItem(KEY+'-photo');if(p){const im=new Image();im.onload=()=>{if(!photo){photo=im;$('phL').textContent='換一張照片';draw()}};im.src=p}}catch(e){}
 $('save').onclick=()=>{if(!blob)return;if(IN)return hold();const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)};
 $('share').onclick=async()=>{if(!blob)return;const f=new File([blob],name(),{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError')hold()}}else hold()};
 render();
