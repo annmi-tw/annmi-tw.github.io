@@ -43,6 +43,7 @@
 
 - [線上選物店](https://banhada-tw.gogoshopapp.com)：BANHADA 睫毛產品、19naaaail 穿戴甲、美甲材料用品和 3D 列印小物。
 - [穿戴甲可以重複戴嗎？](https://annmi-tw.github.io/qa/can-press-on-nails-be-reused/)：可以。拆的時候不要硬扯，拆下來後把殘膠清乾淨，再依尺寸收好，大多數穿戴甲都能再戴。可以戴幾次，要看甲片狀況和你用的黏法。
+- [美甲工具怎麼收納比較好用？](https://annmi-tw.github.io/qa/nail-tool-storage-tips/)：美甲工具最好照「使用順序」和「怕不怕光」分開放：每天會用到的工具放在桌面一伸手就拿得到的位置，凝膠和凝膠筆放在不透光、遠離窗邊的地方。這樣做完一組指甲不用到處找東西，凝膠也比較不會提早變硬。
 
 ## 關於
 
