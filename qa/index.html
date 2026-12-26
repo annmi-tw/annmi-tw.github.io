@@ -34,6 +34,14 @@
 .qlist a{display:block;background:#fff;border:1px solid #e4dcef;border-radius:14px;padding:18px 20px;color:var(--ink)}
 .qlist a b{font-size:19px;display:block}
 .qlist a span{color:var(--sub);font-size:15px}
+.qnav{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid #111;border-bottom:1px solid #111;max-width:780px;margin-bottom:8px}
+.qnav a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 14px;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;border-right:1px solid #e4e4e4}
+.qnav a:last-child{border-right:0}.qnav a:hover{background:#f4f4f4}
+.qnav i{font-style:normal;font-weight:500;color:var(--sub);font-size:13px}
+.qcat{max-width:780px;padding-top:36px;scroll-margin-top:16px}
+.qcat .qlist a{text-decoration:none}.qcat .qlist a:hover b{text-decoration:underline}
+.qcat h2{font-size:24px;font-weight:900}.qcat .qd{color:var(--sub);font-size:14px;margin:4px 0 14px}
+@media(max-width:560px){.qnav a{flex:1 1 50%;border-bottom:1px solid #e4e4e4}.qnav a:nth-child(2n){border-right:0}}
 </style>
 <meta name="description" content="店家排班排休、勞基法、接案記帳報稅、小規模營業人營業稅、睫毛管理、穿戴甲和美甲工具的常見問題。">
 <link rel="canonical" href="https://annmi-tw.github.io/qa/">
@@ -120,10 +128,31 @@
 </div></header>
 
 <section class="ph"><div class="in"><span class="tag" style="background:rgba(176,38,255,.18);color:#e5c8ff">問答</span>
-<h1>店家和接案者常問的問題</h1><p class="lead">排班排休、勞基法、記帳和報稅，我把查過官方資料的答案整理在這裡；也有睫毛管理、穿戴甲和美甲工具的問題。</p></div></section>
-<section><div class="in"><div class="qlist">
-<a href="nail-tool-storage-tips/"><b>美甲工具怎麼收納比較好用？</b><span>美甲工具最好照「使用順序」和「怕不怕光」分開放：每天會用到的工具放在桌面一伸手就拿得到的位置，凝膠和凝膠筆放在不透光…</span></a><a href="lash-lift-aftercare/"><b>睫毛管理後要怎麼照顧？</b><span>睫毛管理做完後，最重要的是 12 小時內別讓睫毛碰水、別揉眼睛，讓捲度好好定型。之後每天輕輕梳理、溫和清潔，捲度就比…</span></a><a href="can-press-on-nails-be-reused/"><b>穿戴甲可以重複戴嗎？</b><span>可以。拆的時候不要硬扯，拆下來後把殘膠清乾淨，再依尺寸收好，大多數穿戴甲都能再戴。可以戴幾次，要看甲片狀況和你用的黏…</span></a><a href="first-lash-lift-tips/"><b>第一次做睫毛管理要注意什麼？</b><span>第一次做睫毛管理，當天最好不要化眼妝，隱形眼鏡也先拿掉。做完後在一段時間內避免碰水、搓揉眼睛，並照美睫師的說明保養。…</span></a><a href="lash-lift-vs-lash-extensions/"><b>睫毛管理和嫁接睫毛有什麼不同？</b><span>睫毛管理是把你自己的睫毛整理得捲翹有型，不另外接假睫毛；嫁接是用專用膠把人工睫毛一根根接在自己的睫毛上，增加長度和濃…</span></a><a href="fair-drink-shop-scheduling/"><b>飲料店怎麼排班比較公平？</b><span>公平的排班靠三件事：規則先講好、畫假順序輪流、排好的班表大家都看得到。再加上一條底線：每個人的班都要符合勞基法。…</span></a><a href="labor-law-day-off-rules/"><b>員工排休要符合勞基法哪些規定？</b><span>最基本的是三條：每七天要有一天例假和一天休息日；每天正常工時 8 小時、每週 40 小時；換班之間至少連續休息 11 小…</span></a><a href="choose-day-off-system/"><b>手機畫假系統怎麼選？</b><span>先看三件事：員工用手機能不能直接畫、能不能照你店裡的規則排、會不會幫你檢查勞基法。再看資料放在哪裡和費用怎麼算，最後一定…</span></a><a href="freelancer-bookkeeping-tax/"><b>接案者怎麼記帳報稅？</b><span>接案收入每年 5 月併入綜合所得稅申報。業主付款時可能先扣 10% 所得稅和 2.11% 二代健保補充保費，被扣的所得稅…</span></a><a href="small-business-vat/"><b>小規模營業人營業稅怎麼算？</b><span>小規模營業人的營業稅率是 1%，不用自己申報，國稅局每季依查定的銷售額開繳款書給你。拿到有記載稅額的進項憑證，在期限前送…</span></a>
-</div></div></section>
+<h1>常見問題</h1><p class="lead">睫毛管理、穿戴甲和美甲，還有店家排班、勞基法、記帳和報稅的問題，分類整理在這裡。排班和報稅的答案都查過官方資料。</p></div></section>
+<section><div class="in">
+<!-- 問答分類：lash 睫毛管理／nail 穿戴甲和美甲／shift 排班和勞基法／tax 記帳和報稅。新文章放進對應分類的 qa:分類 那行下面，並更新上面 qnav 的數字。 -->
+<nav class="qnav" aria-label="問答分類"><a href="#lash">睫毛管理<i>3</i></a><a href="#nail">穿戴甲和美甲<i>2</i></a><a href="#shift">排班和勞基法<i>3</i></a><a href="#tax">記帳和報稅<i>2</i></a></nav>
+<section class="qcat" id="lash"><h2>睫毛管理</h2><p class="qd">BANHADA 台灣總代理整理的睫毛管理問題</p>
+<!-- qa:lash 新文章加在這行下面 -->
+<div class="qlist" data-cat="lash">
+<a href="lash-lift-aftercare/"><b>睫毛管理後要怎麼照顧？</b><span>睫毛管理做完後，最重要的是 12 小時內別讓睫毛碰水、別揉眼睛，讓捲度好好定型。之後每天輕輕梳理、溫和清潔，捲度就比…</span></a><a href="first-lash-lift-tips/"><b>第一次做睫毛管理要注意什麼？</b><span>第一次做睫毛管理，當天最好不要化眼妝，隱形眼鏡也先拿掉。做完後在一段時間內避免碰水、搓揉眼睛，並照美睫師的說明保養。…</span></a><a href="lash-lift-vs-lash-extensions/"><b>睫毛管理和嫁接睫毛有什麼不同？</b><span>睫毛管理是把你自己的睫毛整理得捲翹有型，不另外接假睫毛；嫁接是用專用膠把人工睫毛一根根接在自己的睫毛上，增加長度和濃…</span></a>
+</div></section>
+<section class="qcat" id="nail"><h2>穿戴甲和美甲</h2><p class="qd">19naaaail 穿戴甲和美甲工具</p>
+<!-- qa:nail 新文章加在這行下面 -->
+<div class="qlist" data-cat="nail">
+<a href="can-press-on-nails-be-reused/"><b>穿戴甲可以重複戴嗎？</b><span>可以。拆的時候不要硬扯，拆下來後把殘膠清乾淨，再依尺寸收好，大多數穿戴甲都能再戴。可以戴幾次，要看甲片狀況和你用的黏…</span></a><a href="nail-tool-storage-tips/"><b>美甲工具怎麼收納比較好用？</b><span>美甲工具最好照「使用順序」和「怕不怕光」分開放：每天會用到的工具放在桌面一伸手就拿得到的位置，凝膠和凝膠筆放在不透光…</span></a>
+</div></section>
+<section class="qcat" id="shift"><h2>排班和勞基法</h2><p class="qd">飲料店和小店的排班、排休</p>
+<!-- qa:shift 新文章加在這行下面 -->
+<div class="qlist" data-cat="shift">
+<a href="fair-drink-shop-scheduling/"><b>飲料店怎麼排班比較公平？</b><span>公平的排班靠三件事：規則先講好、畫假順序輪流、排好的班表大家都看得到。再加上一條底線：每個人的班都要符合勞基法。…</span></a><a href="labor-law-day-off-rules/"><b>員工排休要符合勞基法哪些規定？</b><span>最基本的是三條：每七天要有一天例假和一天休息日；每天正常工時 8 小時、每週 40 小時；換班之間至少連續休息 11 小…</span></a><a href="choose-day-off-system/"><b>手機畫假系統怎麼選？</b><span>先看三件事：員工用手機能不能直接畫、能不能照你店裡的規則排、會不會幫你檢查勞基法。再看資料放在哪裡和費用怎麼算，最後一定…</span></a>
+</div></section>
+<section class="qcat" id="tax"><h2>記帳和報稅</h2><p class="qd">接案者和小規模營業人</p>
+<!-- qa:tax 新文章加在這行下面 -->
+<div class="qlist" data-cat="tax">
+<a href="freelancer-bookkeeping-tax/"><b>接案者怎麼記帳報稅？</b><span>接案收入每年 5 月併入綜合所得稅申報。業主付款時可能先扣 10% 所得稅和 2.11% 二代健保補充保費，被扣的所得稅…</span></a><a href="small-business-vat/"><b>小規模營業人營業稅怎麼算？</b><span>小規模營業人的營業稅率是 1%，不用自己申報，國稅局每季依查定的銷售額開繳款書給你。拿到有記載稅額的進項憑證，在期限前送…</span></a>
+</div></section>
+</div></section>
 
 <footer class="site"><div class="in">
   <span>© 2026 Annmi 著作權所有</span>
