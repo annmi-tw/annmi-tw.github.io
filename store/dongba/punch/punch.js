@@ -68,7 +68,7 @@
 
   /* ---------- 登入 ---------- */
   function loginScreen(msg) {
-    $('#root').innerHTML = '<div class="wrap"><header class="top"><div class="brand">打卡</div></header><div class="card"><h3>請先登入</h3><div class="muted">跟雲端店長用一樣的姓名和密碼</div>' +
+    $('#root').innerHTML = '<div class="wrap"><header class="top"><div class="brand"><a class="back" href="../">‹ 雲端店長</a>打卡</div></header><div class="card"><h3>請先登入</h3><div class="muted">跟雲端店長用一樣的姓名和密碼</div>' +
       '<label>姓名</label><input id="lgName" autocomplete="username"><label>密碼</label><input id="lgPw" type="password" autocomplete="current-password">' +
       '<label class="inl"><input type="checkbox" id="lgRem" checked>記住這支手機（30 天）</label><button class="pri-sm" id="lgGo" style="width:100%;padding:12px;margin-top:6px">登入</button>' +
       (msg ? '<div class="err-text">' + esc(msg) + '</div>' : '') + '</div></div>';
@@ -101,7 +101,7 @@
     var tabs = [['punch', '打卡']];
     if (me.isAdmin) tabs.push(['day', '每日紀錄'], ['pending', '待處理' + (pend ? '<span class="badge">' + pend + '</span>' : '')], ['month', '月統計']);
     if (me.isOwner) tabs.push(['cfg', '設定']);
-    var h = '<div class="wrap"><header class="top"><div class="brand">打卡</div><div class="who">' + esc(me.name) + '・' + esc(v.title) + '</div></header>';
+    var h = '<div class="wrap"><header class="top"><div class="brand"><a class="back" href="../">‹ 雲端店長</a>打卡</div><div class="who">' + esc(me.name) + '・' + esc(v.title) + '</div></header>';
     if (tabs.length > 1) h += '<nav class="tabs">' + tabs.map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</nav>';
     h += ({ punch: vPunch, day: vDay, pending: vPending, month: vMonth, cfg: vCfg }[S.tab] || vPunch)(v);
     h += '</div>';
