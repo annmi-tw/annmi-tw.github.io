@@ -65,10 +65,13 @@ h2.sec{font-size:clamp(28px,4.4vw,42px);font-weight:900;margin-top:12px}
 .contact .in{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 footer.mini{padding:22px 0 30px;font-size:12.5px;color:var(--sub);text-align:center}
 footer.mini a{color:var(--sub)}
+/* ?embed&rod=duck：只留一款墊片的 3D 模型，給購物網的商品頁用 */
+body.one{background:#fff}body.one>:not(#rods){display:none!important}body.one #rods{padding:0}body.one #rods .in{padding:0;max-width:none}body.one #rods .in>:not(.viewer),body.one .viewer .info,body.one .viewer .note{display:none}body.one .viewer{margin:0;border-radius:0;border:0;box-shadow:none}
 </style>
 <meta property="og:image" content="https://annmi-tw.github.io/assets/banhada-og.png">
 </head>
 <body>
+<script>if(/[?&]embed/.test(location.search))document.body.classList.add('one')</script>
 <header class="top"><div class="in">
   <a class="logo" href="./">BANHADA <i>Taiwan</i></a>
   <nav aria-label="BANHADA 頁內選單 Page menu"><a href="#rods">墊片 3D Rods</a><a href="#simulator">眼睛模擬 Simulator</a><a href="#courses">課程 Courses</a><a href="#annmi">Annmi</a><a href="#contact">聯絡 Contact</a></nav>
@@ -411,7 +414,8 @@ document.getElementById('cmp').onclick=()=>{mode='cmp';build();};
 Object.keys(V).forEach(k=>{const b=document.getElementById(k);if(b)b.onclick=()=>setV(k);});
 document.getElementById('rodPick').onclick=e=>{const b=e.target.closest('button[data-r]');if(b)pickRod(b.dataset.r);};
 (function lp(){if(document.getElementById('sp').checked&&!dn){root.rotation.y+=.006;rd()}requestAnimationFrame(lp)})();
-new ResizeObserver(sz).observe(el);sz();pickRod('pudding');
+new ResizeObserver(sz).observe(el);sz();{const r=new URLSearchParams(location.search).get('rod');pickRod(Object.hasOwn(RODS,r||'')?r:'pudding')}
+if(document.body.classList.contains('one')){const f=document.getElementById('simf');f.removeAttribute('src');const h=()=>parent.postMessage({rodH:document.querySelector('.viewer').offsetHeight},'*');new ResizeObserver(h).observe(document.querySelector('.viewer'));h()}
 const sf=document.getElementById('simf');window.addEventListener('message',e=>{if(e.source===sf.contentWindow&&e.data&&e.data.simH)sf.style.height=Math.max(600,Math.min(4000,e.data.simH))+'px';});
 </script>
 </body>

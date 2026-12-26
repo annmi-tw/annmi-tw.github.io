@@ -169,6 +169,7 @@ const PADS={
 };
 const padSize=(p,z)=>{const P=PADS[p];if(!P.sz)return 1;const f=P.sz.find(s=>s[0]===z);return f?f[1]:1};
 let S={eye:'closed',fold:'double',thick:30,puffy:0,hood:0,press:'none',inner:'no',ball:'normal',lash:10,foll:10,pad:'butter1',size:'L',gap:0,view:'q'};
+{const q=new URLSearchParams(location.search),r=q.get('rod');if(r&&Object.hasOwn(PADS,r)&&PADS[r].sz){S.pad=r;S.size=q.get('size')||PADS[r].def;if(!PADS[r].sz.some(z=>z[0]===S.size))S.size=PADS[r].def}}
 const fixPad=()=>{if(!PADS[S.pad])S.pad='butter1';const P=PADS[S.pad];if(P.sz&&!P.sz.some(s=>s[0]===S.size))S.size=P.def};
 
 /* ---------- panel ---------- */
@@ -495,7 +496,10 @@ function proUI(){
   const f=$('proForm');if(f)f.onsubmit=async e=>{e.preventDefault();$('proMsg').textContent='…';const raw=await tryCode($('proCode').value.trim());
     if(raw){PRO=true;try{localStorage.setItem('bh_pro_k',btoa(String.fromCharCode(...raw)))}catch(err){}proUI();analyse()}else{$('proMsg').textContent='密碼不正確 Wrong code'}};
 }
-function update(){syncUI();build();analyse()}
+function update(){syncUI();build();analyse();tellPad()}
+/* 購物網嵌入時：告訴外面現在是哪一款，也接受外面指定墊片 */
+let padSent='';function tellPad(){const k=S.pad+'|'+S.size;if(window.parent!==window&&k!==padSent){padSent=k;try{parent.postMessage({simPad:S.pad,simSize:S.size},'*')}catch(e){}}}
+addEventListener('message',e=>{const r=e.data&&e.data.setPad;if(e.source===parent&&parent!==window&&typeof r==='string'&&Object.hasOwn(PADS,r)&&PADS[r].sz){S.pad=r;S.size=PADS[r].def;update()}});
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.pro==='out'){PRO=false;try{localStorage.removeItem('bh_pro_k')}catch(err){}proUI();analyse();return}
