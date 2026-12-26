@@ -1,0 +1,11 @@
+/* 示範畫面：不連資料庫，給 Annmi 看客人每一步會看到什麼 */
+(()=>{const S=[['now','課程快做完'],['pay','按下結帳'],['paid','付款完成'],['done','結帳後'],['wear','三週後']],q=new URLSearchParams(location.search),st=q.get('demo'),D=864e5,now=Date.now(),iso=t=>new Date(t).toISOString();let sent=false,want={},wd=false;
+const s=st==='wear'?now-21*D:now-54e5,base={s:iso(s),e:iso(s+72e5),status:'ok',items:['手部基本凝膠 單色凝膠','深層滋養翹睫管理'],where:'IMMII 工作室',area:'高雄市新興區',address:'',guide:'',wait:0,done:['done','wear'].includes(st),total:2150,trial:0,paid:0};
+const G=[['a','黑羽翼',890,750],['b','白羽翼',890,750],['c','雙頭羽翼',890,750],['d','契作純真萃蘊活身體噴霧',1800,1800]];
+const A={get_booking:()=>({...base,goods:st==='now'?G.map(([id,n,p,o])=>({id,n,p,o,on:!!want[id]})):null,
+  survey:st==='done'?{done:sent,got:sent,amount:50,valid:180,until:iso(now+3*D),qs:[{c:'lash',qs:['捲翹度','自然度和對稱','過程舒適不刺激','操作速度']},{c:'nail',qs:['美感和設計','凝膠結構和弧度','邊緣包覆','操作速度']},{c:'all',qs:['溝通和說明','環境和整潔']}]}:null,
+  wear:st==='wear'?{done:wd,got:20,points:20,s:base.s,cats:[{c:'nail',name:'指甲',q:'現在指甲的狀況',o:['都很完整','翹 1–2 指','翹或掉 3 指以上','已經卸掉了'],w:'大約什麼時候開始翹、掉，或卸掉的',b:['1 週內','第 2 週','第 3 週','第 4 週']}]}:null}),
+ get_forms:()=>[],pay_due:()=>st==='pay'||st==='paid'?'demo':null,pay_view:()=>({state:st==='paid'?'paid':'pending',amount:2900,items:[...base.items,'黑羽翼'],line:true,card:true,bank:{code:'000',name:'示範銀行',no:'00000000000000'}}),
+ want_goods:a=>{want[a.p_id]=a.p_on;return A.get_booking().goods},send_review:()=>{sent=true;return{}},send_wear:()=>{wd=true;return{}}};
+window.fetch=async(u,o)=>{const f=String(u).split('/rpc/')[1],J=(x,c=200)=>new Response(JSON.stringify(x),{status:c});if(f&&A[f])return J(A[f](JSON.parse(o.body)));return J({message:'這是示範畫面，不會真的付款或送出'},400)};
+document.body.insertAdjacentHTML('afterbegin',`<nav aria-label="示範步驟" style="position:sticky;top:0;z-index:9;background:#111;color:#fff;padding:10px 14px;font-size:14px"><p style="margin:0 0 8px">示範畫面，客人看不到這條黑色的</p><div style="display:flex;gap:6px;overflow-x:auto">${S.map(([k,n])=>`<a href="?demo=${k}" ${k===st?'aria-current="page"':''} style="flex:none;padding:9px 12px;text-decoration:none;box-shadow:inset 0 0 0 1px #fff;${k===st?'background:#fff;color:#111':'color:#fff'}">${n}</a>`).join('')}</div></nav>`)})();
