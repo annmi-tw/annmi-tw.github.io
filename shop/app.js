@@ -70,7 +70,7 @@ const fitName=el=>{const t=(SN.trim()||'你的店名').slice(0,24),f=fnt();el.te
 /* 立牌規格是「款式／配色」。NFC 感應另外加購，規格是「1 個」到「6 個」，勾幾個就加哪一個 */
 const PAD=[['ig','IG'],['line','LINE'],['web','官網'],['book','預約頁'],['rate','Google 評論'],['etc','其他連結']];let NF=[],SK='';
 const SKD={公版文字款:'圓拱造型的固定版型，換上你的店名：英文一行、中文一行，上方圓框放字首。',"Logo 客製浮雕":'你的 Logo 做成浮雕，可以放在圓拱版型裡，或把外形照 Logo 輪廓切。',立體角色:'把 Logo 立體化，或畫成立體角色。先付 NT$ 起價下單，依造型另外報價，差額確認後再補。'};
-const DOT={深藍:'#1f2f56',黑:'#161616',白:'#fff',淺粉:'#f3cfd3',銀:'linear-gradient(135deg,#fff,#9a9da3 55%,#dcdde0)',古銅:'linear-gradient(135deg,#d9ae7c,#7a5230)'},dot=c=>{const[a,b]=c.split('＋');return DOT[a]&&DOT[b]?`<i class="dt2" style="background:${DOT[a]}"><i style="background:${DOT[b]}"></i></i>`:''};
+const DOT={深藍:'#1f2f56',黑:'#161616',白:'#fff',淺粉:'#f3cfd3',銀:'linear-gradient(135deg,#fff,#9a9da3 55%,#dcdde0)',金:'linear-gradient(135deg,#f6e3a1,#b8862b 60%,#e6c66a)'},dot=c=>{const[a,b]=c.split('＋');return DOT[a]&&DOT[b]?`<i class="dt2" style="background:${DOT[a]}"><i style="background:${DOT[b]}"></i></i>`:''};
 const signPic=()=>`<div class="sgi"><img src="img/x-nfc.jpg" alt="桌上立牌，3D 示意圖"><b class="sgt" aria-live="polite"></b></div>`;
 const signName=()=>`<label class="fi" style="margin-top:0"><span>店名</span><input id="sn" maxlength="24" autocomplete="off" value="${esc(SN)}" placeholder="例：NAIL ROOM"></label>`;
 const signBox=()=>`<section class="sg">${signPic()}<div class="sgf"><h2>放上你的店名</h2><p style="margin-bottom:14px">輸入店名，看看放在桌上的樣子。</p>${signName()}<p class="m" style="margin-top:10px">字體、配色和款式到下一頁選。這是示意，以我傳給你的模擬圖為準。</p></div></section>`;
