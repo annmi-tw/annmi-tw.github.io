@@ -276,7 +276,7 @@ body{--budl:color-mix(in srgb,var(--jade) 28%,var(--card2))}
   <button data-p="more" onclick="go(this)"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>更多</button>
 </nav>
 
-<div id="connect"><div class="in"><h2>連結你的記帳本</h2><p>這台手機第一次使用，要先連到你自己的 Google 試算表：</p><ol><li>打開原本的記帳本</li><li>首頁點「換用新版記帳本」</li><li>複製整段連結，貼在下面</li></ol><textarea id="connIn" placeholder="貼上連結"></textarea><button class="btn" style="width:100%;padding:14px" onclick="connectPaste()">連結</button><p id="connMsg" style="color:var(--red)"></p></div></div>
+<div id="connect"><div class="in"><h2>連結你的記帳本</h2><p>第一次在這台手機（或從主畫面圖示第一次打開）要貼一次連結，之後就會記住。下面兩種都可以：</p><ul><li>新版專屬連結：<b>annmi-tw.github.io/ledger/#c=</b> 開頭</li><li>舊版記帳本網址：<b>script.google.com</b> 開頭、後面有 <b>key=</b></li></ul><textarea id="connIn" placeholder="貼上連結"></textarea><button class="btn" id="connClip" style="width:100%;padding:14px;margin-bottom:10px;background:var(--card2);color:var(--text)" onclick="connectClip()">從剪貼簿貼上</button><button class="btn" style="width:100%;padding:14px" onclick="connectPaste()">連結</button><p id="connMsg" style="color:var(--red)"></p></div></div>
 <div id="lock"><div class="lt">✦ Annmi 記帳本 ✦</div><div class="ls" id="lockMsg">請輸入密碼</div><div class="len" id="lockLen"></div>
 <div class="dots" id="lockDots"></div><div class="pad" id="lockPad"></div></div>
 <script>
@@ -522,12 +522,30 @@ function parseLink(s) {
   var m = String(s || '').match(/#c=([\w-]+)/); if (!m) return null;
   try { var c = JSON.parse(new TextDecoder().decode(unb64(m[1].replace(/-/g, '+').replace(/_/g, '/')))); return /^https:\/\/script\.google\.com\/(a\/)?(macros|[\w.-]+\/macros)\/[\w\/.-]+\/exec$/.test(c.u) && c.k ? { u: c.u, k: c.k } : null; } catch (e) { return null; }
 }
+/* 舊版記帳本網址（script.google.com/…/exec?key=…）也收，連上後會自動換成 App 專用密碼 */
+function parseAnyLink(s) {
+  s = String(s || '').trim(); var c = parseLink(s); if (c) return c;
+  var m = s.match(/(https:\/\/script\.google\.com\/[^\s?#]+\/exec)\?(?:[^\s#]*&)?key=([^&#\s]+)/); if (!m) return null;
+  var k = ''; try { k = decodeURIComponent(m[2]); } catch (e) { return null; }
+  return /^https:\/\/script\.google\.com\/(a\/)?(macros|[\w.-]+\/macros)\/[\w\/.-]+\/exec$/.test(m[1]) && k ? { u: m[1], k: k } : null;
+}
+function linkHash(c) { return '#c=' + b64(new TextEncoder().encode(JSON.stringify({ u: c.u, k: c.k }))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+/* 把目前的連線放回網址：之後「加入主畫面」時，圖示就帶著連線，不用再貼 */
+function keepInUrl() {
+  if (!CONN || !history.replaceState) return;
+  var h = linkHash(CONN); LS.setItem('ledger_hash', h);
+  if (location.hash !== h) try { history.replaceState(null, '', location.pathname + location.search + h); } catch (e) { }
+}
+function connectClip() {
+  if (!navigator.clipboard || !navigator.clipboard.readText) { $('connMsg').textContent = '這台手機不支援自動貼上，請長按上面的框，選「貼上」'; return; }
+  navigator.clipboard.readText().then(function (t) { $('connIn').value = t || ''; if (parseAnyLink(t)) connectPaste(); else $('connMsg').textContent = t ? '剪貼簿裡的不是記帳本連結，請重新複製整段' : '剪貼簿是空的，請先複製連結'; },
+    function () { $('connMsg').textContent = '沒辦法讀剪貼簿，請長按上面的框，選「貼上」'; });
+}
 function showConnect(msg) {
   document.body.classList.add('locked'); $('connect').classList.add('on'); $('connMsg').textContent = msg || '';
 }
 function connectPaste() {
-  var c = parseLink($('connIn').value); if (!c) { $('connMsg').textContent = '這個連結不完整，請從舊版重新複製整段'; return; }
-  LS.setItem('ledger_hash', $('connIn').value.match(/#c=[\w-]+/)[0]);
+  var c = parseAnyLink($('connIn').value); if (!c) { $('connMsg').textContent = '這個連結不完整，請整段複製再貼一次（新版 #c= 開頭，或舊版有 key= 的網址）'; return; }
   setConn(c); $('connect').classList.remove('on'); boot();
 }
 function setConn(c) { LS.setItem('ledger_conn', JSON.stringify(c)); CONN = c; }
@@ -541,16 +559,21 @@ function boot() {
   document.body.classList.add('locked');
   var c = parseLink(location.hash), old = null; try { old = JSON.parse(LS.getItem('ledger_conn') || 'null'); } catch (e) { }
   if (c && location.hash === LS.getItem('ledger_hash')) c = null; // 這個連結處理過了
+  if (c && old && old.a && old.u === c.u) c = null; // 同一個記帳本、手機裡已換好 App 密碼，沿用已存的連線
   if (c) LS.setItem('ledger_hash', location.hash);
   if (c && (!old || ((old.u !== c.u || old.k !== c.k) && confirm('要把這台手機改連到這個新連結嗎？')))) { setConn(c); }
   CONN = CONN || old; if (!CONN) { showConnect(); return; }
+  keepInUrl();
   var m = vaultMeta();
   if (m) { L.len = m.len; lockOpen('unlock', '請輸入密碼'); return; }
   L.busy = true; $('lock').classList.add('on'); lockMsg('連線中…');
   rpc('apiPinStatus', []).then(function (st) {
     if (!st.set) { L.len = 4; lockOpen('setup', '第一次使用：設定開啟密碼（4 或 6 位數）'); }
     else { L.len = st.len; lockOpen('unlock', st.wait ? '錯太多次，請 ' + Math.ceil(st.wait / 60) + ' 分鐘後再試' : '請輸入原本的開啟密碼'); }
-  }).catch(function (e) { $('lock').classList.remove('on'); showConnect(e.message); });
+  }).catch(function (e) {
+    if (e.net) { lockMsg(e.message + '，網路好了會自動再試'); window.addEventListener('online', function () { location.reload(); }, { once: true }); return; }
+    $('lock').classList.remove('on'); showConnect(e.message);
+  });
 }
 /* 解鎖：先用手機裡的保險箱（馬上開、離線也能開），打不開再問試算表 */
 function localWait() { var w = Number(LS.getItem('ledger_wait') || 0) - Date.now(); return w > 0 ? Math.ceil(w / 60000) : 0; }
@@ -578,8 +601,7 @@ function upgradeKey() {
   if (CONN.a) return;
   rpc('apiNewSiteLink', []).then(function (u) {
     var c = parseLink(u); if (!c || !VK) return;
-    if (location.hash) LS.setItem('ledger_hash', location.hash);
-    setConn({ u: CONN.u, k: c.k, a: 1 });
+    setConn({ u: CONN.u, k: c.k, a: 1 }); keepInUrl();
   }).catch(function () { });
 }
 function afterUnlock() { FIRST = true; lockClose(); load().then(upgradeKey, function () { }); flush(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () { }); }
