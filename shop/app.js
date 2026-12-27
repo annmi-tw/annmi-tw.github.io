@@ -136,7 +136,7 @@ const nail=n=>{if(n==='貓爪')return claw;const[l,t]=TIP[n]||TIP.橢圓,y=62-l,
 const fitKit=()=>{const k=prod('clay'),v=k&&k.v.find(y=>room(y)>0);return v?[k,v]:null};
 const MOLD=300;/* 工作室取模的價格，跟預約系統一樣 */
 /* 分甲片：沒有一樣甲型的樣品，就用最接近的來試寬度 */
-const TS={日式漫畫方:'日式方（較平）',杏仁:'短杏仁',梯形:'長梯',長梯形:'長梯',鴨嘴:'長梯',貓爪:'長尖'};
+const TS={日式漫畫方:'日式方（較平）',杏仁:'短杏仁',長梯形:'長梯',鴨嘴:'長梯',貓爪:'長尖'};
 const fitTip=()=>{const p=prod('tip-sample'),n=TS[FT.shape]||FT.shape,v=p&&(p.v.find(y=>y.name===FT.shape&&room(y)>0)||p.v.find(y=>y.name===n&&room(y)>0));return v?[p,v]:null};
 const way4=()=>{const k=fitKit(),t=fitTip(),W=[['self','自己量','用軟尺或紙條量左右手十根手指，馬上知道適合的尺寸','免費'],...(t?[['tips','買分甲片試戴','寄甲片到你家，十根手指一片一片試，找到剛好的寬度',nt(t[1].price)]]:[]),...(k?[['kit','DIY 取模組','寄模土到你家，照說明取模再寄回來，做出來更貼合',nt(k[1].price)]]:[]),['studio','到工作室取模','我幫你取模，送保養，還有甘皮前置處理。在高雄，要預約','特價 '+nt(MOLD)]];return`<div class="fo w3 w4">${W.map(([k,n,d,p])=>`<button data-a="fit" data-k="how" data-v="${k}" aria-pressed="${FT.how===k}"><b>${n}</b><small>${d}</small><span>${p}</span></button>`).join('')}</div>`};
 /* 手指寬度：公分自動換成 mm，逗號、全形數字和單位都看得懂 */
