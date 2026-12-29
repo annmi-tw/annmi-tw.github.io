@@ -13,12 +13,13 @@ const q0=new URLSearchParams(location.search);if(['booking','member','care'].inc
 const BUY=/^\d{1,12}$/.test(q0.get('buy')||'')?+q0.get('buy'):0;
 const from=get(SS,'shop-from')||'',code=get(SS,'shop-code')||'';let tok=get(LS,'immii-member')||get(LS,'immii-shop')||'';
 const WAYN={fami:'全家',hilife:'萊爾富'};let P=[],SET={},C=[],F={who:tok?'line':'guest',way:'cvs',pay:'card'},Q=null,qe='',bag=false,pick={},qty=1,find='',sort='',cur='all',seen=0,tm=0,req=crypto.randomUUID(),busy=false;
-try{const c=JSON.parse(get(LS,'immii-cart')||'[]');if(Array.isArray(c))C=c.filter(l=>Number.isInteger(l.v)&&l.q>0)}catch(e){}try{F={...F,...JSON.parse(get(SS,'shop-form')||'{}')}}catch(e){}if(!tok)F.who='guest';if(BUY)C=[{v:BUY,q:Math.max(1,Math.min(10,+q0.get('n')||1))}];
+/* 購物袋以前跟預約頁共用同一個名字，會互相蓋掉，所以改名 */
+try{const c=JSON.parse(get(LS,'immii-bag')||get(LS,'immii-cart')||'[]');if(Array.isArray(c))C=c.filter(l=>Number.isInteger(l.v)&&l.q>0)}catch(e){}try{F={...F,...JSON.parse(get(SS,'shop-form')||'{}')}}catch(e){}if(!tok)F.who='guest';if(BUY)C=[{v:BUY,q:Math.max(1,Math.min(10,+q0.get('n')||1))}];
 /* 從綠界地圖選好門市回來 */
 if(/^(fami|hilife)$/.test(q0.get('sw')||'')&&/^[A-Za-z0-9]{1,9}$/.test(q0.get('si')||'')){F.way=q0.get('sw');F.st={...F.st,[F.way]:{i:q0.get('si'),n:(q0.get('sn')||WAYN[F.way]+'門市').slice(0,20),a:(q0.get('sa')||'').slice(0,60)}};put(SS,'shop-form',JSON.stringify({...F,ok:false}));history.replaceState(null,'','?v=checkout')}
 /* 會員的購物袋也存一份在資料庫，換裝置看得到，忘了結帳才能寄信提醒。跟上次一樣就不送 */
 let RM=null,ct=0,cbad='';const syncC=()=>{clearTimeout(ct);if(BUY||!tok)return;ct=setTimeout(()=>{const L=C.map(l=>({v:l.v,q:l.q})),s=JSON.stringify(L);if(!tok||s===(get(LS,'immii-sent')||'[]')||s===cbad)return;rpc('shop_cart_save',{p_s:tok,p_items:L}).then(()=>put(LS,'immii-sent',s)).catch(()=>{cbad=s})},500)};
-const save=()=>{syncC();if(!BUY)put(LS,'immii-cart',JSON.stringify(C));put(SS,'shop-form',JSON.stringify({...F,ok:false,way:BUY?undefined:F.way}))};
+const save=()=>{syncC();if(!BUY)put(LS,'immii-bag',JSON.stringify(C));put(SS,'shop-form',JSON.stringify({...F,ok:false,way:BUY?undefined:F.way}))};
 const stt=o=>o.cls&&o.state==='new'?'報名成功':o.cls&&o.state==='done'?'上完課了':o.way==='self'&&o.state==='sent'?'可以來拿':ST[o.state];
 const prod=id=>P.find(p=>p.id===id),byV=v=>{for(const p of P){const x=p.v.find(y=>y.id===v);if(x)return[p,x]}return null},room=x=>x.custom?20:x.stock,left=p=>p.v.some(x=>room(x)>0),count=()=>C.reduce((a,l)=>a+l.q,0);
 const au=w=>w==='cvs'?SET.seven:w==='home'?SET.cat:false;
