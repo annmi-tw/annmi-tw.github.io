@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><script src="/assets/move.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI 工作流進階內容｜Annmi</title>
+<meta name="description" content="進階區 16 篇教學的內容、適合誰、不適合誰，還有費用和觀看方式。">
+<link rel="canonical" href="https://annmi.net/ai-workflow/plan/">
+<meta property="og:title" content="AI 工作流進階內容"><meta property="og:description" content="進階區 16 篇教學的內容、適合誰、不適合誰，還有費用和觀看方式。"><meta property="og:image" content="https://annmi.net/ai-workflow/cover.jpg"><meta property="og:url" content="https://annmi.net/ai-workflow/plan/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"手把手帶你打造自己的 AI 工作流（Notion 教學）","url":"https://annmi.net/ai-workflow/plan/","description":"進階區 16 篇教學的內容、適合誰、不適合誰，還有費用和觀看方式。","image":"https://annmi.net/ai-workflow/cover.jpg","brand":{"@type":"Person","name":"Annmi","url":"https://annmi.net/about/"},"offers":{"@type":"Offer","price":"590","priceCurrency":"TWD","availability":"https://schema.org/InStock","url":"https://annmi.net/ai-workflow/plan/"}}</script>
+<link rel="icon" href="/assets/site-icon.png?v=4"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chiron-fonts/zev-hei-tc-webfont@0.0.8/css/zevheitc_n.css">
+<style>body{margin:0}img{max-width:100%}</style></head><body>
+<style>
+/* Layout: one narrow phone column, like a letter you scroll; gallery-white bands alternate with concrete grey, one burnt-orange coupon block, sticky buy bar. Single light look on purpose (IMMII design system). */
+:root {
+  --paper: #ffffff;
+  --concrete: #eceae6;
+  --ink: #0b0b0b;
+  --muted: #5a5955;
+  --brand: #d2400f;
+  --on-brand: #ffffff;
+  --font-display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --font-zh: 'ZevHeiTC-N Web', -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-zh);
+  font-size: 17px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+.band { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 56px; }
+.band.grey { background: var(--concrete); }
+.col { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+.eyebrow { margin: 0; font-family: var(--font-display); font-size: 30px; line-height: 1; letter-spacing: 0.02em; color: var(--muted); }
+h1, h2 { margin: 0; text-wrap: balance; font-weight: 900; }
+h2 { font-size: 30px; line-height: 1.3; }
+p { margin: 0; }
+.lead { color: var(--muted); }
+.pill { display: inline-flex; align-self: flex-start; padding: 6px 16px; border: 1px solid var(--ink); border-radius: 999px; font-size: 14px; font-weight: 500; letter-spacing: 0.3em; }
+
+/* hero */
+.hero { padding-block: 40px 56px; background: var(--concrete); }
+.hero .mark { font-family: var(--font-display); font-size: clamp(30px, 9vw, 56px); color: var(--muted); line-height: 0.88; margin: 0; }
+.hero h1 { font-size: clamp(34px, 10vw, 48px); line-height: 1.35; }
+.handle { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); }
+
+/* numbers */
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.stat { background: var(--concrete); padding: 18px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.stat .k { font-size: 14px; color: var(--muted); }
+.stat .v { font-size: 22px; font-weight: 900; line-height: 1.3; }
+.stat .v b { font-family: var(--font-display); font-weight: 400; font-size: 34px; letter-spacing: 0.01em; }
+.stat .v .to { color: var(--brand); }
+
+/* day */
+.day { display: flex; flex-direction: column; border-top: 1px solid var(--ink); }
+.day > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--ink); }
+.day .t { font-family: var(--font-display); font-size: 30px; line-height: 1.1; }
+.day h3 { margin: 0; font-size: 18px; line-height: 1.45; }
+.day p { font-size: 15px; color: var(--muted); }
+
+/* preview */
+.shots { display: flex; flex-direction: column; gap: 14px; }
+.shot { margin: 0; border: 1px solid var(--ink); background: var(--concrete); }
+.shot svg { display: block; width: 100%; height: auto; }
+.shot figcaption { font-size: 14px; padding: 8px 12px; border-top: 1px solid var(--ink); background: var(--paper); }
+.locked { position: relative; overflow: hidden; max-height: 260px; }
+.locked svg { filter: blur(6px); opacity: 0.6; }
+.locked .veil { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.locked .veil span { background: var(--ink); color: var(--paper); padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 15px; }
+
+/* toc */
+.toc { display: flex; flex-direction: column; gap: 18px; }
+.toc section { display: flex; flex-direction: column; gap: 6px; }
+.toc p.g { display: block; font-size: 13px; font-weight: 500; letter-spacing: 0.3em; color: var(--muted); }
+.toc p { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 8px; font-size: 16px; }
+.toc p b { font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1.3; }
+.new { display: inline-block; vertical-align: 0.15em; margin-left: 6px; padding: 1px 9px; border-radius: 999px; background: var(--brand); color: var(--on-brand); font-family: var(--font-display); font-size: 15px; line-height: 1.4; letter-spacing: 0.06em; }
+.newbox { background: var(--paper); border: 2px solid var(--brand); padding: 16px; }
+.newbox ul { margin: 0; padding-left: 1.2em; font-size: 15px; line-height: 1.7; }
+.update { align-self: flex-start; font-size: 13px; font-weight: 700; color: var(--brand); }
+
+/* coupon */
+.coupon { background-color: var(--brand); background-image: radial-gradient(rgba(255,255,255,0.18) 1.4px, transparent 1.6px); background-size: 12px 12px; color: var(--on-brand); }
+.coupon .eyebrow { color: var(--on-brand); opacity: 0.9; }
+.ticket { background: var(--paper); color: var(--ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; }
+.code-row { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
+.code { flex: 1 1 100%; min-width: 0; border: 2px dashed var(--ink); padding: 8px 14px; font-family: var(--font-display); font-size: 36px; line-height: 1.1; letter-spacing: 0.08em; text-align: center; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+.copy { flex: 1 1 100%; min-height: 52px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: 700 16px var(--font-zh); cursor: pointer; }
+.copy:focus-visible, .buy:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.price .now { font-family: var(--font-display); font-size: 64px; line-height: 0.95; color: var(--brand); }
+.price .was { color: var(--muted); text-decoration: line-through; font-size: 17px; }
+.small { font-size: 14px; color: var(--muted); }
+.timer { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.timer div { background: var(--concrete); text-align: center; padding: 8px 4px; }
+.timer b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.timer span { font-size: 12px; color: var(--muted); }
+
+.buy { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60px; padding: 8px 24px; border-radius: 999px; background: var(--brand); color: var(--on-brand); text-decoration: none; text-align: center; }
+.buy .en { font-family: var(--font-display); font-size: 24px; line-height: 1; letter-spacing: 0.04em; }
+.buy .zh { font-size: 14px; font-weight: 700; letter-spacing: 0.2em; }
+.ticket .buy { background: var(--ink); }
+
+/* hook */
+.versus { display: flex; flex-direction: column; border-top: 1px solid var(--ink); }
+.versus > div { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--ink); }
+.versus .who { font-size: 14px; font-weight: 700; letter-spacing: 0.1em; padding-top: 3px; }
+.versus .who.me { color: var(--brand); }
+.versus p { font-size: 16px; line-height: 1.6; }
+.versus .me + p { font-weight: 700; }
+.versus h3 { margin: 0 0 4px; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; color: var(--muted); grid-column: 1 / -1; }
+
+/* knowledge */
+.band.ink { background: var(--ink); color: var(--paper); }
+.band.ink .eyebrow, .band.ink .lead { color: var(--concrete); }
+.band.ink .lead { opacity: 0.85; }
+.axis { font-size: 13px; color: var(--concrete); letter-spacing: 0.08em; }
+.quad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.q { border: 1px solid var(--muted); border-radius: 24px; padding: 16px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.q .n { font-size: 16px; font-weight: 900; line-height: 1.35; }
+.q .d { font-size: 13px; color: var(--concrete); line-height: 1.5; }
+.q ul { margin: 4px 0 0; padding-left: 1.1em; font-size: 14px; line-height: 1.6; }
+.q.top { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.q.top .d { color: var(--on-brand); }
+.q .tag { align-self: flex-start; background: var(--paper); color: var(--ink); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 900; }
+.point { border-left: 4px solid var(--brand); padding-left: 14px; display: flex; flex-direction: column; gap: 10px; }
+.point p { font-size: 16px; }
+.point b { color: var(--paper); }
+.credit { font-size: 12px; color: var(--concrete); opacity: 0.7; }
+
+/* faq */
+details { border-bottom: 1px solid var(--ink); padding: 14px 0; }
+details:first-of-type { border-top: 1px solid var(--ink); }
+summary { cursor: pointer; list-style: none; font-weight: 700; display: flex; justify-content: space-between; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--font-display); font-size: 24px; line-height: 1; }
+details[open] summary::after { content: "−"; }
+details p { margin-top: 8px; color: var(--muted); font-size: 15px; }
+
+/* sticky bar */
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--paper); border-top: 1px solid var(--ink); padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar .in { max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+.bar .info { flex: 1; min-width: 0; font-size: 13px; line-height: 1.4; }
+.bar .info b { font-family: var(--font-display); font-weight: 400; font-size: 26px; color: var(--brand); }
+.bar .buy { min-height: 48px; flex: 0 0 auto; padding: 4px 22px; }
+.bar .buy .en { font-size: 20px; }
+.spacer { height: 96px; }
+footer { padding-block: 32px; text-align: center; font-size: 13px; color: var(--muted); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* site bar + new sections */
+.abar{background:#17141c;color:#fff;font:15px/1.4 'ZevHeiTC-N Web','PingFang TC','Noto Sans TC',sans-serif}.abar .w{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.abar a{color:#fff;text-decoration:none;opacity:.85}.abar a:hover{opacity:1;text-decoration:underline}.abar .lg{font-weight:900;font-size:19px;opacity:1}.abar .lg i{font-style:normal;color:#b026ff}.abar nav{display:flex;gap:16px;flex-wrap:wrap}
+.cover { margin: 0; border: 1px solid var(--ink); background: var(--ink); }
+.cover img { display: block; width: 100%; height: auto; }
+.quote { font-size: 26px; font-weight: 900; line-height: 1.45; border-left: 6px solid var(--brand); padding-left: 16px; }
+.built { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.built div { background: var(--concrete); padding: 16px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.built b { font-size: 17px; line-height: 1.4; }
+.built span { font-size: 14px; color: var(--muted); line-height: 1.55; }
+.steps { display: flex; flex-direction: column; border-top: 1px solid var(--ink); }
+.steps > div { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--ink); }
+.steps .n { font-family: var(--font-display); font-size: 40px; line-height: 1; color: var(--brand); }
+.steps h3 { margin: 0; font-size: 18px; line-height: 1.45; }
+.steps p { font-size: 15px; color: var(--muted); }
+.jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.jobs div { border: 1px solid var(--ink); padding: 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; background: var(--paper); }
+.jobs b { font-size: 16px; }
+.jobs span { font-size: 14px; color: var(--muted); line-height: 1.55; }
+.buy.off { background: var(--muted); pointer-events: none; }
+.line-btn { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; border: 2px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 700; }
+@media (max-width: 380px) { .built, .jobs { grid-template-columns: 1fr; } }
+</style>
+<style>.toc p.hit b,.toc p.hit strong{color:var(--brand)}.pick{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--ink)}.pick p{border-bottom:1px solid var(--ink);padding:12px 0;font-weight:700}.pick b{font-family:var(--font-display);font-weight:400;font-size:24px;color:var(--brand);margin-right:12px}.plain{margin:0;padding-left:1.2em}</style>
+<div class="abar"><div class="w"><a class="lg" href="../../">Ann<i>mi</i></a><nav aria-label="主選單"><a href="../../">首頁</a><a href="../../cloud-manager/">雲端店長</a><a href="../../cloud-accounting/">雲端會計</a><a href="../../cloud-books/">雲端記帳本</a><a href="../../ai-workflow/" aria-current="page">AI 工作流</a><a href="../../about/">Annmi 經歷</a></nav></div></div>
+<header class="band hero"><div class="col">
+<p class="mark">WHAT'S INSIDE</p><h1>進階區教什麼</h1>
+<p>這裡是我每天真的在用的做法。先看有沒有你需要的，沒有的話，不用買。</p>
+<div id="mine"><p class="lead">還沒檢測的話，先花 5 分鐘，回來會幫你標出該先看哪幾篇。</p><p style="margin-top:14px"><a class="line-btn" href="../check/">點我檢測</a></p></div>
+</div></header>
+<section class="band grey" style="padding-top:0"><div class="col"><h2>16 篇進階教學</h2><div class="toc"><section><p class="g">工 作 室 日 常</p><p data-n="1"><b>01</b><span><strong>每天早上的行程簡報</strong><br><span class="small">客人、上班、待辦、要回的信，每天早上排好推到手機</span></span></p><p data-n="3"><b>03</b><span><strong>客人回訪提醒</strong><br><span class="small">滿四週自動提醒該聯絡誰，訊息填好，複製就能傳</span></span></p><p data-n="4"><b>04</b><span><strong>用講的記帳</strong><br><span class="small">下班講一句收入多少、進貨多少，帳就記好</span></span></p><p data-n="5"><b>05</b><span><strong>待辦自動排進行事曆</strong><br><span class="small">亂打的待辦自動分類，避開客人預約排進每一天</span></span></p><p data-n="11"><b>11</b><span><strong>LINE 小幫手</strong><br><span class="small">在 LINE 傳一句話就記進 Notion，早上推播行程</span></span></p></section><section><p class="g">文 案 與 I G</p><p data-n="7"><b>07</b><span><strong>IG 貼文和 Reel 腳本</strong><br><span class="small">做一份懂你品牌的說明書，照你的語氣寫</span></span></p><p data-n="8"><b>08</b><span><strong>IG 全套 13 個 skill</strong><br><span class="small">找爆紅影片、幫帳號打分、排一週發文、回留言</span></span></p><p data-n="9"><b>09</b><span><strong>IG 經營自動化</strong><br><span class="small">健檢帳號、寫一個月企劃，每天晚上寫好隔天的文案</span></span></p><p data-n="14"><b>14</b><span><strong>用 AI 剪片</strong><br><span class="small">把素材交給 AI，拿到剪好、上好字幕的 Reels</span></span></p></section><section><p class="g">錢 和 帳</p><p data-n="10"><b>10</b><span><strong>財務健檢與信用卡優惠</strong><br><span class="small">一段指令看清收支和負債，排出每種開銷刷哪張卡</span></span></p><p data-n="12"><b>12</b><span><strong>我的記帳系統</strong><br><span class="small">從記帳 App，到跟 AI 一起做出自己的帳本</span></span></p></section><section><p class="g">做 自 己 的 系 統</p><p data-n="13"><b>13</b><span><strong>工作主系統＋衛星系統</strong><br><span class="small">從排班這個痛點，做出店裡每天在用的系統</span></span></p><p data-n="15"><b>15</b><span><strong>做自己的官網</strong><br><span class="small">從一頁開始，讓客人知道你是誰、賣什麼、怎麼約</span></span></p><p data-n="16"><b>16</b><span><strong>做自己的預約系統</strong><br><span class="small">先判斷該不該做，再從最小的版本開始</span></span></p><p data-n="17"><b>17</b><span><strong>做自己的購物網站</strong><br><span class="small">從一個商品走通下單、付款、出貨</span></span></p><p data-n="18"><b>18</b><span><strong>我的 skill 公開</strong><br><span class="small">打開我自己做的兩個 skill，附兩個能改的範本</span></span></p></section></div><p class="small">每篇都有設定步驟、可以直接複製的指令，還有我自己踩過的坑。</p></div></section>
+<section class="band"><div class="col"><h2>這些情況，先不要買</h2>
+<ul class="plain"><li>想按一個按鈕就好。每一篇都要花時間設定，再調整幾次。</li><li>完全沒有電腦。有幾篇手機能做，大部分需要電腦。</li><li>不想另外付 Claude 的費用。連接行事曆、Gmail 要用付費方案，以 Claude 官方說明為準。</li><li>希望 AI 幫你決定所有事。它會準備好，最後還是你看過、你決定。</li></ul></div></section>
+<section class="band coupon" id="price"><div class="col"><h2>覺得用得上，再加入</h2>
+<div class="ticket"><div class="price"><p class="now">NT$590</p></div>
+<p class="small">買一次就好。之後新增的篇章也看得到，基礎的 4 篇也包含在內。</p>
+<a class="buy" id="buy" href="https://script.google.com/macros/s/AKfycbyfrm-fxizw1t86q9TUxWcBWBbrkK6AsmdobARxzLKkQtBFrJOQtkfKFJXF8a4UPls/exec?pay=1&amp;prod=aiwf" target="_blank" rel="noopener"><span class="zh">前往結帳</span></a>
+<p class="small">結帳時填你登入 Notion 的 email，用綠界付款。付款後我會把教學分享到這個 email，你會收到 Notion 的邀請信。</p>
+<a class="line-btn" href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">有問題先 LINE 問我</a></div></div></section>
+<section class="band"><div class="col"><h2>你可能想問</h2><div>
+<details><summary>不會寫程式也可以嗎？</summary><p>可以。全部都是打字、用講的，指令直接複製貼上就好。</p></details>
+<details><summary>我不是做美業的，也適用嗎？</summary><p>適用。例子來自美容工作室，但行程、待辦、記帳、文案這些，換成你自己行業的資料就能用。</p></details>
+<details><summary>買了之後怎麼看？</summary><p>教學放在 Notion，線上觀看。購買時請填你的 Notion 帳號信箱，我會開通觀看權限並寄邀請信給你。</p></details>
+</div></div></section>
+<footer>© 2026 Annmi 著作權所有 ・ 有問題歡迎私訊 IG <a href="https://www.instagram.com/an_n.mi919/" target="_blank" rel="noopener" style="color:inherit">@an_n.mi919</a></footer>
+<script>
+// 讀這台裝置上的檢測答案，標出對應的篇章；沒有答案就維持原樣
+try{const o=JSON.parse(localStorage.getItem('annmi-ai-check-2')),M=[[1],[],[3],[4,12],[5],[],[9],[14],[13],[10],[],[15],[16],[17],[]];
+if(o&&Array.isArray(o.p)&&o.p.length&&o.w!=null){const s=[...new Set([...o.p.flatMap(i=>M[i]||[]),...(o.y&&o.y[0]<3?[15+o.y[0]]:[])])].sort((a,b)=>a-b),m=document.getElementById('mine');
+m.innerHTML=s.length?'<h2 style="font-size:22px">照你的檢測，先看這幾篇</h2><div class="pick" style="margin-top:12px"></div>':'<p class="lead">照你的檢測，目前沒有特別需要進階內容。可以先看目錄，有需要再回來。</p>';
+s.forEach(n=>{const e=document.querySelector(`[data-n="${n}"]`);e.classList.add('hit');const p=document.createElement('p'),b=document.createElement('b');b.textContent=String(n).padStart(2,'0');p.append(b,e.querySelector('strong').textContent);m.querySelector('.pick').append(p)})}}catch(e){}
+</script>
+<!-- line-fab -->
+<style>
+.fabs{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;align-items:center;gap:12px;transition:opacity .2s,transform .2s}
+.linefab{width:58px;height:58px;border-radius:50%;background:#06c755;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(23,20,28,.22);text-decoration:none;transition:transform .2s}
+.linefab svg{width:34px;height:34px;display:block}
+.linefab:hover{transform:translateY(-2px)}
+.linefab:focus-visible{outline:3px solid #7b1fd1;outline-offset:3px}
+.fabs.off{opacity:0;transform:translateY(12px);pointer-events:none}
+@media(max-width:600px){.fabs{gap:10px}.linefab{width:52px;height:52px}.linefab svg{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){.fabs,.linefab{transition:none}.linefab:hover{transform:none}}
+@media print{.fabs{display:none}}
+</style>
+<div class="fabs"><a class="linefab" href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener" aria-label="LINE 官方帳號：客服和美業預約" title="LINE 官方帳號：客服和美業預約"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#fff" d="M20 6C11.2 6 4 11.8 4 18.9c0 6.4 5.7 11.7 13.3 12.7.5.1 1.2.4 1.4.8.2.4.1 1 0 1.4l-.2 1.4c-.1.4-.3 1.6 1.4.9 1.7-.7 9.2-5.4 12.5-9.3 2.3-2.5 3.6-5.1 3.6-7.9C36 11.8 28.8 6 20 6z"/><text x="20" y="22.9" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="9.8" letter-spacing="-.2" fill="#06c755">LINE</text></svg></a></div>
+<script>
+(function(){var f=document.querySelector('.fabs');if(!f)return;
+function bar(){var b=null;document.querySelectorAll('.bar').forEach(function(e){var s=getComputedStyle(e);if(s.position==='fixed'&&s.display!=='none'&&e.offsetHeight)b=e});return b}
+function place(){var b=bar();f.style.bottom=b?(b.getBoundingClientRect().height+14)+'px':''}
+place();addEventListener('resize',place);addEventListener('load',place);
+var ft=document.querySelector('footer');
+if(ft&&'IntersectionObserver'in window){new IntersectionObserver(function(es){es.forEach(function(e){f.classList.toggle('off',e.isIntersecting&&!f.classList.contains('open'))})}).observe(ft)}
+})();
+</script>
+<script src="/assets/faq.js?v=3" defer></script>
+<!-- /line-fab -->
+</body></html>

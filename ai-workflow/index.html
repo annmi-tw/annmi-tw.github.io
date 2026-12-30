@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><script src="/assets/move.js"></script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px 'ZevHeiTC-N Web',-apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><script src="/assets/move.js"></script><script>/* 舊的方案連結 */function toPlan(){if(location.hash==="#price")location.replace("/ai-workflow/plan/")}toPlan();addEventListener("hashchange",toPlan)</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px 'ZevHeiTC-N Web',-apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>手把手帶你打造自己的 AI 工作流｜Annmi</title>
 <meta name="description" content="Annmi 手把手教學：從複製指令開始，一步一步打造屬於你自己的 AI 工作系統。16 篇圖文教學，各行各業都適用。">
 <meta property="og:title" content="手把手帶你打造自己的 AI 工作流">
@@ -21,25 +21,6 @@
    "inLanguage": "zh-Hant-TW",
    "isPartOf": {
     "@id": "https://annmi.net/#site"
-   }
-  },
-  {
-   "@type": "Product",
-   "name": "手把手帶你打造自己的 AI 工作流（Notion 教學）",
-   "url": "https://annmi.net/ai-workflow/",
-   "description": "Annmi 手把手教學：從複製指令開始，一步一步打造屬於你自己的 AI 工作系統。16 篇圖文教學，各行各業都適用。",
-   "image": "https://annmi.net/ai-workflow/cover.jpg",
-   "brand": {
-    "@type": "Person",
-    "name": "Annmi",
-    "url": "https://annmi.net/about/"
-   },
-   "offers": {
-    "@type": "Offer",
-    "price": "590",
-    "priceCurrency": "TWD",
-    "availability": "https://schema.org/InStock",
-    "url": "https://annmi.net/ai-workflow/"
    }
   }
  ]
@@ -230,7 +211,9 @@ footer { padding-block: 32px; text-align: center; font-size: 13px; color: var(--
       <div><p class="who me">我</p><p>我的 AI Agent 每天早上自動排好我的工作。</p></div>
     </div>
     <p class="lead">差別不在 AI，在你交給它什麼、怎麼交。這份教學從一段段可以直接複製的指令開始，帶你一步一步做出屬於你自己的工作系統。</p>
-    <a class="buy" href="#price"><span class="en">GET THE GUIDE</span><span class="zh">看方案</span></a>
+    <p class="lead" style="font-weight:700;color:var(--ink)">不知道自己適不適合？先看看你現在用 AI 用到哪一級。</p>
+    <a class="buy" href="check/"><span class="en">START</span><span class="zh">點我檢測</span></a>
+    <p class="small">大約 5 分鐘，不用註冊</p>
     <p class="handle">Annmi ・ @an_n.mi919</p>
   </div>
 </header>
@@ -298,6 +281,7 @@ footer { padding-block: 32px; text-align: center; font-size: 13px; color: var(--
       <p>只是跟 AI 聊天，每次都得重新解釋這些，所以只拿到 30 元的答案。<b>把你的專業寫成 skill、把行事曆和帳本接上</b>，它就不再是聊天機器人，而是每天自己跑的 AI Agent。</p>
       <p>這份教學，就是一步一步帶你把右上角交出去。</p>
     </div>
+    <a class="buy" href="check/"><span class="en">MY WORK</span><span class="zh">看我的工作在哪一格</span></a>
     <p class="credit">架構參考：通問 AI</p>
   </div>
 </section>
@@ -333,7 +317,7 @@ footer { padding-block: 32px; text-align: center; font-size: 13px; color: var(--
 
 <section class="band">
   <div class="col">
-    <p class="eyebrow">PREVIEW</p>
+    <p class="eyebrow" id="preview">PREVIEW</p>
     <h2>試讀：每一步都有圖</h2>
     <p class="lead">不會寫程式也沒關係，跟著圖做就好。下面是教學裡真的有的圖解。</p>
     <div class="shots">
@@ -421,20 +405,22 @@ footer { padding-block: 32px; text-align: center; font-size: 13px; color: var(--
           </ul>
         </div></section>
     </div>
-    <p class="small">每篇都有可以直接複製的指令範本，還有我自己踩過的坑。內容會持續更新，買一次就一直看得到。</p>
+    <p class="small">每篇都有可以直接複製的指令範本，還有我自己踩過的坑。內容會持續更新。</p>
   </div>
 </section>
 
-<section class="band coupon" id="price">
+<section class="band coupon" id="check">
   <div class="col">
-    <p class="eyebrow">GET THE GUIDE</p>
-    <h2>16 篇圖文教學，買一次一直看得到</h2>
+    <p class="eyebrow">AI SELF CHECK</p>
+    <h2>先花 5 分鐘，<br>看你適合從哪裡開始</h2>
     <div class="ticket">
-      <div class="price"><p class="now">NT$590</p></div>
-      <p class="small">內容持續更新，之後新增的篇章也看得到。</p>
-      <a class="buy" id="buy" href="https://script.google.com/macros/s/AKfycbyfrm-fxizw1t86q9TUxWcBWBbrkK6AsmdobARxzLKkQtBFrJOQtkfKFJXF8a4UPls/exec?pay=1&amp;prod=aiwf" target="_blank" rel="noopener"><span class="en">BUY NOW</span><span class="zh">前往結帳</span></a>
-      <p class="small">結帳時填你登入 Notion 的 email，用綠界付款。付款後我會把教學分享到這個 email，你會收到 Notion 的邀請信。</p>
-      <a class="line-btn" href="https://lin.ee/LNFG0MX" target="_blank" rel="noopener">有問題先 LINE 問我</a>
+      <div class="steps">
+        <div><p class="n">1</p><div><h3>看你用 AI 到哪一級</h3><p>8 個小問題，從「還沒開始」到「系統型」。</p></div></div>
+        <div><p class="n">2</p><div><h3>算出時間花在哪裡</h3><p>選幾件你常做的事，看每個月用掉多少小時。</p></div></div>
+        <div><p class="n">3</p><div><h3>知道先教會 AI 哪一件</h3><p>不適合的話，結果也會直接告訴你。</p></div></div>
+      </div>
+      <a class="buy" href="check/"><span class="en">START</span><span class="zh">點我檢測</span></a>
+      <a class="small" style="color:var(--muted);text-underline-offset:4px;padding:8px 0;text-align:center" href="plan/">想直接看進階內容</a>
     </div>
   </div>
 </section>
@@ -442,13 +428,12 @@ footer { padding-block: 32px; text-align: center; font-size: 13px; color: var(--
 <section class="band">
   <div class="col">
     <p class="eyebrow">Q &amp; A</p>
-    <h2>買之前你可能想問</h2>
+    <h2>你可能想問</h2>
     <div>
       <details><summary>不會寫程式也可以嗎？</summary><p>可以。全部都是打字、用講的，每一步都有圖，指令直接複製貼上就好。</p></details>
-      <details><summary>需要另外付費嗎？</summary><p>連接行事曆、Gmail 這些功能需要 Claude 的付費方案，以 Claude 官方說明為準。教學本身買一次就好。</p></details>
+      <details><summary>需要另外付費嗎？</summary><p>連接行事曆、Gmail 這些功能需要 Claude 的付費方案，以 Claude 官方說明為準。進階教學也是付費內容，介紹和費用都寫在<a href="plan/">進階內容</a>那一頁。</p></details>
       <details><summary>我不是做美業的，也適用嗎？</summary><p>適用。教學的例子來自美容工作室，但每日行程、待辦、記帳、文案、財務健檢這些，換成你自己行業的資料就能用。</p></details>
       <details><summary>我用的不是夯客，也適用嗎？</summary><p>只要你的預約系統能同步到 Google 行事曆就可以。教學裡有教你怎麼確認。</p></details>
-      <details><summary>買了之後怎麼看？</summary><p>教學放在 Notion，線上觀看。購買時請填你的 Notion 帳號信箱，我會開通觀看權限並寄邀請信給你。</p></details>
     </div>
   </div>
 </section>
@@ -458,8 +443,8 @@ footer { padding-block: 32px; text-align: center; font-size: 13px; color: var(--
 
 <div class="bar">
   <div class="in">
-    <p class="info">手把手 AI 工作流 <b>NT$590</b><br>16 篇圖文教學・持續更新</p>
-    <a class="buy" href="https://script.google.com/macros/s/AKfycbyfrm-fxizw1t86q9TUxWcBWBbrkK6AsmdobARxzLKkQtBFrJOQtkfKFJXF8a4UPls/exec?pay=1&amp;prod=aiwf" target="_blank" rel="noopener"><span class="en">BUY NOW</span><span class="zh">購買</span></a>
+    <p class="info">你用 AI 用到哪一級？<br>5 分鐘檢測，不用註冊</p>
+    <a class="buy" href="check/"><span class="en">START</span><span class="zh">點我檢測</span></a>
   </div>
 </div>
 
