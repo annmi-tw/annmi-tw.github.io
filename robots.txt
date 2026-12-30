@@ -29,4 +29,4 @@ User-agent: MistralAI-User
 Allow: /banhada/simulator/
 Disallow: /banhada/
 
-Sitemap: https://annmi-tw.github.io/sitemap.xml
+Sitemap: https://annmi.net/sitemap.xml
