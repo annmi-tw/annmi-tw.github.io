@@ -65,11 +65,11 @@
 /* 獎盃轉盤：.on 由下方程式加上；沒有程式時是一般的兩欄圖文 */
 .bk .wh ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:30px 10px}.bk .wh li{text-align:center}.bk .wh img{height:220px;width:auto;max-width:none}.bk .wh p{margin:0}
 .bk .wh b{display:block;font-weight:600;font-size:21px;line-height:1.4}.bk .wh small{display:block;color:var(--km);font-size:15px;line-height:1.6;margin-top:4px}
-.bk .wh.on ul{display:block;position:relative;height:540px;overflow:hidden;background:linear-gradient(#f4f4f4 0 410px,#fff 410px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.bk .wh.on ul:active{cursor:grabbing}
+.bk .wh.on ul{display:block;position:relative;height:540px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.bk .wh.on ul:active{cursor:grabbing}
 .bk .wh.on li{position:static}.bk .wh.on img{position:absolute;top:0;left:50%;height:calc(370px*var(--h));margin-top:calc(390px - 370px*var(--h));transform-origin:50% 100%;will-change:transform}
 .bk .wh.on p{position:absolute;left:0;right:0;top:428px;opacity:0;visibility:hidden;transition:opacity .25s}.bk .wh.on .cur p{opacity:1;visibility:visible}
-.bk .wn{display:flex;align-items:center;justify-content:center;gap:22px}.bk .wn[hidden]{display:none}.bk .wn button{width:48px;height:48px;border:1px solid var(--k);border-radius:0;background:#fff;color:var(--k);font:inherit;font-size:20px;cursor:pointer}.bk .wn button:focus-visible{outline:3px solid #7b1fd1;outline-offset:2px}.bk .wn span{min-width:52px;text-align:center;font-size:15px}
-@media(min-width:800px){.bk .wh.on ul{height:640px;background:linear-gradient(#f4f4f4 0 510px,#fff 510px)}.bk .wh.on img{height:calc(460px*var(--h));margin-top:calc(488px - 460px*var(--h))}.bk .wh.on p{top:528px}}
+.bk .wn{display:flex;align-items:center;justify-content:center;gap:22px}.bk .wn[hidden]{display:none}.bk .wn button{width:48px;height:48px;border:1px solid var(--k);border-radius:0;background:#fff;color:var(--k);font:inherit;font-size:20px;cursor:pointer}.bk .wn button:focus-visible{outline:3px solid #7b1fd1;outline-offset:2px}
+@media(min-width:800px){.bk .wh.on ul{height:640px;}.bk .wh.on img{height:calc(460px*var(--h));margin-top:calc(488px - 460px*var(--h))}.bk .wh.on p{top:528px}}
 </style>
 </head>
 <body class="ns bk">
@@ -113,7 +113,7 @@
       <li style="--h:0.95"><img src="../assets/awards/wheel-second.webp" width="305" height="1000" alt="中華亞太奧林匹克 睫毛管理 單眼皮組（靜態組）亞軍 獎盃" draggable="false"><p><b>睫毛管理 單眼皮組（靜態組）亞軍</b><small>中華亞太奧林匹克<br>2025 年 5 月</small></p></li>
       <li style="--h:0.84"><img src="../assets/awards/wheel-creative.webp" width="353" height="1000" alt="中華亞太奧林匹克 奧林匹克創作獎 獎盃" draggable="false"><p><b>奧林匹克創作獎</b><small>中華亞太奧林匹克<br>2025 年 5 月</small></p></li>
       <li style="--h:0.88"><img src="../assets/awards/wheel-merit.webp" width="368" height="1000" alt="中華亞太奧林匹克 睫毛管理 優勝 獎盃" draggable="false"><p><b>睫毛管理 優勝</b><small>中華亞太奧林匹克<br>2025 年 5 月</small></p></li>
-    </ul><div class="wn" hidden><button type="button" aria-label="上一座獎盃">←</button><span class="en">1 / 8</span><button type="button" aria-label="下一座獎盃">→</button></div></div>
+    </ul><div class="wn" hidden><button type="button" aria-label="上一座獎盃">←</button><button type="button" aria-label="下一座獎盃">→</button></div></div>
     <h3>睫毛｜講師資格和進修</h3><ol class="tm">
     <li class="y"><img src="../book/img/ball.png" alt=""><span class="en">2023</span></li>
     <li><time datetime="2023-02-20">2 月 20 日</time><b>Lash Lift 培訓</b><p>W. Beauty Lab 結業。</p><span class="tg">進修</span></li>
@@ -189,12 +189,12 @@ if(ft&&'IntersectionObserver'in window){new IntersectionObserver(function(es){es
 <script>
 // 獎盃轉盤：轉到正中間的放大並標出獎項。可滑動、按箭頭、點旁邊的獎盃；沒碰過會自己慢慢轉
 (function(){var w=document.getElementById('wheel');if(!w)return;
-var ul=w.querySelector('ul'),li=[].slice.call(ul.children),im=li.map(function(l){return l.querySelector('img')}),n=li.length,nav=w.querySelector('.wn'),no=nav.querySelector('span'),bt=nav.querySelectorAll('button');
+var ul=w.querySelector('ul'),li=[].slice.call(ul.children),im=li.map(function(l){return l.querySelector('img')}),n=li.length,nav=w.querySelector('.wn'),bt=nav.querySelectorAll('button');
 var still=matchMedia('(prefers-reduced-motion:reduce)').matches,pos=0,to=0,raf=0,cur=-1,auto=!still,seen=false,hold=false,d=null;
 w.classList.add('on');nav.hidden=false;
 function draw(){for(var i=0;i<n;i++){var a=(i-pos)/n*2*Math.PI,z=(Math.cos(a)+1)/2,s=.28+.72*Math.pow(z,3.8);
 im[i].style.left=(50+Math.sin(a)*40)+'%';im[i].style.transform='translate(-50%,'+(-(1-z)*46)+'px) scale('+s+')';im[i].style.zIndex=Math.round(z*100);im[i].style.opacity=Math.max(0,Math.min(1,(z-.15)*1.45))}
-var c=((Math.round(pos)%n)+n)%n;if(c!==cur){cur=c;li.forEach(function(l,i){l.classList.toggle('cur',i===c)});no.textContent=(c+1)+' / '+n}}
+var c=((Math.round(pos)%n)+n)%n;if(c!==cur){cur=c;li.forEach(function(l,i){l.classList.toggle('cur',i===c)})}}
 function step(){raf=0;var g=to-pos;if(Math.abs(g)<.002)pos=to;else{pos+=g*.11;raf=requestAnimationFrame(step)}draw()}
 function go(t){to=t;if(still){pos=to;draw()}else if(!raf)raf=requestAnimationFrame(step)}
 bt[0].onclick=function(){auto=false;go(Math.round(to)-1)};bt[1].onclick=function(){auto=false;go(Math.round(to)+1)};
