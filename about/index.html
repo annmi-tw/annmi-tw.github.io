@@ -62,9 +62,7 @@
 <style>
 .bk .tb{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--k);margin-bottom:30px}.bk .tb button{min-height:52px;border:0;border-radius:0;background:#fff;color:var(--k);font:inherit;font-size:17px;font-weight:600;cursor:pointer}.bk .tb button[aria-selected=true]{background:var(--k);color:#fff}.bk .tb button:focus-visible{outline:3px solid #7b1fd1;outline-offset:2px}
 .bk .tp h3{font-size:19px;font-weight:600;margin:0 0 18px}.bk .tp .tm+h3,.bk .tp .m+h3{margin-top:48px}.bk .tp+.tp{margin-top:56px}.bk .js .tp+.tp{margin-top:0}.bk #records,.bk .js .tp{scroll-margin-top:80px}.bk .js .tp{scroll-margin-top:230px}
-.bk .aw{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 10px;margin-bottom:18px}@media(min-width:800px){.bk .aw{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.bk .aw-i{display:flex;align-items:flex-end;justify-content:center;aspect-ratio:4/5;padding:18px 12px;background:#f4f4f4}.bk .aw-i img{max-width:100%;max-height:100%;object-fit:contain}
-.bk .aw b{display:block;font-weight:600;font-size:16px;line-height:1.45;margin-top:12px}.bk .aw small{display:block;color:var(--km);font-size:14px;line-height:1.55;margin-top:3px}
+.bk img.aw{display:block;width:100%;height:auto;margin-bottom:14px}
 </style>
 </head>
 <body class="ns bk">
@@ -96,19 +94,11 @@
     <li class="y"><img src="../book/img/ball.png" alt=""><span class="en">2026</span></li>
     <li><time datetime="2026-04">4 月</time><b>19naaaail</b><p>開始做美甲和穿戴甲設計。</p></li>
   </ol></section>
-  <!-- 專業紀錄：睫毛、美甲、皮膚管理三類。得獎放 .aw，進修和講師資格放 .tm，由舊到新 -->
+  <!-- 專業紀錄：睫毛、美甲、皮膚管理三類。得獎放一張獎盃合照 .aw，進修和講師資格放 .tm，由舊到新 -->
   <section class="se" id="records"><div class="sh"><span class="en">Records</span><h2>得獎、講師資格、證照和進修</h2></div>
     <div class="tb" role="tablist" aria-label="專業紀錄分類" hidden><button type="button" role="tab" id="tb-lash" aria-controls="lash" aria-selected="true">睫毛</button><button type="button" role="tab" id="tb-nail" aria-controls="nail" aria-selected="false" tabindex="-1">美甲</button><button type="button" role="tab" id="tb-skin" aria-controls="skin" aria-selected="false" tabindex="-1">皮膚管理</button></div>
-    <div class="tp" id="lash"><h3>睫毛｜得獎</h3><ul class="aw">
-      <li><span class="aw-i"><img src="../assets/awards/aphca-champion.webp" alt="中華亞太奧林匹克 美睫全能總冠軍 獎盃" loading="lazy"></span><b>美睫全能總冠軍</b><small>中華亞太奧林匹克<br>2025 年 5 月</small></li>
-      <li><span class="aw-i"><img src="../assets/awards/aphca-second.webp" alt="中華亞太奧林匹克 睫毛管理 單眼皮組（靜態組）亞軍 獎盃" loading="lazy"></span><b>睫毛管理 單眼皮組（靜態組）亞軍</b><small>中華亞太奧林匹克<br>2025 年 5 月</small></li>
-      <li><span class="aw-i"><img src="../assets/awards/aphca-creative.webp" alt="中華亞太奧林匹克 奧林匹克創作獎 獎盃" loading="lazy"></span><b>奧林匹克創作獎</b><small>中華亞太奧林匹克<br>2025 年 5 月</small></li>
-      <li><span class="aw-i"><img src="../assets/awards/aphca-merit.webp" alt="中華亞太奧林匹克 睫毛管理 優勝 獎盃" loading="lazy"></span><b>睫毛管理 優勝</b><small>中華亞太奧林匹克<br>2025 年 5 月</small></li>
-      <li><span class="aw-i"><img src="../assets/awards/ibdr-gold.webp" alt="第 7 屆 IBDR 香港國際美容技能大賽 翹睫毛 金獎 獎盃" loading="lazy"></span><b>翹睫毛 金獎</b><small>第 7 屆 IBDR 香港國際美容技能大賽<br>2025 年 7 月</small></li>
-      <li><span class="aw-i"><img src="../assets/awards/curl-master.webp" alt="第 2 屆韓國睫毛燙專業競賽 CURL MASTER 獎盃" loading="lazy"></span><b>CURL MASTER</b><small>第 2 屆韓國睫毛燙專業競賽<br>2026 年 4 月</small></li>
-      <li><span class="aw-i"><img src="../assets/awards/iconiq-2nd.webp" alt="ICONIQ Championship Master 組 不分翹度 亞軍 獎盃" loading="lazy"></span><b>Master 組 不分翹度 亞軍</b><small>ICONIQ Championship<br>2026 年 11 月</small></li>
-      <li><span class="aw-i"><img src="../assets/awards/iconiq-3rd.webp" alt="ICONIQ Championship Master 組 L 翹度 季軍 獎盃" loading="lazy"></span><b>Master 組 L 翹度 季軍</b><small>ICONIQ Championship<br>2026 年 11 月</small></li>
-    </ul><p class="m">ICONIQ 的 Master 組，限曾在任何比賽拿過前三名的人報名。</p>
+    <div class="tp" id="lash"><h3>睫毛｜得獎</h3><img class="aw" src="../assets/awards/trophies.webp" width="1800" height="880" alt="8 座睫毛比賽獎盃並排在層架上：CURL MASTER、中華亞太奧林匹克亞軍、ICONIQ Master 組亞軍、中華亞太奧林匹克美睫全能總冠軍、IBDR 香港翹睫毛金獎、ICONIQ Master 組季軍、中華亞太奧林匹克優勝、奧林匹克創作獎" loading="lazy">
+    <p class="m">中華亞太奧林匹克、IBDR 香港國際美容技能大賽、韓國睫毛燙專業競賽 CURL MASTER、ICONIQ Championship。</p>
     <h3>睫毛｜講師資格和進修</h3><ol class="tm">
     <li class="y"><img src="../book/img/ball.png" alt=""><span class="en">2023</span></li>
     <li><time datetime="2023-02-20">2 月 20 日</time><b>Lash Lift 培訓</b><p>W. Beauty Lab 結業。</p><span class="tg">進修</span></li>
