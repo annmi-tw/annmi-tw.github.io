@@ -61,8 +61,15 @@
 <meta property="og:image" content="https://annmi.net/assets/og-image.jpg">
 <style>
 .bk .tb{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--k);margin-bottom:30px}.bk .tb button{min-height:52px;border:0;border-radius:0;background:#fff;color:var(--k);font:inherit;font-size:17px;font-weight:600;cursor:pointer}.bk .tb button[aria-selected=true]{background:var(--k);color:#fff}.bk .tb button:focus-visible{outline:3px solid #7b1fd1;outline-offset:2px}
-.bk .tp h3{font-size:19px;font-weight:600;margin:0 0 18px}.bk .tp .tm+h3,.bk .tp .m+h3{margin-top:48px}.bk .tp+.tp{margin-top:56px}.bk .js .tp+.tp{margin-top:0}.bk #records,.bk .js .tp{scroll-margin-top:80px}.bk .js .tp{scroll-margin-top:230px}
-.bk img.aw{display:block;width:100%;height:auto;margin-bottom:14px}
+.bk .tp h3{font-size:19px;font-weight:600;margin:0 0 18px}.bk .tp .tm+h3,.bk .tp .wh+h3,.bk .tp .m+h3{margin-top:48px}.bk .tp+.tp{margin-top:56px}.bk .js .tp+.tp{margin-top:0}.bk #records,.bk .js .tp{scroll-margin-top:80px}.bk .js .tp{scroll-margin-top:230px}
+/* 獎盃轉盤：.on 由下方程式加上；沒有程式時是一般的兩欄圖文 */
+.bk .wh ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:30px 10px}.bk .wh li{text-align:center}.bk .wh img{height:220px;width:auto;max-width:none}.bk .wh p{margin:0}
+.bk .wh b{display:block;font-weight:600;font-size:21px;line-height:1.4}.bk .wh small{display:block;color:var(--km);font-size:15px;line-height:1.6;margin-top:4px}
+.bk .wh.on ul{display:block;position:relative;height:540px;overflow:hidden;background:linear-gradient(#f4f4f4 0 410px,#fff 410px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.bk .wh.on ul:active{cursor:grabbing}
+.bk .wh.on li{position:static}.bk .wh.on img{position:absolute;top:0;left:50%;height:calc(370px*var(--h));margin-top:calc(390px - 370px*var(--h));transform-origin:50% 100%;will-change:transform}
+.bk .wh.on p{position:absolute;left:0;right:0;top:428px;opacity:0;visibility:hidden;transition:opacity .25s}.bk .wh.on .cur p{opacity:1;visibility:visible}
+.bk .wn{display:flex;align-items:center;justify-content:center;gap:22px}.bk .wn[hidden]{display:none}.bk .wn button{width:48px;height:48px;border:1px solid var(--k);border-radius:0;background:#fff;color:var(--k);font:inherit;font-size:20px;cursor:pointer}.bk .wn button:focus-visible{outline:3px solid #7b1fd1;outline-offset:2px}.bk .wn span{min-width:52px;text-align:center;font-size:15px}
+@media(min-width:800px){.bk .wh.on ul{height:640px;background:linear-gradient(#f4f4f4 0 510px,#fff 510px)}.bk .wh.on img{height:calc(460px*var(--h));margin-top:calc(488px - 460px*var(--h))}.bk .wh.on p{top:528px}}
 </style>
 </head>
 <body class="ns bk">
@@ -94,11 +101,19 @@
     <li class="y"><img src="../book/img/ball.png" alt=""><span class="en">2026</span></li>
     <li><time datetime="2026-04">4 月</time><b>19naaaail</b><p>開始做美甲和穿戴甲設計。</p></li>
   </ol></section>
-  <!-- 專業紀錄：睫毛、美甲、皮膚管理三類。得獎放一張獎盃合照 .aw，進修和講師資格放 .tm，由舊到新 -->
+  <!-- 專業紀錄：睫毛、美甲、皮膚管理三類。得獎是獎盃轉盤 #wheel，進修和講師資格放 .tm，由舊到新 -->
   <section class="se" id="records"><div class="sh"><span class="en">Records</span><h2>得獎、講師資格、證照和進修</h2></div>
     <div class="tb" role="tablist" aria-label="專業紀錄分類" hidden><button type="button" role="tab" id="tb-lash" aria-controls="lash" aria-selected="true">睫毛</button><button type="button" role="tab" id="tb-nail" aria-controls="nail" aria-selected="false" tabindex="-1">美甲</button><button type="button" role="tab" id="tb-skin" aria-controls="skin" aria-selected="false" tabindex="-1">皮膚管理</button></div>
-    <div class="tp" id="lash"><h3>睫毛｜得獎</h3><img class="aw" src="../assets/awards/trophies.webp" width="1800" height="880" alt="8 座睫毛比賽獎盃並排在層架上：CURL MASTER、中華亞太奧林匹克亞軍、ICONIQ Master 組亞軍、中華亞太奧林匹克美睫全能總冠軍、IBDR 香港翹睫毛金獎、ICONIQ Master 組季軍、中華亞太奧林匹克優勝、奧林匹克創作獎" loading="lazy">
-    <p class="m">中華亞太奧林匹克、IBDR 香港國際美容技能大賽、韓國睫毛燙專業競賽 CURL MASTER、ICONIQ Championship。</p>
+    <div class="tp" id="lash"><h3>睫毛｜得獎</h3><div class="wh" id="wheel" role="group" aria-roledescription="轉盤" aria-label="睫毛比賽獎盃"><ul>
+      <li style="--h:1"><img src="../assets/awards/wheel-champion.webp" width="192" height="1000" alt="中華亞太奧林匹克 美睫全能總冠軍 獎盃" draggable="false"><p><b>美睫全能總冠軍</b><small>中華亞太奧林匹克<br>2025 年 5 月</small></p></li>
+      <li style="--h:0.94"><img src="../assets/awards/wheel-ibdr.webp" width="545" height="1000" alt="第 7 屆 IBDR 香港國際美容技能大賽 翹睫毛 金獎 獎盃" draggable="false"><p><b>翹睫毛 金獎</b><small>第 7 屆 IBDR 香港國際美容技能大賽<br>2025 年 7 月</small></p></li>
+      <li style="--h:0.96"><img src="../assets/awards/wheel-iconiq-2nd.webp" width="421" height="1000" alt="ICONIQ Championship Master 組 不分翹度 亞軍 獎盃" draggable="false"><p><b>Master 組 不分翹度 亞軍</b><small>ICONIQ Championship<br>2026 年 11 月</small></p></li>
+      <li style="--h:0.86"><img src="../assets/awards/wheel-curl-master.webp" width="348" height="1000" alt="第 2 屆韓國睫毛燙專業競賽 CURL MASTER 獎盃" draggable="false"><p><b>CURL MASTER</b><small>第 2 屆韓國睫毛燙專業競賽<br>2026 年 4 月</small></p></li>
+      <li style="--h:0.94"><img src="../assets/awards/wheel-iconiq-3rd.webp" width="433" height="1000" alt="ICONIQ Championship Master 組 L 翹度 季軍 獎盃" draggable="false"><p><b>Master 組 L 翹度 季軍</b><small>ICONIQ Championship<br>2026 年 11 月</small></p></li>
+      <li style="--h:0.95"><img src="../assets/awards/wheel-second.webp" width="305" height="1000" alt="中華亞太奧林匹克 睫毛管理 單眼皮組（靜態組）亞軍 獎盃" draggable="false"><p><b>睫毛管理 單眼皮組（靜態組）亞軍</b><small>中華亞太奧林匹克<br>2025 年 5 月</small></p></li>
+      <li style="--h:0.84"><img src="../assets/awards/wheel-creative.webp" width="353" height="1000" alt="中華亞太奧林匹克 奧林匹克創作獎 獎盃" draggable="false"><p><b>奧林匹克創作獎</b><small>中華亞太奧林匹克<br>2025 年 5 月</small></p></li>
+      <li style="--h:0.88"><img src="../assets/awards/wheel-merit.webp" width="368" height="1000" alt="中華亞太奧林匹克 睫毛管理 優勝 獎盃" draggable="false"><p><b>睫毛管理 優勝</b><small>中華亞太奧林匹克<br>2025 年 5 月</small></p></li>
+    </ul><div class="wn" hidden><button type="button" aria-label="上一座獎盃">←</button><span class="en">1 / 8</span><button type="button" aria-label="下一座獎盃">→</button></div></div>
     <h3>睫毛｜講師資格和進修</h3><ol class="tm">
     <li class="y"><img src="../book/img/ball.png" alt=""><span class="en">2023</span></li>
     <li><time datetime="2023-02-20">2 月 20 日</time><b>Lash Lift 培訓</b><p>W. Beauty Lab 結業。</p><span class="tg">進修</span></li>
@@ -170,6 +185,28 @@ place();addEventListener('resize',place);addEventListener('load',place);
 var ft=document.querySelector('footer');
 if(ft&&'IntersectionObserver'in window){new IntersectionObserver(function(es){es.forEach(function(e){f.classList.toggle('off',e.isIntersecting&&!f.classList.contains('open'))})}).observe(ft)}
 })();
+</script>
+<script>
+// 獎盃轉盤：轉到正中間的放大並標出獎項。可滑動、按箭頭、點旁邊的獎盃；沒碰過會自己慢慢轉
+(function(){var w=document.getElementById('wheel');if(!w)return;
+var ul=w.querySelector('ul'),li=[].slice.call(ul.children),im=li.map(function(l){return l.querySelector('img')}),n=li.length,nav=w.querySelector('.wn'),no=nav.querySelector('span'),bt=nav.querySelectorAll('button');
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches,pos=0,to=0,raf=0,cur=-1,auto=!still,seen=false,hold=false,d=null;
+w.classList.add('on');nav.hidden=false;
+function draw(){for(var i=0;i<n;i++){var a=(i-pos)/n*2*Math.PI,z=(Math.cos(a)+1)/2,s=.28+.72*Math.pow(z,3.8);
+im[i].style.left=(50+Math.sin(a)*40)+'%';im[i].style.transform='translate(-50%,'+(-(1-z)*46)+'px) scale('+s+')';im[i].style.zIndex=Math.round(z*100);im[i].style.opacity=Math.max(0,Math.min(1,(z-.15)*1.45))}
+var c=((Math.round(pos)%n)+n)%n;if(c!==cur){cur=c;li.forEach(function(l,i){l.classList.toggle('cur',i===c)});no.textContent=(c+1)+' / '+n}}
+function step(){raf=0;var g=to-pos;if(Math.abs(g)<.002)pos=to;else{pos+=g*.11;raf=requestAnimationFrame(step)}draw()}
+function go(t){to=t;if(still){pos=to;draw()}else if(!raf)raf=requestAnimationFrame(step)}
+bt[0].onclick=function(){auto=false;go(Math.round(to)-1)};bt[1].onclick=function(){auto=false;go(Math.round(to)+1)};
+w.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();auto=false;go(Math.round(to)+(e.key==='ArrowLeft'?-1:1))}});
+ul.addEventListener('pointerdown',function(e){if(e.button)return;auto=false;d={x:e.clientX,p:pos,m:0,t:e.target}});
+addEventListener('pointermove',function(e){if(!d)return;d.m=e.clientX-d.x;if(Math.abs(d.m)>6)go(d.p-d.m/(ul.clientWidth*.32))});
+function up(e){if(!d)return;var q=d;d=null;if(Math.abs(q.m)>6){var k=Math.round(q.p-q.m/(ul.clientWidth*.32));if(k===Math.round(q.p)&&Math.abs(q.m)>30)k+=q.m<0?1:-1;go(k)}
+else{var i=im.indexOf(q.t);if(e.type==='pointerup'&&i>=0){var r=((i-Math.round(to))%n+n)%n;if(r>n/2)r-=n;go(Math.round(to)+r)}}}
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+w.addEventListener('mouseenter',function(){hold=true});w.addEventListener('mouseleave',function(){hold=false});w.addEventListener('focusin',function(){auto=false});
+if('IntersectionObserver'in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting},{threshold:.5}).observe(ul);
+setInterval(function(){if(auto&&seen&&!hold&&!document.hidden)go(Math.round(to)+1)},3200);draw()})();
 </script>
 <script src="/assets/faq.js?v=3" defer></script>
 <!-- /line-fab -->
