@@ -127,6 +127,10 @@ details summary::-webkit-details-marker{display:none}
 .acts{display:flex;gap:10px;margin-top:18px}.acts .btn{flex:1;padding:14px}
 .btn.danger{background:#FBE5DF;color:var(--red);box-shadow:none}
 .row.tap,.card.tap{cursor:pointer}.row.tap:active{background:var(--card2);border-radius:12px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.dgrid .fld{margin:8px 0}.dgrid.three{grid-template-columns:1fr 1fr 1fr}
+.dsec{font-size:13px;font-weight:700;color:var(--text);margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.dsum{font-size:13px;color:var(--sub);margin-top:14px;line-height:1.6}
+.dreply{white-space:pre-wrap;line-height:1.7;font-size:14px;color:var(--text);background:var(--bg);border-radius:16px;padding:14px;margin-top:6px}
 .mini{font-size:12px;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--jade);font-weight:700}
 
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
@@ -300,7 +304,7 @@ var charts = {};
  * 手機裡只存加密後的資料，用開啟密碼解開。帳務資料只在你的手機和你自己的 Google 試算表之間傳送，不經過這個網站。 */
 var LS = window.localStorage, CONN = null, TOKEN = '', PIN = '', VK = null, VAULT = { cache: {}, token: '', at: 0 };
 var QUEUE = [], SYNCED = [], NET = { off: false, busy: false, last: 0 }, BADQ = 0;
-var READS = { apiDashboard: 1, apiCards: 1, apiInvMeta: 1, apiInvReport: 1, apiStoreCheck: 1, apiBudget: 1, apiReport: 1, apiSearch: 1, apiReadCards: 1, apiInvoiceList: 1, apiMeta: 1, apiPinStatus: 1, apiPinUnlock: 1, apiSync: 1, apiInvoicePreview: 1, apiNewSiteLink: 1 };
+var READS = { apiDashboard: 1, apiCards: 1, apiInvMeta: 1, apiInvReport: 1, apiStoreCheck: 1, apiBudget: 1, apiReport: 1, apiSearch: 1, apiReadCards: 1, apiInvoiceList: 1, apiMeta: 1, apiPinStatus: 1, apiPinUnlock: 1, apiSync: 1, apiInvoicePreview: 1, apiNewSiteLink: 1, apiDailyGet: 1 };
 var KEEP = { apiDashboard: 1, apiCards: 1, apiStoreCheck: 1, apiBudget: 1, apiReport: 1, apiMeta: 1, apiReadCards: 1, apiInvMeta: 1, apiInvReport: 1 }; // 會留在手機，離線時可看
 var CACHE = {}, CACHE_MS = 5 * 60 * 1000;
 
@@ -847,17 +851,95 @@ function renderMore() {
       el.innerHTML = '<div class="card hero"><div class="lbl">' + r.month.replace('-', '年') + '月 50嵐（' + r.days + ' 天日報）</div><div class="big" style="font-size:26px">' + money(r.total) + '</div><div class="lbl">總營收</div>' +
         '<div class="trio"><div><b>' + money(r.items) + '</b><span class="lbl">叫貨小計</span></div><div><b>' + money(r.real) + '</b><span class="lbl">實收</span></div><div><b class="' + (r.diff < 0 ? 'neg' : '') + '">' + money(r.diff, 1) + '</b><span class="lbl">現金差額</span></div></div>' +
         '<div class="lbl" style="margin-top:8px">平台抽成／手續費（估）' + money(r.fee) + '，扣完實收約 ' + money(r.real - r.fee) + '</div></div>' +
-        (miss ? '<div class="warn">有 ' + miss + ' 天還沒有日報（紅底），在 LINE 傳「日報」補上就好</div>' : '') +
+        (miss ? '<div class="warn">有 ' + miss + ' 天還沒有日報（紅底），點那一天就能直接填，或在 LINE 傳「日報」</div>' : '') +
+        '<div class="sec"><span>每天的日報</span><button class="mini" onclick="openDaily()">＋ 填日報</button></div>' +
         '<div class="card"><table><tr><th>日期</th><th>總營收</th><th>實收</th><th>現金差額</th></tr>' + r.list.map(function (x) {
           var info = x.report ? ('【日報】\n杯數 ' + (x.cups || 0) + '、叫貨 ' + money(x.items) + '、平台抽成（估）' + money(x.fee || 0) + (x.note ? '\n' + x.note : '')) : '沒有日報';
           if (x.other.length) info += '\n\n【另外手動記的，不是日報】\n' + x.other.join('\n');
-          return '<tr class="' + (x.missing ? 'miss' : '') + '" onclick="toast(this.dataset.i, 15000)" data-i="' + esc(x.d.slice(5) + '\n' + info) + '"><td>' + x.d.slice(5) + '</td><td>' + (x.report ? money(x.total) : '—') + '</td><td>' + (x.report ? money(x.real) : '—') +
+          return '<tr class="' + (x.missing ? 'miss' : '') + '" onclick="' + (x.missing ? 'openDaily(\'' + x.d + '\')' : 'toast(this.dataset.i, 15000)') + '" data-i="' + esc(x.d.slice(5) + '\n' + info) + '"><td>' + x.d.slice(5) + '</td><td>' + (x.report ? money(x.total) : '—') + '</td><td>' + (x.report ? money(x.real) : '—') +
             '</td><td class="' + (x.diff !== '' && x.diff < 0 ? 'neg' : '') + '">' + (x.diff === '' ? '—' : money(x.diff, 1)) + '</td></tr>';
-        }).join('') + '</table><div class="lbl" style="margin-top:8px">點任一天看杯數、叫貨和其他收支</div></div>';
+        }).join('') + '</table><div class="lbl" style="margin-top:8px">點有日報的那天看杯數、叫貨和其他收支；要改哪天，按「＋ 填日報」選日期</div></div>';
     });
   }
 }
 
+
+/* ===== 50嵐日報表單：跟 LINE 傳「日報」存到同一個地方，存法一樣 ===== */
+var DAILY_FORM = [
+  ['營收', 0, [['來店營收'], ['外送營收']]],
+  ['收款方式（已包含在營收裡）', 0, [['UBER'], ['panda', 'foodpanda'], ['LINE', 'LINE Pay'], ['信用卡']]],
+  ['現金', 0, [['應收現金'], ['實收現金']]],
+  ['杯數', 0, [['杯數'], ['員工杯']]],
+  ['叫貨', 1, [['鮮奶'], ['多多'], ['冰淇淋'], ['芒果'], ['荔枝'], ['葡萄柚'], ['桔子'], ['檸檬'], ['二砂'], ['買冰'], ['粗鹽']]],
+  ['支出', 0, [['瓦斯'], ['加油'], ['雜支'], ['雜支項目', '', 1]]],
+  ['其他收入', 0, [['員工購買'], ['賣冰']]],
+  ['', 0, [['備註', '', 1]]]
+];
+var DAILY_ITEMS_JS = ['鮮奶', '多多', '冰淇淋', '芒果', '荔枝', '葡萄柚', '桔子', '檸檬', '二砂', '買冰', '粗鹽'];
+function dailyKeys() { var a = []; DAILY_FORM.forEach(function (g) { g[2].forEach(function (f) { a.push(f[0]); }); }); return a; }
+function dailyDefault() { var d = new Date(); if (d.getHours() < 6) d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function dId(k) { return 'dly_' + dailyKeys().indexOf(k); }
+function dailyNum(k) { var e = $(dId(k)); var n = Number(String(e ? e.value : '').replace(/,/g, '')); return isFinite(n) ? n : 0; }
+function dailySum() {
+  var tot = dailyNum('來店營收') + dailyNum('外送營收'), items = DAILY_ITEMS_JS.reduce(function (s, k) { return s + dailyNum(k); }, 0);
+  var el = $('dly_sum'); if (el) el.textContent = '總營收（來店＋外送）' + money(tot) + '・叫貨小計 ' + money(items) + '。現金差額和平台抽成存檔後會算給你看';
+}
+function dailyTyped() { return dailyKeys().some(function (k) { var e = $(dId(k)); return e && String(e.value).trim() !== ''; }); }
+function dailyFill(vals) { dailyKeys().forEach(function (k) { var e = $(dId(k)); if (e) e.value = vals && vals[k] != null ? vals[k] : ''; }); dailySum(); }
+function dailyLoad(date, keepTyped) {
+  var st = $('dly_state'); if (!st) return;
+  st.textContent = '讀取這天的日報…';
+  api('apiDailyGet', date).then(function (r) {
+    if ($('dly_date').value !== date) return;
+    if (r.exists) {
+      if (!keepTyped || !dailyTyped() || confirm(date.slice(5).replace('-', '/') + ' 已經有日報，要換成原本存的數字嗎？（剛剛打的會被換掉）')) dailyFill(r.vals);
+      st.textContent = '這天已經有日報（' + (r.source || '—') + (r.updated ? '，' + r.updated.slice(5).replace('-', '/') + ' 更新' : '') + '），改完按儲存會整份覆蓋';
+    } else {
+      if (!keepTyped) dailyFill({});
+      st.textContent = '這天還沒有日報，沒有的欄位留空就好';
+    }
+  }, function (e) { st.textContent = '讀不到這天的日報：' + e.message; });
+}
+function openDaily(date) {
+  date = date || dailyDefault();
+  var h = '<h3>50嵐日報<button onclick="closeForm()">✕</button></h3>' +
+    '<div class="fld"><label>日期</label><input id="dly_date" type="date" value="' + date + '" max="' + localToday() + '"><div class="hint" id="dly_state"></div></div>';
+  DAILY_FORM.forEach(function (g) {
+    if (g[0]) h += '<div class="dsec">' + g[0] + '</div>';
+    var nums = g[2].filter(function (f) { return !f[2]; }), texts = g[2].filter(function (f) { return f[2]; });
+    if (nums.length) h += '<div class="dgrid' + (g[1] ? ' three' : '') + '">' + nums.map(function (f) {
+      return '<div class="fld"><label>' + esc(f[1] || f[0]) + '</label><input id="' + dId(f[0]) + '" type="number" inputmode="decimal" step="any" oninput="dailySum()"></div>';
+    }).join('') + '</div>';
+    texts.forEach(function (f) { h += '<div class="fld"><label>' + esc(f[0]) + '</label><input id="' + dId(f[0]) + '" type="text" maxlength="300"' + (f[0] === '雜支項目' ? ' placeholder="例如：垃圾袋、電池"' : '') + '></div>'; });
+  });
+  h += '<div class="dsum" id="dly_sum"></div><div id="dly_reply"></div>' +
+    '<div class="acts"><button class="btn" id="f_save">儲存日報</button></div>';
+  $('sheet').innerHTML = h;
+  $('mask').classList.add('on');
+  $('sheet').scrollTop = 0;
+  dailySum();
+  $('dly_date').onchange = function () { var d = this.value; if (!d) return; if (d > localToday()) { toast('不能填還沒到的日期'); this.value = localToday(); d = this.value; } $('dly_reply').innerHTML = ''; dailyLoad(d, true); };
+  $('f_save').onclick = saveDailyForm;
+  dailyLoad(date, false);
+}
+function saveDailyForm() {
+  var date = $('dly_date').value, b = $('f_save');
+  if (!date) { toast('請先選日期'); return; }
+  var vals = {};
+  dailyKeys().forEach(function (k) { var e = $(dId(k)); vals[k] = e ? String(e.value).trim() : ''; });
+  if (!dailyKeys().some(function (k) { return vals[k] !== ''; })) { toast('還沒填任何數字'); return; }
+  b.disabled = true;
+  api('apiSaveDaily', date, vals).then(function (r) {
+    b.disabled = false;
+    $('dly_reply').innerHTML = '<div class="dsec">' + (r.ok ? '已存好' : '還沒存') + '</div><div class="dreply">' + esc(r.msg) + '</div>';
+    if (r.ok) {
+      $('dly_state').textContent = '這天已經有日報，要改的話直接改數字再存一次';
+      api('apiStoreCheck', S.month).then(function () { if (S.page === 'more' && S.more === 'store' && !$('mask').classList.contains('on')) render(); }, function () { });
+      if (!$('dly_done')) { var dn = document.createElement('button'); dn.id = 'dly_done'; dn.className = 'btn ghost'; dn.textContent = '完成'; dn.onclick = closeForm; b.parentNode.insertBefore(dn, b); }
+    }
+    $('dly_reply').scrollIntoView({ block: 'nearest' });
+  });
+}
 
 /* ===== 編輯表單 ===== */
 var META = null, TX = {};
