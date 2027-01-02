@@ -456,12 +456,13 @@ if(PNS)navigator.serviceWorker.addEventListener('message',()=>{if(ses&&!$('app')
 
 /* ---------- 登入畫面 ---------- */
 let up=false;function gate(msg){$('app').hidden=true;$('gate').hidden=false;if($('dlg').open)close();if($('pk').open)$('pk').close();$('gt').textContent=up?'第一次使用':'登入';$('gb').textContent=up?'設定密碼':'登入';$('gs').textContent=up?'我已經有密碼了':'第一次使用，設定密碼';$('gp').autocomplete=up?'new-password':'current-password';$('gm').textContent=msg||(up?'密碼至少 10 個字，不要和其他網站一樣。':'')}
-$('gs').onclick=()=>{up=!up;gate()};
+/* 不開放自己註冊：帳號只能由 Supabase 後台建立 */
 $('gf').onsubmit=async e=>{e.preventDefault();const em=$('ge').value.trim(),pw=$('gp').value;if(up&&pw.length<10)return gate('密碼至少要 10 個字。');$('gb').disabled=true;$('gm').textContent='請稍等…';try{if(up){await http('/auth/v1/signup',{email:em,password:pw});up=false;$('gp').value='';gate('確認信寄出了。到信箱點信裡的連結，再回來登入。點完如果跳到打不開的頁面，沒關係，已經算確認了。')}else{setSes(await http('/auth/v1/token?grant_type=password',{email:em,password:pw}));$('gp').value='';await enter()}}
   catch(e){gate({invalid_credentials:'email 或密碼不對。',email_not_confirmed:'還沒確認 email，請到信箱點確認連結。',over_email_send_rate_limit:'信寄太多次了，過一小時再試。',user_already_exists:'這個 email 已經設定過，請直接登入。'}[e.code]||e.message)}finally{$('gb').disabled=false}};
 $('out').onclick=async()=>{await cPush();cRdy=0;CP=null;try{const s=await pnGet();if(s){await rpc('admin_push',{p:{do:'del',endpoint:s.endpoint}});await s.unsubscribe();lsS('studio-push',null)}}catch(e){}http('/auth/v1/logout',{},ses&&ses.at).catch(()=>{});keep(null);take0();gate()};
 const take0=()=>{LR=[];SG=[];CU=[];AP=[];LG=[];$('v').innerHTML=''};
-async function enter(){try{await reload();$('gate').hidden=true;$('app').hidden=false;pnSync();if(LDC)ledV()}catch(e){if(ses&&/權限/.test(e.message)){gate('登入成功，但這個帳號還沒開通後台。')}else gate(e.message)}}
+const MF={U:URL_,K:KEY,get:()=>ses,set:setSes,fresh,out:()=>{keep(null);take0()}};
+async function enter(){try{if(!await IMFA.ensure(MF))return gate();await reload();$('gate').hidden=true;$('app').hidden=false;pnSync();if(LDC)ledV()}catch(e){if(ses&&/權限/.test(e.message)){gate('登入成功，但這個帳號還沒開通後台。')}else gate(e.message)}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cPush();if(!document.hidden&&ses&&!$('app').hidden&&!$('dlg').open&&!busyNow&&!(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))){newV();reload().catch(()=>{})}});
 /* 主畫面的後台會一直停在舊的版本，回來時看有沒有新的，有就換上 */
 async function newV(){try{const v=t=>+(t.match(/app\.js\?v=(\d+)/)||[])[1]||0,me=v(document.querySelector('script[src*="app.js"]').src),n=v(await(await fetch(location.pathname+'?n='+Date.now(),{cache:'no-store'})).text());if(me&&n>me&&!$('dlg').open&&!busyNow)location.replace(location.pathname+'?n='+n)}catch(e){}}

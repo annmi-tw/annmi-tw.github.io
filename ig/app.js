@@ -50,7 +50,7 @@ const shut=()=>{E=null;sure='';dirty=false;document.body.className='';draw()};
 async function load(){D=await rpc('ig_load');if(!A())acc=(D.accounts[0]||{}).id||''}
 async function posts(quiet){const a=A();if(!a||busy)return;busy=true;if(!quiet)say('讀取貼文中…');const id=acc;try{const r=await fn({do:'posts',account:id});const t=D&&D.accounts.find(x=>x.id===id);if(t){t.posts=r.posts;t.posts_at=new Date().toISOString();if(!E)draw();if(!quiet)say('更新好了')}}catch(x){if(D)say(x.message)}finally{busy=false}}
 const stale=()=>{const a=A();if(a&&(!a.posts_at||Date.now()-Date.parse(a.posts_at)>6e5))posts(true)};
-async function start(){$('app').innerHTML='<p class="gate m">讀取中…</p>';try{await load();draw();stale()}catch(x){if(ses)$('app').innerHTML=`<div class="gate"><p class="er">${esc(x.message)}</p><button class="bt" data-a="again" style="margin-top:16px">再試一次</button></div>`}}
+async function start(){$('app').innerHTML='<p class="gate m">讀取中…</p>';try{if(!await IMFA.ensure({U,K,get:()=>ses,set:setSes,fresh,out:()=>keep(null)}))return gate();await load();draw();stale()}catch(x){if(ses)$('app').innerHTML=`<div class="gate"><p class="er">${esc(x.message)}</p><button class="bt" data-a="again" style="margin-top:16px">再試一次</button></div>`}}
 const ACT={again:start,tab:v=>{tab=v;sure='';draw();scrollTo(0,0)},acc:v=>{acc=v;sure='';draw();stale()},posts:()=>posts(),
  mode:async v=>{if(v===A().mode){sure='';return draw()}if(v==='live'&&sure!=='live'){sure='live';return draw()}sure='';await rpc('ig_mode',{p_account:acc,p_mode:v});await load();draw();say({off:'關掉了',test:'改成試跑了',live:'正式開始了'}[v])},
  reload:async()=>{const n=D.accounts.length;await load();if(D.accounts.length>n){link='';stale();say('帳號搬過來了')}else say('已更新');draw()},
